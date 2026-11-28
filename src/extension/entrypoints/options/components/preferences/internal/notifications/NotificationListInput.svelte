@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
 	import * as Field from "@svelte/components/ui/field";
 	import { Input } from "@svelte/components/ui/input";
-	import { settingsStore } from "../../../stores/database-store.svelte";
 	import { formatNotificationList, parseNotificationList, updateNotificationType } from "./notification-storage";
 	import type { NotificationListValue, NotificationTypes } from "./notification-storage";
 

@@ -11,7 +11,10 @@
 				{ "message": "Don't break when trying to map sourcemaps with an invalid line.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run any content scripts on editor.torn.com (the image host).", "contributor": "DeKleineKobini" }
 			],
-			"changes": [],
+			"changes": [
+				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },
+				{ "message": "Show a warning text if you selected a custom sound but have non uploaded yet.", "contributor": "DeKleineKobini" }
+			],
 			"removed": [],
 			"technical": []
 		}

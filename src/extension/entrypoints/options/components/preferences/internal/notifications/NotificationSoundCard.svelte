@@ -1,19 +1,21 @@
 <script lang="ts">
 	import { isSpeechSynthesisAvailable } from "@common/utils/functions/utilities";
+	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
 	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
+	import * as AlertDialog from "@svelte/components/ui/alert-dialog";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Field from "@svelte/components/ui/field";
 	import { Input } from "@svelte/components/ui/input";
 	import { Slider } from "@svelte/components/ui/slider";
 	import PlayIcon from "phosphor-svelte/lib/PlayIcon";
 	import StopIcon from "phosphor-svelte/lib/StopIcon";
+	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
 	import { onDestroy, onMount } from "svelte";
 	import { toast } from "svelte-sonner";
-	import { settingsStore } from "../../../stores/database-store.svelte";
-	import ItemSelect from "../ItemSelect.svelte";
-	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
-	import StorageNumber from "../StorageNumber.svelte";
-	import StorageSwitch from "../StorageSwitch.svelte";
+	import ItemSelect from "../../ItemSelect.svelte";
+	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
+	import StorageNumber from "../../StorageNumber.svelte";
+	import StorageSwitch from "../../StorageSwitch.svelte";
 	import { updateNotification } from "./notification-storage";
 
 	const soundOptions = [
@@ -28,6 +30,8 @@
 	];
 
 	let voices = $state([{ value: "default", label: "System Default" }]);
+	let fileInput = $state<HTMLInputElement | null>(null);
+	let deleteDialogOpen = $state(false);
 
 	const showPlayback = $derived(!["mute", "default"].includes($settingsStore.notifications.sound));
 
@@ -73,6 +77,13 @@
 		reader.readAsDataURL(file);
 	}
 
+	async function deleteCustomSound() {
+		await updateNotification("soundCustom", "");
+		if (fileInput) fileInput.value = "";
+		deleteDialogOpen = false;
+		toast.success("Custom notification sound deleted.");
+	}
+
 	onMount(() => {
 		if (!isSpeechSynthesisAvailable()) return;
 
@@ -110,16 +121,49 @@
 			/>
 		</Field.Field>
 
-		{#if $settingsStore.notifications.sound === "custom"}
+		{#if $settingsStore.notifications.sound === "custom" || $settingsStore.notifications.soundCustom}
 			<Field.Field orientation="responsive" class="border-border bg-background/60 rounded-md border p-2">
 				<Field.Content>
 					<Field.Label for="notification-custom-sound">Custom sound</Field.Label>
 					{#if $settingsStore.notifications.soundCustom}
 						<Field.Description class="text-xs">A custom sound is currently stored.</Field.Description>
+					{:else}
+						<Field.Description class="text-destructive text-xs">No custom sound is stored, notifications will be silent.</Field.Description>
 					{/if}
 				</Field.Content>
 
-				<Input id="notification-custom-sound" type="file" accept=".mp3,.ogg,.wav" onchange={uploadCustomSound} />
+				<div class="flex gap-1">
+					{#if $settingsStore.notifications.sound === "custom"}
+						<Input bind:ref={fileInput} id="notification-custom-sound" type="file" accept=".mp3,.ogg,.wav" onchange={uploadCustomSound} />
+					{/if}
+
+					{#if $settingsStore.notifications.soundCustom}
+						<AlertDialog.Root bind:open={deleteDialogOpen}>
+							<Button
+								type="button"
+								size="icon"
+								variant="destructive"
+								class="ml-auto"
+								aria-label="Delete custom sound"
+								onclick={() => (deleteDialogOpen = true)}
+							>
+								<TrashIcon />
+							</Button>
+							<AlertDialog.Content>
+								<AlertDialog.Header>
+									<AlertDialog.Title>Delete custom sound?</AlertDialog.Title>
+									<AlertDialog.Description>
+										The stored sound will be removed and cannot be recovered. You'll need to upload the file again.
+									</AlertDialog.Description>
+								</AlertDialog.Header>
+								<AlertDialog.Footer>
+									<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+									<Button type="button" variant="destructive" onclick={deleteCustomSound}>Delete</Button>
+								</AlertDialog.Footer>
+							</AlertDialog.Content>
+						</AlertDialog.Root>
+					{/if}
+				</div>
 			</Field.Field>
 		{/if}
 

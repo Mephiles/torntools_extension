@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { settingsStore } from "../../../stores/database-store.svelte";
-	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
-	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
-	import StorageNumber from "../StorageNumber.svelte";
-	import StorageSwitch from "../StorageSwitch.svelte";
+	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
+	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
+	import PreferenceSettingGroup from "../../PreferenceSettingGroup.svelte";
+	import StorageNumber from "../../StorageNumber.svelte";
+	import StorageSwitch from "../../StorageSwitch.svelte";
 	import NotificationListInput from "./NotificationListInput.svelte";
 	import NotificationNpcAlerts from "./NotificationNpcAlerts.svelte";
 	import NotificationSoundCard from "./NotificationSoundCard.svelte";

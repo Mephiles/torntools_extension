@@ -1,13 +1,13 @@
 <script lang="ts">
+	import { settingsStore, npcsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
-	import { npcsStore, settingsStore } from "../../../stores/database-store.svelte";
-	import ItemSelect from "../ItemSelect.svelte";
-	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
-	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
-	import StorageSwitch from "../StorageSwitch.svelte";
+	import ItemSelect from "../../ItemSelect.svelte";
+	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
+	import PreferenceSettingGroup from "../../PreferenceSettingGroup.svelte";
+	import StorageSwitch from "../../StorageSwitch.svelte";
 	import type { NotificationTypes } from "./notification-storage";
 	import { updateNotificationType } from "./notification-storage";
 	import NotificationListInput from "./NotificationListInput.svelte";

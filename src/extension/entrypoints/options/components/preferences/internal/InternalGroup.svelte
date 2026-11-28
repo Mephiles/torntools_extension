@@ -1,9 +1,9 @@
 <script lang="ts">
 	import SectionNotFound from "../SectionNotFound.svelte";
 	import InternalApiSection from "./InternalApiSection.svelte";
-	import InternalNotificationsSection from "./InternalNotificationsSection.svelte";
 	import InternalPopupSection from "./InternalPopupSection.svelte";
 	import InternalSection from "./InternalSection.svelte";
+	import InternalNotificationsSection from "./notifications/InternalNotificationsSection.svelte";
 
 	interface InterfaceGroupProps {
 		sectionId?: string;
