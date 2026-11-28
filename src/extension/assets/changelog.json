@@ -9,7 +9,11 @@
 			],
 			"fixes": [
 				{ "message": "Don't break when trying to map sourcemaps with an invalid line.", "contributor": "DeKleineKobini" },
-				{ "message": "Don't run any content scripts on editor.torn.com (the image host).", "contributor": "DeKleineKobini" }
+				{ "message": "Don't run any content scripts on editor.torn.com (the image host).", "contributor": "DeKleineKobini" },
+				{
+					"message": "Resolve the built-in notification sounds not playing in some browsers.",
+					"contributor": "DeKleineKobini"
+				}
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },

@@ -162,7 +162,7 @@ async function notifyUser(title: string, message: string, url?: string) {
 		if (notificationSound !== settings.notifications.sound) {
 			const sound = getNotificationSound(settings.notifications.sound);
 
-			if (sound && sound !== "mute") {
+			if (sound) {
 				notificationPlayer.src = sound;
 			}
 
@@ -274,7 +274,7 @@ export function getNotificationSound(type: string, allowDefault = false): string
 		case "3":
 		case "4":
 		case "5":
-			return browser.runtime.getURL(`/audio/notification${type}.wav`);
+			return browser.runtime.getURL(`/audio/notification${type}.mp3`);
 		case "custom":
 			return settings.notifications.soundCustom;
 		default:
