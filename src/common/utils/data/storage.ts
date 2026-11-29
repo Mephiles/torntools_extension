@@ -1,5 +1,6 @@
 import type { CacheEntry } from "@common/utils/data/cache";
 import type { Database, DatabaseKey, RecursivePartial, Writable } from "@common/utils/data/database";
+import { DEFAULT_STORAGE } from "@common/utils/data/default-database";
 import { noop } from "@common/utils/functions/utilities";
 
 type ChangeFunction<K extends DatabaseKey> = (database: Database[K]) => void;
@@ -75,4 +76,37 @@ export abstract class TornToolsStorage {
 	abstract reset(key: "attackHistory" | "stakeouts" | "factionStakeouts"): Promise<void>;
 
 	abstract getSize(): Promise<number>;
+
+	async getKeys(): Promise<DatabaseKey[]> {
+		return Object.keys(DEFAULT_STORAGE) as DatabaseKey[];
+	}
+}
+
+/**
+ * Reads the given keys, falling back to reading them one by one.
+ *
+ * Firefox rejects a multi-key get when a single value is corrupt, which gives no clue about the offending key.
+ * Reading them individually recovers everything that is still readable and reports the ones that aren't.
+ */
+export async function getStorageValues<K extends DatabaseKey>(
+	storage: Pick<TornToolsStorage, "get">,
+	keys: K[],
+): Promise<{ values: unknown[]; unreadable: K[] }> {
+	try {
+		return { values: (await storage.get(keys)) as unknown[], unreadable: [] };
+	} catch {
+		const values: unknown[] = [];
+		const unreadable: K[] = [];
+
+		for (const key of keys) {
+			try {
+				values.push(await storage.get(key));
+			} catch {
+				values.push(undefined);
+				unreadable.push(key);
+			}
+		}
+
+		return { values, unreadable };
+	}
 }

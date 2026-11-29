@@ -1,8 +1,8 @@
 import { ttStorage } from "@common/utils/context";
 import { loadDatabase, userdata } from "@common/utils/data/database";
 import type { Database } from "@common/utils/data/database";
+import { getStorageValues } from "@common/utils/data/storage";
 import { hasAPIData } from "@common/utils/functions/api";
-import { isNumber } from "@common/utils/functions/utilities";
 import { browser } from "wxt/browser";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 
@@ -35,36 +35,19 @@ export async function getExportData(includeApi: boolean, isFileExport = false): 
 	const exportedKeys = Array.from(LOCAL_EXPORT_KEYS);
 	if (includeApi) exportedKeys.unshift("api");
 
-	let values: unknown[];
-	const corrupted: string[] = [];
-	try {
-		values = (await ttStorage.get(exportedKeys)) as unknown[];
-	} catch {
-		values = [];
-		for (const key of exportedKeys) {
-			try {
-				const value = await ttStorage.get(key);
-				values.push(value);
-			} catch {
-				corrupted.push(key);
-				values.push(undefined);
-			}
-		}
-	}
+	const { values, unreadable: corrupted } = await getStorageValues(ttStorage, exportedKeys);
 
 	const database: ExportDatabasePayload = {};
 
-	values
-		.filter((value) => !isNumber(value))
-		.forEach((value, index) => {
-			const key = exportedKeys[index];
+	exportedKeys.forEach((key, index) => {
+		const value = values[index];
 
-			if (corrupted.includes(key) && isFileExport) {
-				database[`${key}-corrupted`] = null;
-			} else {
-				database[key] = value as any;
-			}
-		});
+		if (corrupted.includes(key) && isFileExport) {
+			database[`${key}-corrupted`] = null;
+		} else {
+			database[key] = value as any;
+		}
+	});
 
 	sanitizeExport(database);
 

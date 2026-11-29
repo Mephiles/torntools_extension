@@ -20,6 +20,9 @@ import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 
 const isContentScript = SCRIPT_TYPE === "CONTENT";
 
+const BOOKKEEPING_KEYS = [CACHE_VERSION_KEY, FALLBACK_CACHE_KEY, NOTES_VERSION_KEY, FALLBACK_NOTES_KEY];
+const IDB_KEYS = ["cache", "notes"];
+
 function flattenCache(cache: DatabaseCache): CacheEntry[] {
 	const entries: CacheEntry[] = [];
 	for (const [sectionOrKey, sectionValue] of Object.entries(cache)) {
@@ -100,10 +103,7 @@ export class TTExtensionStorage extends TornToolsStorage {
 			return (await browser.storage.local.get([key]))[key];
 		} else {
 			const data = await browser.storage.local.get();
-			delete data[CACHE_VERSION_KEY];
-			delete data[FALLBACK_CACHE_KEY];
-			delete data[NOTES_VERSION_KEY];
-			delete data[FALLBACK_NOTES_KEY];
+			BOOKKEEPING_KEYS.forEach((bookkeepingKey) => delete data[bookkeepingKey]);
 
 			const cache = await readCache();
 			if (cache !== undefined) data.cache = cache;
@@ -113,6 +113,19 @@ export class TTExtensionStorage extends TornToolsStorage {
 
 			return data;
 		}
+	}
+
+	override async getKeys(): Promise<DatabaseKey[]> {
+		let keys: string[] | undefined;
+		try {
+			keys = await browser.storage.local.getKeys?.();
+		} catch {
+			// `getKeys()` is only available from Chrome 130 onwards.
+		}
+		if (!keys) return super.getKeys();
+
+		const stored = keys.filter((key) => !BOOKKEEPING_KEYS.includes(key));
+		return Array.from(new Set([...stored, ...IDB_KEYS])) as DatabaseKey[];
 	}
 
 	override async set(object: { [key: string]: any }) {

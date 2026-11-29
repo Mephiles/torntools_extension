@@ -16,7 +16,8 @@
 				},
 				{ "message": "Correct the 'Blackjack Strategy' suggestion for splitting eights against an 8 and 9.", "contributor": "DeKleineKobini" },
 				{ "message": "Show the gym gain estimate as soon as the gym page has loaded.", "contributor": "DeKleineKobini" },
-				{ "message": "Keep the export working when Firefox's extension storage is corrupted.", "contributor": "DeKleineKobini" }
+				{ "message": "Keep the export working when Firefox's extension storage is corrupted.", "contributor": "DeKleineKobini" },
+				{ "message": "Keep the full data dump working when Firefox's extension storage is corrupted.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },
