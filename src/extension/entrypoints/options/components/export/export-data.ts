@@ -17,7 +17,7 @@ export interface ExportData {
 	user: false | { id: number; name: string };
 	client: {
 		version: string;
-		space: number;
+		space?: number;
 	};
 	date: string;
 	database: ExportDatabasePayload;
@@ -68,11 +68,14 @@ export async function getExportData(includeApi: boolean, isFileExport = false): 
 
 	sanitizeExport(database);
 
+	// A corrupt value makes Firefox reject any whole-storage size read, so the size is simply omitted.
+	const space = await ttStorage.getSize().catch(() => undefined);
+
 	return {
 		user: hasAPIData() ? { id: userdata.profile.id, name: userdata.profile.name } : false,
 		client: {
 			version: browser.runtime.getManifest().version,
-			space: await ttStorage.getSize(),
+			...(space !== undefined && { space }),
 		},
 		date: new Date().toString(),
 		database,

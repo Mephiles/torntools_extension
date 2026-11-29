@@ -26,10 +26,12 @@
 			Version:
 			<span class="font-medium">{information.data.client.version}</span>
 		</p>
-		<p>
-			Database size:
-			<span class="font-medium">{formatBytes(information.data.client.space)}</span>
-		</p>
+		{#if information.data.client.space !== undefined}
+			<p>
+				Database size:
+				<span class="font-medium">{formatBytes(information.data.client.space)}</span>
+			</p>
+		{/if}
 	{:else if "message" in information}
 		<p class="text-muted-foreground">{information.message}</p>
 	{/if}
