@@ -4,7 +4,6 @@ import { hasAPIData } from "@common/utils/functions/api";
 import { fetchData } from "@common/utils/functions/api-fetcher";
 import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
-import { logger } from "@common/utils/functions/logger";
 import { requireSidebar } from "@common/utils/functions/requires";
 import { getUserDetails, isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
 import { getTimeUntilNextJobUpdate } from "@common/utils/functions/utilities";
@@ -45,18 +44,12 @@ async function getCompanyAddiction() {
 		const { id } = details;
 		const company_id = (userdata.job as UserCompany).id;
 
-		let response: CompanyEmployeesResponse;
-		try {
-			response = await fetchData<CompanyEmployeesResponse>("tornv2", {
-				section: "company",
-				id: company_id,
-				selections: ["employees"],
-				silent: true,
-			});
-		} catch (error) {
-			logger.error(`An error occurred when fetching company employees data, Error: ${error}`);
-			throw new Error("Failed fetching company employees.", { cause: error });
-		}
+		const response = await fetchData<CompanyEmployeesResponse>("tornv2", {
+			section: "company",
+			id: company_id,
+			selections: ["employees"],
+			silent: true,
+		});
 
 		const employee = response.employees.find((e) => e.id === id);
 		if (!employee || !("effectiveness" in employee)) return 0;
