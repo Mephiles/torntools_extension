@@ -3,8 +3,7 @@ import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
+import { requireElement } from "@common/utils/functions/requires.ts";
 import { getPageStatus, getUserBar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation";
@@ -13,9 +12,9 @@ import styles from "./gym-gain-estimate.module.css";
 const STATS = ["strength", "defense", "speed", "dexterity"] as const;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-function scheduleRefresh() {
+function scheduleRefresh(delay = 0) {
 	clearTimeout(timer);
-	timer = setTimeout(() => void refresh(), 750);
+	timer = setTimeout(refresh, delay);
 }
 
 async function refresh() {
@@ -58,11 +57,9 @@ export default class GymGainEstimateFeature extends Feature {
 	}
 
 	override initialise() {
-		addCustomListener(EVENT_CHANNELS.GYM_LOAD, scheduleRefresh);
-		addCustomListener(EVENT_CHANNELS.GYM_TRAIN, scheduleRefresh);
-		addFetchListener(({ detail }) => {
-			if (detail.page === "gym" && new URL(detail.fetch.url).searchParams.get("step") === "changeGym" && detail.json?.success) scheduleRefresh();
-		});
+		addCustomListener(EVENT_CHANNELS.GYM_LOAD, () => scheduleRefresh());
+		addCustomListener(EVENT_CHANNELS.GYM_TRAIN, () => scheduleRefresh(750));
+		addCustomListener(EVENT_CHANNELS.GYM__CHANGE_GYM, () => scheduleRefresh());
 	}
 
 	override execute() {

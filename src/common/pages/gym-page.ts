@@ -9,9 +9,7 @@ const STATS: { [stat: string]: number } = {};
 export async function setupGymPage() {
 	await requireDOMContentLoaded();
 
-	addFetchListener((event) => {
-		const { page, json, fetch } = event.detail;
-
+	addFetchListener(({ detail: { page, json, fetch } }) => {
 		if (page === "gym") {
 			const params = new URL(fetch.url).searchParams;
 			const step = params.get("step");
@@ -30,6 +28,14 @@ export async function setupGymPage() {
 				STATS[json.stat.name] = parseInt(json.stat.newValue.replaceAll(",", ""));
 
 				triggerCustomListener(EVENT_CHANNELS.GYM_TRAIN, { stats: STATS });
+			} else if (step === "changeGym") {
+				if (!json?.success) return;
+
+				const gymId = parseInt(fetch.body.gymID);
+
+				requireElement(`#gymroot img[class*='logo_'][src$='/${gymId}.png']`).then(() => {
+					triggerCustomListener(EVENT_CHANNELS.GYM__CHANGE_GYM, { gymId });
+				});
 			}
 		}
 	});

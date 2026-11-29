@@ -50,6 +50,7 @@ export enum EVENT_CHANNELS {
 	SHOP__LOAD = "SHOP__LOAD",
 	GYM_LOAD = "gym-load",
 	GYM_TRAIN = "gym-train",
+	GYM__CHANGE_GYM = "GYM__CHANGE_GYM",
 	CRIMES_LOADED = "crimes-loaded",
 	CRIMES_CRIME = "crimes-crime",
 	CRIMES2_HOME_LOADED = "crimes2-home-loaded",
@@ -130,6 +131,7 @@ export interface EventPayloads {
 	[EVENT_CHANNELS.SHOP__LOAD]: never;
 	[EVENT_CHANNELS.GYM_LOAD]: { stats: Record<string, number> };
 	[EVENT_CHANNELS.GYM_TRAIN]: { stats: Record<string, number> };
+	[EVENT_CHANNELS.GYM__CHANGE_GYM]: { gymId: number };
 	[EVENT_CHANNELS.CRIMES_LOADED]: never;
 	[EVENT_CHANNELS.CRIMES_CRIME]: never;
 	[EVENT_CHANNELS.CRIMES2_HOME_LOADED]: never;
