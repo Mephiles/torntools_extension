@@ -20,7 +20,7 @@
 				{ "message": "Show a warning text if you selected a custom sound but have non uploaded yet.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
-			"technical": []
+			"technical": [{ "message": "Cleanup old database keys that are no longer used.", "contributor": "DeKleineKobini" }]
 		}
 	},
 	{

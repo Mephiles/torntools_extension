@@ -41,7 +41,6 @@ export const DEFAULT_STORAGE = {
 	api: {
 		torn: {
 			key: new DefaultSetting<string | null>("string"),
-			online: new DefaultSetting("boolean", true),
 			error: new DefaultSetting<string | null>("string"),
 			errorCode: new DefaultSetting<number | null>("number"),
 			owner: new DefaultSetting<number | null>("number"),
@@ -62,7 +61,6 @@ export const DEFAULT_STORAGE = {
 	settings: {
 		updateNotice: new DefaultSetting("boolean", true),
 		featureDisplay: new DefaultSetting("boolean", true),
-		featureDisplayPosition: new DefaultSetting("string", "bottom-left"),
 		featureDisplayOnlyFailed: new DefaultSetting("boolean", false),
 		featureDisplayHideDisabled: new DefaultSetting("boolean", false),
 		featureDisplayHideEmpty: new DefaultSetting("boolean", true),
@@ -80,12 +78,6 @@ export const DEFAULT_STORAGE = {
 			tct: new DefaultSetting("boolean", false),
 			date: new DefaultSetting("string", "eu"),
 			time: new DefaultSetting("string", "eu"),
-		},
-		sorting: {
-			abroad: {
-				column: new DefaultSetting("string", ""),
-				order: new DefaultSetting<"none" | "asc" | "desc">("string", "none"),
-			},
 		},
 		notifications: {
 			sound: new DefaultSetting("string", "default"),
@@ -450,7 +442,6 @@ export const DEFAULT_STORAGE = {
 				warnCrime: new DefaultSetting("boolean", false),
 				rankedWarValue: new DefaultSetting("boolean", true),
 				totalChallengeContributions: new DefaultSetting("boolean", true),
-				memberRevives: new DefaultSetting("boolean", true),
 				warReportHighlight: new DefaultSetting("boolean", true),
 				ocWeights: new DefaultSetting("boolean", true),
 				submitScenarios: new DefaultSetting("boolean", false),
@@ -596,7 +587,6 @@ export const DEFAULT_STORAGE = {
 				factions: new DefaultSetting("boolean", true),
 				wars: new DefaultSetting("boolean", true),
 				abroad: new DefaultSetting("boolean", true),
-				competition: new DefaultSetting("boolean", true),
 				rankedWars: new DefaultSetting("boolean", true),
 				targets: new DefaultSetting("boolean", true),
 			},
@@ -839,7 +829,6 @@ export const DEFAULT_STORAGE = {
 			},
 			armor: {
 				name: new DefaultSetting("string", ""),
-				rarity: new DefaultSetting("string", ""),
 				defence: new DefaultSetting("string", ""),
 				set: new DefaultSetting("string", ""),
 				armorBonus: new DefaultSetting("string", ""),
@@ -881,7 +870,6 @@ export const DEFAULT_STORAGE = {
 			weapons: {
 				name: new DefaultSetting("string", ""),
 				category: new DefaultSetting("string", ""),
-				rarity: new DefaultSetting("string", ""),
 				weaponType: new DefaultSetting("string", ""),
 				damage: new DefaultSetting("string", ""),
 				accuracy: new DefaultSetting("string", ""),
@@ -890,7 +878,6 @@ export const DEFAULT_STORAGE = {
 			},
 			armor: {
 				name: new DefaultSetting("string", ""),
-				rarity: new DefaultSetting("string", ""),
 				defence: new DefaultSetting("string", ""),
 				set: new DefaultSetting("string", ""),
 				armorBonus: new DefaultSetting("string", ""),
@@ -898,7 +885,6 @@ export const DEFAULT_STORAGE = {
 			items: {
 				name: new DefaultSetting("string", ""),
 				category: new DefaultSetting("string", ""),
-				rarity: new DefaultSetting("string", ""),
 			},
 		},
 		enemies: {
@@ -964,19 +950,6 @@ export const DEFAULT_STORAGE = {
 		tradeMessage: new DefaultSetting("number", 0),
 		popup: {
 			calculatorItems: new DefaultSetting<{ id: string; amount: number }[]>("array", []),
-		},
-		vault: {
-			initialized: new DefaultSetting("boolean", false),
-			lastTransaction: new DefaultSetting("string", ""),
-			total: new DefaultSetting("number", 0),
-			user: {
-				initial: new DefaultSetting("number", 0),
-				current: new DefaultSetting("number", 0),
-			},
-			partner: {
-				initial: new DefaultSetting("number", 0),
-				current: new DefaultSetting("number", 0),
-			},
 		},
 		chatResize: new DefaultSetting<StoredResizableChats>("object", {}),
 		feedHidden: new DefaultSetting<StoredHiddenFeeds>("object", {}),
