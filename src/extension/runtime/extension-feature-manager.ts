@@ -1,3 +1,4 @@
+import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context.ts";
 import { companydata, factiondata, filters, loadDatabase, localdata, npcs, settings, storageListeners, userdata, version } from "@common/utils/data/database";
 import { checkDevice, elementBuilder } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
@@ -8,32 +9,12 @@ import { CustomTornToolsError } from "@common/utils/functions/torntools-errors.t
 import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utils/functions/utilities";
 import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utils/icons/phosphor-icons";
 import { SOURCE_SERVICE } from "@extension/services/proxy-services";
-import { ExecutionTiming } from "@features/feature";
 import "./extension-feature-manager.css";
+import { ExecutionTiming } from "@features/feature";
 import type { Feature } from "@features/feature";
 import type { FeatureManager } from "@features/feature-manager";
 
 const logger = _logger.withSection("FeatureManager");
-
-async function getErrorEventContext(event: ErrorEvent) {
-	const location = await SOURCE_SERVICE.fromSource(event.lineno, event.colno).catch(() => null);
-
-	return {
-		message: event.message,
-		filename: event.filename,
-		lineno: event.lineno,
-		colno: event.colno,
-		...(location && { mappedSource: `${location.path}:${location.line}:${location.column}` }),
-	};
-}
-
-function getRejectionEventContext(event: PromiseRejectionEvent) {
-	const reason = event.reason;
-
-	if (reason instanceof Error) return { reason: { name: reason.name, message: reason.message } };
-
-	return { reason: typeof reason === "string" ? reason.slice(0, 1_000) : String(reason), reasonType: typeof reason };
-}
 
 type FeatureSingleFn = (() => void) | (() => Promise<void>) | null;
 
