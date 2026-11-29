@@ -9,7 +9,7 @@ type BGService = BackgroundService | ProxyService<BackgroundService>;
 export function exposeDebugObjects(backgroundService: BGService) {
 	// noinspection JSUnusedGlobalSymbols
 	(globalThis as any).DebugFunctions = {
-		fullDataDump,
+		...(typeof window !== "undefined" ? { fullDataDump } : {}),
 		forceUpdateUserdata: () => backgroundService.forceUpdate("userdata"),
 		forceUpdateTorndata: () => backgroundService.forceUpdate("torndata"),
 		forceUpdateAll: () => forceUpdateAll(backgroundService),
