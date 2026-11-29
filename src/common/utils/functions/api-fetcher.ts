@@ -273,11 +273,11 @@ async function handleTimeoutError(location: FetchLocation, options: FetchOptions
 	throw { error, isLocal: false, code: CUSTOM_API_ERROR.CANCELLED };
 }
 
-async function handleTornApiState(location: FetchLocation, options: FetchOptions, error?: string, online = false, errorCode: number | null = null) {
+async function handleTornApiState(location: FetchLocation, options: FetchOptions, error?: string, errorCode: number | null = null) {
 	if (!TORN_API_PLATFORMS.includes(location) || options.silent || SCRIPT_TYPE !== "BACKGROUND") return;
 
 	if (error) {
-		await ttStorage.change({ api: { torn: { online, error, errorCode } } });
+		await ttStorage.change({ api: { torn: { error, errorCode } } });
 		await setBadge("error");
 	} else {
 		await getBadgeText()
@@ -286,7 +286,7 @@ async function handleTornApiState(location: FetchLocation, options: FetchOptions
 			})
 			.catch(() => logger.error("Couldn't get the badge text."));
 
-		await ttStorage.change({ api: { torn: { online: true, error: "", errorCode: null } } });
+		await ttStorage.change({ api: { torn: { error: "", errorCode: null } } });
 	}
 }
 
@@ -320,12 +320,12 @@ async function handleApiError(location: FetchLocation, options: FetchOptions, re
 		if (result.error instanceof HTTPException) {
 			const error = result.error.asObject();
 
-			await handleTornApiState(location, options, result.error.toString(), false, error.code);
+			await handleTornApiState(location, options, result.error.toString(), error.code);
 
 			throw error;
 		}
 
-		await handleTornApiState(location, options, result.error.error, result.error.code !== 9, result.error.code);
+		await handleTornApiState(location, options, result.error.error, result.error.code);
 
 		throw result.error;
 	}
