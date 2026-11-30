@@ -257,7 +257,7 @@ export function createQuickItemsController(options: QuickItemsControllerOptions)
 
 			dataset.action = action.name;
 		} else if (typeof id === "number" && isEquipable(id, ITEM_RESOLVER.getStaticItem(id)?.type ?? "")) {
-			dataset.equipPosition = getEquipPosition(id, ITEM_RESOLVER.getStaticItem(id)?.type ?? "");
+			dataset.equipPosition = getEquipPosition(id, ITEM_RESOLVER.getStaticItem(id)?.sub_type ?? "");
 		}
 
 		const itemWrap = elementBuilder({

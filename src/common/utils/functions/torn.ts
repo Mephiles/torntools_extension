@@ -3,12 +3,11 @@ import { COMMON_PROPERTY_TYPES } from "@common/constants/torn/properties.ts";
 import { INFORMATION_RETRIEVER, ITEM_RESOLVER } from "@common/utils/context";
 import { settings, torndata, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { logger } from "@common/utils/functions/logger";
 import { requireCondition, requireElement } from "@common/utils/functions/requires";
 import { getCookie, isIntNumber, TO_MILLIS } from "@common/utils/functions/utilities";
 import { torntools } from "@common/utils/icons/torntools";
 import type { TornCalendarActivity, TornCalendarResponse, TornInventoryItemType, UserLastActionStatusEnum, UserStock } from "tornapi-typescript";
-import { elementBuilder, findParent, getSearchParameters, isElement } from "./dom";
+import { elementBuilder, findParent, getSearchParameters } from "./dom";
 import { findAllElements, findElement, findElementWithText } from "./find-elements";
 import { convertToNumber, formatNumber } from "./formatting";
 
@@ -2482,105 +2481,6 @@ export const RANKS: Record<string, number> = {
 	Elite: 25,
 	Invincible: 26,
 };
-
-/*
- * XID extraction
- */
-export interface ExtractedXID {
-	item: number;
-	xid: number;
-}
-
-/**
- * Credits to TornPDA for the following code, which this is based on:
- * https://github.com/Manuito83/torn-pda/blob/master/lib/utils/js_snippets/js_quick_items.dart
- */
-export function extractXIDFromDOM(root: ParentNode): ExtractedXID[] {
-	const nodes = findAllElements("li[data-item][data-category='Temporary']", root);
-	if (!nodes.length) return [];
-
-	return nodes
-		.map((node) => {
-			try {
-				const itemString = node.getAttribute("data-item") || node.getAttribute("data-itemid");
-				if (!itemString) return null;
-
-				const equipButton = findElement('[data-action="equip"], [data-action="unequip"], button[name="equip"], button[name="unequip"]', node, true);
-				const xidString = extractRawXIDFromDataset(node) || extractRawXIDFromDataset(equipButton);
-				if (!xidString) return null;
-
-				if (itemString === xidString) return null;
-
-				return { item: parseInt(itemString), xid: parseInt(xidString) };
-			} catch (error) {
-				logger.warn("Something went wrong when extracting XID's from the DOM.", error);
-				return null;
-			}
-		})
-		.filter((row) => row !== null);
-}
-
-function extractRawXIDFromDataset(element: HTMLElement | null): string | null {
-	if (!element) return null;
-
-	return (element.dataset.armoryid || element.getAttribute("data-armoryid") || element.dataset.id || element.getAttribute("data-id")) ?? null;
-}
-
-export function extractXIDFromMutations(mutations: MutationRecord[]) {
-	return Array.from(new Set(mutations.flatMap((m) => Array.from(m.addedNodes))))
-		.filter(isElement)
-		.flatMap(extractXIDFromDOM)
-		.filter((x) => x !== null);
-}
-
-export function extractXIDFromJson(json: any): ExtractedXID[] {
-	if (!json) return [];
-
-	const items = json.items || json.list || json.data || json;
-	if (!items) return [];
-
-	if (Array.isArray(items)) {
-		return items
-			.filter((x) => !!x)
-			.filter((item) => (item.type2 || item.type || item.category || item.itemType) === "Temporary")
-			.map<ExtractedXID | null>((id) => {
-				const itemId = id.ID || id.id || id.itemID || id.itemId || id.number || id.item;
-				if (!itemId) return null;
-
-				const xid = id.UID || id.uid || id.instanceId || id.instance_id || id.armoryID || id.armoryId || id.equip_id || id.equipId || id.id || id.ID;
-				if (!xid) return null;
-
-				return { item: parseInt(itemId), xid: parseInt(xid) };
-			})
-			.filter((x) => x !== null);
-	} else if (typeof items === "object") {
-		return Object.values(items).flatMap((x) => extractXIDFromJson(x));
-	}
-
-	return [];
-}
-
-export function extractXIDFromHTML(html: string): ExtractedXID[] {
-	const parser = new DOMParser();
-	const parsedDocument = parser.parseFromString(html, "text/html");
-	const nodes = findAllElements('li[data-item][data-category="Temporary"]', parsedDocument);
-	if (!nodes.length) return [];
-
-	return nodes
-		.map<ExtractedXID | null>((li) => {
-			const itemId = li.getAttribute("data-item") || li.getAttribute("data-itemid");
-			if (!itemId) return null;
-
-			const armoryId =
-				li.getAttribute("data-armoryid") || li.getAttribute("data-id") || findElement(`[data-id]:not([data-id='${itemId}'])`, li, true)?.dataset?.id;
-			if (!armoryId) return null;
-
-			return { item: parseInt(itemId), xid: parseInt(armoryId) };
-		})
-		.filter((x) => x !== null);
-}
-
-// End of XID extraction
 
 export function extractFactionsFromPage() {
 	const factionLinks = findAllElements<HTMLAnchorElement>(".users-list > li .user.faction");
