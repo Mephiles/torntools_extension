@@ -39,8 +39,10 @@
 
 		<section class="space-y-2">
 			<h3 class="text-sm font-bold">Other</h3>
-			<div class="grid gap-2">
+			<div class="grid gap-2 sm:grid-cols-2">
 				<MaintenanceActionCard action="reinitialize-timers" label="Reinitialize timers" variant="outline" />
+				<MaintenanceActionCard action="data-dump-reduced" label="Data dump (reduced)" variant="outline" />
+				<MaintenanceActionCard action="data-dump-full" label="Data dump (full)" variant="outline" />
 			</div>
 		</section>
 	</div>

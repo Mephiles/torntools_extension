@@ -1,10 +1,11 @@
 import { loadDatabase, migrateDatabase } from "@common/utils/data/database.ts";
+import { fullDataDump } from "@common/utils/functions/pages-debug";
 import { toast } from "svelte-sonner";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 
 export type ForceTarget = "userdata" | "torndata" | "stocks" | "factiondata" | "companydata";
 export type ClearAction = `clear-${ForceTarget}`;
-export type MaintenanceAction = ForceTarget | ClearAction | "reinitialize-timers" | "clear-cache";
+export type MaintenanceAction = ForceTarget | ClearAction | "reinitialize-timers" | "clear-cache" | "data-dump-reduced" | "data-dump-full";
 
 const forceTargets: ForceTarget[] = ["userdata", "torndata", "stocks", "factiondata", "companydata"];
 const clearActions: ClearAction[] = ["clear-userdata", "clear-torndata", "clear-stocks", "clear-factiondata", "clear-companydata"];
@@ -25,6 +26,9 @@ export async function runMaintenanceAction(action: MaintenanceAction) {
 		} else if (action === "clear-cache") {
 			await BACKGROUND_SERVICE.clearCache();
 			toast.success("Cleared cache.");
+		} else if (action === "data-dump-reduced" || action === "data-dump-full") {
+			fullDataDump(action === "data-dump-reduced");
+			toast.success("Downloaded the data dump.");
 		} else if (isForceTarget(action)) {
 			const result = await BACKGROUND_SERVICE.forceUpdate(action);
 			if (!result.success) {

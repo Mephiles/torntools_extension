@@ -25,7 +25,7 @@ export function exposeDebugObjects(backgroundService: BGService) {
 	};
 }
 
-function fullDataDump(reduction: boolean = true) {
+export function fullDataDump(reduction: boolean = true) {
 	readFullStorage().then((storage) => {
 		if (isReadableObject(storage.api)) {
 			Object.values(storage.api).forEach((x: any) => {
@@ -92,12 +92,15 @@ function fullDataDump(reduction: boolean = true) {
 		}
 
 		const data = JSON.stringify(storage, null, 4);
+		const url = window.URL.createObjectURL(new Blob([data], { type: "octet/stream" }));
 
 		elementBuilder({
 			type: "a",
-			href: window.URL.createObjectURL(new Blob([data], { type: "octet/stream" })),
+			href: url,
 			attributes: { download: "torntools-full-data-dump.json" },
 		}).click();
+
+		window.URL.revokeObjectURL(url);
 	});
 }
 
