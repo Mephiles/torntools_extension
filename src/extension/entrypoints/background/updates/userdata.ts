@@ -2,8 +2,8 @@ import { ttStorage } from "@common/utils/context";
 import { api, attackHistory, loadDatabase, notifications, settings, setUserdata, userdata } from "@common/utils/data/database";
 import type { DatabaseUserdata } from "@common/utils/data/database";
 import type { NotificationMap, StoredUserdata } from "@common/utils/data/default-database";
-import { buildFetchRequest, fetchData, mergeOptions } from "@common/utils/functions/api-fetcher";
-import type { FetchOptions, FetchRequest } from "@common/utils/functions/api-fetcher";
+import { fetchData } from "@common/utils/functions/api-fetcher";
+import type { FetchOptions } from "@common/utils/functions/api-fetcher";
 import { setBadge } from "@common/utils/functions/extension";
 import { applyPlural, capitalizeText, formatTime } from "@common/utils/functions/formatting";
 import { logger } from "@common/utils/functions/logger";
@@ -171,7 +171,7 @@ export async function updateUserdata(forceUpdate = false) {
 		params: { cat: "all", timestamp: Math.floor(Date.now() / 1000) },
 	};
 	const fetchedUserdata = await fetchData<FetchedUserdata>("tornv2", fetchOptions);
-	validateUserdataResponse(fetchedUserdata, buildFetchRequest("tornv2", mergeOptions(fetchOptions)));
+	validateUserdataResponse(fetchedUserdata);
 
 	const oldUserdata = (await loadDatabase()).userdata;
 	const newUserdata: StoredUserdata = {
@@ -859,8 +859,17 @@ function wasOnlineRecently(): boolean {
 	return !hasTimePassed(lastActionTimestamp * TO_MILLIS.SECONDS, TO_MILLIS.MINUTES * 5 + settings.apiUsage.delayEssential * 1_000);
 }
 
-function validateUserdataResponse(fetchedUserdata: FetchedUserdata, _request: FetchRequest) {
-	if (!fetchedUserdata?.profile?.id) throw new Error("Aborted updating due to an unexpected response.");
+function validateUserdataResponse(fetchedUserdata: FetchedUserdata) {
+	if (!fetchedUserdata?.profile?.id) {
+		logger.warn("Returned userdata result wasn't complete.", {
+			present: {
+				userdata: !!fetchedUserdata,
+				profile: !!fetchedUserdata?.profile,
+				id: !!fetchedUserdata?.profile?.id,
+			},
+		});
+		throw new Error("Aborted updating due to an unexpected response (no id present).");
+	}
 
 	if (api.torn.owner && api.torn.owner !== fetchedUserdata.profile.id) {
 		throw new Error(`Aborted updating since it seems you received the data from ${fetchedUserdata.profile.id} instead of ${api.torn.owner}.`);
