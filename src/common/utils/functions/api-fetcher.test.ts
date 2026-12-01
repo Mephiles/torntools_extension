@@ -58,7 +58,7 @@ describe("api-fetcher", () => {
 			expect(request).toEqual({
 				url: "https://api.torn.com/v2/user/?selections=profile%2Cbars%2Cprofile&legacy=profile",
 				method: "GET",
-				headers: { Authorization: "ApiKey abc" },
+				headers: { Authorization: "ApiKey abc", "X-Http-Status-Codes": "true" },
 			});
 		});
 
