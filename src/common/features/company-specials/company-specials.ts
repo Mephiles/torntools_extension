@@ -181,7 +181,7 @@ async function calculateSpies(json: any) {
 								}
 							})
 							.catch((error) => {
-								logger.error("Couldn't store your spy to TornStats.", error);
+								logger.to("local").error("Couldn't store your spy to TornStats.", error);
 								specialContext.appendChild(
 									elementBuilder({
 										type: "div",

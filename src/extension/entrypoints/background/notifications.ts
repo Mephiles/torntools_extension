@@ -45,8 +45,7 @@ class AudioPlayer {
 			} satisfies OffscreenMessage);
 		} catch {
 			// Offscreen document may have been destroyed by the browser.
-			// This is expected — fail silently without propagating an error.
-			logger.warn("Audio playback unavailable (offscreen document not ready).");
+			logger.to("local").warn("Audio playback unavailable (offscreen document not ready).");
 		}
 	}
 

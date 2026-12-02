@@ -107,7 +107,7 @@ function triggerGauge() {
 				});
 			}
 
-			logger.error("Failed to scout ff for the honor bars.", reason);
+			logger.to("local").error("Failed to scout ff for the honor bars.", reason);
 		})
 		.finally(() => (scoutLock = false));
 }

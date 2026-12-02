@@ -86,7 +86,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 	logError(info: string | string[], error: any, remoteContext?: unknown) {
 		if (error?.message === "Extension context invalidated.") return;
 		if (error?.message === "Maximum cycles reached." && !settings.developer) {
-			logger.remote.error(info, error);
+			logger.to("remote").error(info, error);
 			return;
 		}
 

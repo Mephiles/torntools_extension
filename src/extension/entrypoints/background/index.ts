@@ -116,8 +116,8 @@ async function onAlarm(alarm: Alarm) {
 function clearCache() {
 	ttCache
 		.refresh()
-		.catch(() => {
-			logger.warn("Failed to properly refresh the cache, moving over to clearing it entirely.");
+		.catch((cause) => {
+			logger.warn("Failed to properly refresh the cache, moving over to clearing it entirely.", cause);
 			return ttCache.clear();
 		})
 		.catch((error) => logger.error("Error while refreshing and clearing cache.", error));
@@ -165,11 +165,16 @@ export default defineBackground(() => {
 	}
 	self.addEventListener("error", (event) => {
 		getErrorEventContext(event)
-			.then((context) => logger.remote.withRemoteContext(context).error("Uncaught window error in the background: ", event.error ? event.error : event))
+			.then((context) =>
+				logger
+					.to("remote")
+					.withRemoteContext(context)
+					.error("Uncaught window error in the background: ", event.error ? event.error : event),
+			)
 			.catch(noop);
 	});
 	self.addEventListener("unhandledrejection", (event) => {
-		logger.remote.error("Uncaught promise rejection in the background:", event.reason, getRejectionEventContext(event));
+		logger.to("remote").error("Uncaught promise rejection in the background:", event.reason, getRejectionEventContext(event));
 	});
 	exposeDebugObjects(backgroundService);
 });

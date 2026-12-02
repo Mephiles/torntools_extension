@@ -46,7 +46,7 @@ async function showFF(force: boolean) {
 			fillFF(list, Object.values(scouts));
 		})
 		.catch((reason) => {
-			logger.error("Failed to scout ff for the faction.", reason);
+			logger.to("local").error("Failed to scout ff for the faction.", reason);
 		});
 }
 

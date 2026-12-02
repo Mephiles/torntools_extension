@@ -11,7 +11,7 @@ export function injectEfficientRehabListeners(pageWindow: Window = window) {
 		const rehabPercentages = JSON.parse($slider.attr("data-percentages")!) || [];
 
 		if (!(ticks in rehabPercentages)) {
-			logger.warn("Failed to update the rehab amount due to it being an invalid amount of ticks");
+			logger.warn("Failed to update the rehab amount due to it being an invalid amount of ticks", rehabPercentages);
 			return;
 		}
 

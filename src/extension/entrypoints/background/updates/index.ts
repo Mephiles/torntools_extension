@@ -104,11 +104,11 @@ export async function timedUpdates() {
 
 	function logError(message: any, error: any) {
 		if (error.code === CUSTOM_API_ERROR.NO_PERMISSION) {
-			logger.warn(`You disabled our permission to call the API!`);
+			logger.to("local").warn(`You disabled our permission to call the API!`);
 		} else if (error.code === CUSTOM_API_ERROR.NO_NETWORK) {
-			logger.warn(`Error due to no internet while ${message}.`);
+			logger.to("local").warn(`Error due to no internet while ${message}.`);
 		} else if (error.code === CUSTOM_API_ERROR.CANCELLED) {
-			logger.warn(`Error due to requests taking too long while ${message}.`);
+			logger.to("local").warn(`Error due to requests taking too long while ${message}.`);
 		} else if (isTornApiError(error)) {
 			if (isTemporaryTornApiError(error.code)) {
 				logger.info(`Torn's API is temporarily unavailable while ${message}.`, error);

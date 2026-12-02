@@ -36,7 +36,7 @@ async function showFF(information: any) {
 			if ("error" in reason) {
 				showResult({ player_id: userId, message: reason.error, message_short: reason.error, isError: true });
 			} else {
-				logger.error("Failed to scout ff for the mini profile.", reason);
+				logger.to("local").error("Failed to scout ff for the mini profile.", reason);
 			}
 		});
 }
