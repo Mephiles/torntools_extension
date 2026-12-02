@@ -861,13 +861,14 @@ function wasOnlineRecently(): boolean {
 
 function validateUserdataResponse(fetchedUserdata: FetchedUserdata) {
 	if (!fetchedUserdata?.profile?.id) {
-		logger.warn("Returned userdata result wasn't complete.", {
+		logger.to("remote").warn("Returned userdata result wasn't complete.", {
 			present: {
 				userdata: !!fetchedUserdata,
 				profile: !!fetchedUserdata?.profile,
 				id: !!fetchedUserdata?.profile?.id,
 			},
 		});
+		logger.to("local").warn("Returned userdata result wasn't complete.", fetchedUserdata);
 		throw new Error("Aborted updating due to an unexpected response (no id present).");
 	}
 
