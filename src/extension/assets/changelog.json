@@ -36,7 +36,8 @@
 				{ "message": "Minor change in 'Company Addiction' to make it easier to read.", "contributor": "DeKleineKobini" },
 				{ "message": "Block full data dumps being done where no DOM is available.", "contributor": "DeKleineKobini" },
 				{ "message": "Allow the Torn API to use proper HTTP status codes in its response.", "contributor": "DeKleineKobini" },
-				{ "message": "Refactor the way we decide what logs go where.", "contributor": "DeKleineKobini" }
+				{ "message": "Refactor the way we decide what logs go where.", "contributor": "DeKleineKobini" },
+				{ "message": "Tweak what logs we send remotely when opted in.", "contributor": "DeKleineKobini" }
 			]
 		}
 	},
