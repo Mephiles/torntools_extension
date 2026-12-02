@@ -90,7 +90,7 @@
 {/if}
 
 <p class={styles.source}>
-	<a href="https://www.torn.com/forums.php#/p=threads&amp;f=61&amp;t=15931028" target="_blank" rel="noreferrer">Car recommendations</a>
+	<a href="https://www.torn.com/forums.php#/p=threads&amp;f=61&amp;t=16126414" target="_blank" rel="noreferrer">Car recommendations</a>
 </p>
 
 <div class={styles.rows}>

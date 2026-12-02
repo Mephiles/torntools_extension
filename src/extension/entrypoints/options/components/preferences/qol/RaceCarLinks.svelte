@@ -46,7 +46,7 @@
 
 <PreferenceSectionCard title="Race Car Selector">
 	<div class="mb-1">
-		<ReferenceSourceLink url="https://www.torn.com/forums.php#/p=threads&amp;f=61&amp;t=15931028">Car recommendations</ReferenceSourceLink>
+		<ReferenceSourceLink url="https://www.torn.com/forums.php#/p=threads&amp;f=61&amp;t=16126414">Car recommendations</ReferenceSourceLink>
 	</div>
 	<StorageSwitch path="settings.pages.racing.carSelector" label="Auto-select your car for each race" />
 
