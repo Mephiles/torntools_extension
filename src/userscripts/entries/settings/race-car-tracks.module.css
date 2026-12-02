@@ -10,6 +10,17 @@
 	padding: 7px 8px 7px 25px;
 }
 
+.source {
+	font-size: 11px;
+	line-height: 1.35;
+	margin: 0;
+	padding: 4px 8px 4px 25px;
+
+	& a {
+		color: var(--tt-settings-accent, inherit);
+	}
+}
+
 .row {
 	align-items: center;
 	display: flex;

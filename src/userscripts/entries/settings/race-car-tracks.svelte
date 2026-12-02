@@ -89,6 +89,10 @@
 	<p class={styles.message}>{message}</p>
 {/if}
 
+<p class={styles.source}>
+	<a href="https://www.torn.com/forums.php#/p=threads&amp;f=61&amp;t=15931028" target="_blank" rel="noreferrer">Car recommendations</a>
+</p>
+
 <div class={styles.rows}>
 	{#each TRACKS as track (track.id)}
 		{@const stored = storedCar(track.id)}
