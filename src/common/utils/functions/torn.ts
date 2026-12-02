@@ -1611,11 +1611,11 @@ export function isSellable(id: number) {
 }
 
 export function isFlying() {
-	return document.body.dataset.traveling === "true";
+	return document.body?.dataset.traveling === "true";
 }
 
 export function isAbroad() {
-	return !isFlying() && document.body.dataset.abroad === "true";
+	return !isFlying() && document.body?.dataset.abroad === "true";
 }
 
 type CountryOption = "south-africa";
@@ -2019,6 +2019,13 @@ export function getPageStatus() {
 	if (findElement(".captcha", true)) return { access: false, message: "Captcha required" };
 	else if (findElement(".dirty-bomb", true)) return { access: false, message: "Dirty bomb screen" };
 	else if (is2FACheckPage()) return { access: false, message: "2 Factor Authentication" };
+
+	if (isFlying() || isAbroad()) {
+		const page = getPage();
+		if (page === "item") {
+			return { access: false, message: "This area is unavailable while you're traveling. " };
+		}
+	}
 
 	return { access: true };
 }
