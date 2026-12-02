@@ -9,10 +9,13 @@ export default defineContentScript({
 		"https://*.torn.com/logout.php*",
 		"https://*.torn.com/api.html*",
 		"https://*.torn.com/swagger.php*",
+		"https://*.torn.com/swagger/openapi.json*",
 		"https://*.torn.com/joblisting.php*",
 		"https://wiki.torn.com/*",
 		"https://api.torn.com/*",
+		"https://api-playground.torn.com/*",
 		"https://editor.torn.com/*",
+		"https://captures.torn.com/*",
 	],
 
 	runAt: "document_start",
