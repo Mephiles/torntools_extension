@@ -208,6 +208,7 @@ export const NON_ATTACKABLE_ACCOUNT_IDS = NON_ATTACKABLE_ACCOUNTS.map(({ id }) =
 
 export const ATTACKABLE_NPCS = [
 	4, // Duke
+	10, // Scrooge
 	15, // Leslie
 	19, // Jimmy
 	20, // Fernando
