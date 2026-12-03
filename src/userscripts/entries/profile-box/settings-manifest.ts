@@ -1,7 +1,7 @@
 import type { SettingsManifest } from "@userscripts/settings/settings-manifest.ts";
 
 const settingsManifest: SettingsManifest = {
-	settings: [{ path: "settings.pages.profile.boxFetch", label: "Profile box: automatically fetch data from the API" }],
+	settings: [{ path: "settings.pages.profile.boxFetch", label: "Automatically fetch data from the API for the personal stats in the profile box" }],
 	overrides: [
 		{ path: "settings.pages.profile.box", value: true },
 		{ path: "settings.pages.profile.boxStats", value: true },
