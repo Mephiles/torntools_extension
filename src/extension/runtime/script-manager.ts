@@ -129,6 +129,7 @@ import HideAttackButtonsFeature from "@features/hide-attack-buttons/hide-attack-
 import HideCasinoGamesFeature from "@features/hide-casino-games/hide-casino-games";
 import HideChatFeature from "@features/hide-chat/hide-chat";
 import HideCrimeFlavourTextFeature from "@features/hide-crime-flavour-text/hide-crime-flavour-text";
+import HideCardSkimmingSellButtonFeature from "@features/hide-card-skimming-sell-button/hide-card-skimming-sell-button";
 import HideGymHighlightFeature from "@features/hide-gym-highlight/hide-gym-highlight";
 import HideIconsFeature from "@features/hide-icons/hide-icons";
 import HideLeaveButtonsFeature from "@features/hide-leave-buttons/hide-leave-buttons";
@@ -421,6 +422,7 @@ export function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new PickpocketingFilterFeature());
 		FEATURE_MANAGER.registerFeature(new HideCrimeFlavourTextFeature());
 		FEATURE_MANAGER.registerFeature(new SearchForCashChanceFilterFeature());
+		FEATURE_MANAGER.registerFeature(new HideCardSkimmingSellButtonFeature());
 	} else if (page === "factions") {
 		setupFactionsPage().catch(logger.debug);
 		FEATURE_MANAGER.registerFeature(new AbroadEnergyWarningFeature());

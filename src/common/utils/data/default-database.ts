@@ -529,6 +529,7 @@ export const DEFAULT_STORAGE = {
 				flavourTextControls: new DefaultSetting("boolean", true),
 				hideFlavourText: new DefaultSetting("boolean", false),
 				searchForCashChanceFilter: new DefaultSetting("boolean", true),
+				hideCardSkimmingSellButton: new DefaultSetting("boolean", true),
 			},
 			elimination: {
 				filter: new DefaultSetting("boolean", false),
