@@ -1702,7 +1702,7 @@ export function getPage() {
 }
 
 export function isPageWithSidebar(): boolean {
-	return !["attack", "poker-fullscreen"].includes(getPage());
+	return !["attack", "poker-fullscreen", "pc"].includes(getPage());
 }
 
 export function isCaptcha() {
