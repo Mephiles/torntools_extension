@@ -4,7 +4,7 @@ import { mobile, tablet } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
-import { getPageStatus, updateReactInput } from "@common/utils/functions/torn";
+import { getMoneyOnHand, getPageStatus, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 
 function addListener() {
@@ -19,7 +19,7 @@ function addListener() {
 		if ((mobile || tablet) && !listing.children[0].matches("[class*='sellerRow__'][class*='expanded__']")) return;
 
 		const quantityAvailable = convertToNumber(findElement("[class*='available__']", listing).textContent);
-		const moneyOnHand = convertToNumber(findElement("#user-money").dataset.money);
+		const moneyOnHand = getMoneyOnHand();
 		const itemPrice = convertToNumber(findElement("[class*='price__']", listing).textContent);
 		const purchasableQuantity = Math.min(quantityAvailable, Math.floor(moneyOnHand / itemPrice));
 

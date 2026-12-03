@@ -2748,3 +2748,7 @@ export function getUserActivity(element: ParentNode): UserActivityStatus | "" {
 
 	return "";
 }
+
+export function getMoneyOnHand(): number {
+	return convertToNumber(findElement("#user-money").dataset.money);
+}
