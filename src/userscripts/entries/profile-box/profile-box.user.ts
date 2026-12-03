@@ -1,5 +1,5 @@
 import { createOverlay } from "@common/pages/global-page";
-import { FEATURE_MANAGER, ttStorage } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { setUserdata, userdata } from "@common/utils/data/database";
 import { fetchData } from "@common/utils/functions/api-fetcher";
@@ -9,44 +9,43 @@ import { registerCoreUserscriptContext } from "@userscripts/runtime/context/scri
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
 import { requiresAPIKey } from "@userscripts/runtime/script-fetch";
-import type { UserPersonalStatsFull, UserWorkStatsResponse } from "tornapi-typescript";
+import { applySettingsDefaults, getEffectiveSettings } from "@userscripts/settings/shared-settings";
+import type { UserBattleStatsResponse, UserPersonalStatsFull, UserWorkStatsResponse } from "tornapi-typescript";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {
 	registerCoreUserscriptContext();
-	await registerDatabaseUserscriptContext("tt_pb", settingsManifest);
+
+	await applySettingsDefaults({ pages: { profile: { boxSpy: false } } });
+
+	const settings = getEffectiveSettings();
+	const spiesEnabled = settings.external.tornstats || settings.external.yata;
+
+	await registerDatabaseUserscriptContext("tt_pb", {
+		...settingsManifest,
+		overrides: [...(settingsManifest.overrides ?? []), { path: "settings.apiUsage.user.battlestats", value: spiesEnabled }],
+	});
 	registerNetworkUserscriptContext();
 
 	const key = await requiresAPIKey();
-	await fetchProfileUserdata(key);
+	await fetchProfileUserdata(key, spiesEnabled);
 
 	createOverlay();
-
-	await ttStorage.change({
-		settings: {
-			pages: {
-				profile: {
-					boxSpy: false,
-					boxStakeout: false,
-					boxAttackHistory: false,
-				},
-			},
-		},
-	});
 
 	FEATURE_MANAGER.registerFeature(new ProfileBoxFeature());
 })();
 
-async function fetchProfileUserdata(key: string) {
+async function fetchProfileUserdata(key: string, includeBattlestats: boolean) {
 	const cached = ttCache.get("tt-profile-box-data");
-	if (cached) {
+	// A cached entry without battlestats while they are wanted means the user just enabled a connection.
+	if (cached && (!includeBattlestats || cached.battlestats)) {
 		setUserdata({ ...userdata, ...cached });
 		return;
 	}
 
-	const data = await fetchData<UserWorkStatsResponse & UserPersonalStatsFull>("tornv2", {
+	const data = await fetchData<UserWorkStatsResponse & UserPersonalStatsFull & UserBattleStatsResponse>("tornv2", {
 		section: "user",
-		selections: ["workstats", "personalstats"],
+		selections: includeBattlestats ? ["workstats", "personalstats", "battlestats"] : ["workstats", "personalstats"],
 		key: key,
 		includeKey: true,
 		params: { cat: "all" },
