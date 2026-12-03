@@ -1,6 +1,7 @@
 import { CRIMES2 } from "@common/pages/crimes2-page";
 import { settings, storageListeners } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
+import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { Feature } from "@features/feature";
 
 const ROWS = ".crime-root .virtual-item";
@@ -44,13 +45,13 @@ function observeCrimeRoot(crimeRoot: Element) {
 function hideSellButton() {
 	if (!observedRoot || !settings.pages.crimes2.hideCardSkimmingSellButton) return;
 
-	for (const row of observedRoot.querySelectorAll(ROWS)) {
-		const isSellCardDetailsRow = Array.from(row.querySelectorAll(OPTION_SECTIONS)).some(
+	for (const row of findAllElements(ROWS, observedRoot)) {
+		const isSellCardDetailsRow = findAllElements(OPTION_SECTIONS, row).some(
 			(section) => section.textContent?.trim() === "Sell Card Details",
 		);
 		if (!isSellCardDetailsRow) continue;
 
-		const button = row.querySelector<HTMLButtonElement>(SELL_BUTTON);
+		const button = findElement<HTMLButtonElement>(SELL_BUTTON, row, true);
 		if (!button) continue;
 
 		const target = button.closest<HTMLElement>('[class*="commitButtonSection"]') ?? button;
@@ -66,7 +67,7 @@ function removeSellButton() {
 	observer = undefined;
 	observedRoot = undefined;
 
-	for (const target of document.querySelectorAll<HTMLElement>(HIDDEN_ATTRIBUTE)) {
+	for (const target of findAllElements<HTMLElement>(HIDDEN_ATTRIBUTE)) {
 		target.hidden = false;
 		target.removeAttribute("data-tt-card-skimming-sell-hidden");
 	}
@@ -75,7 +76,7 @@ function removeSellButton() {
 function applyToCurrentPage() {
 	if (!settings.pages.crimes2.hideCardSkimmingSellButton || !window.location.hash.includes(CRIMES2.CARD_SKIMMING)) return;
 
-	const crimeRoot = document.querySelector(".crime-root");
+	const crimeRoot = findElement(".crime-root", document, true);
 	if (!crimeRoot) return;
 
 	observeCrimeRoot(crimeRoot);
