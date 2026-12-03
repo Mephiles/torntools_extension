@@ -28,6 +28,7 @@ export function setupCrimesV2Page() {
 
 				// If any new crime needs a filter, add it here.
 				const CRIMES_MAPPING: Record<string, (typeof CRIMES2)[keyof typeof CRIMES2]> = {
+					cardskimming: "cardskimming",
 					pickpocketing: "pickpocketing",
 					// Search for Cash is reached as #/searchforcash, but accept the dashed form too.
 					searchforcash: "searchforcash",
@@ -56,6 +57,7 @@ export function setupCrimesV2Page() {
 
 export const CRIMES2 = {
 	__UNKNOWN__: "__UNKNOWN__",
+	CARD_SKIMMING: "cardskimming",
 	BURGLARY: "burglary",
 	PICKPOCKETING: "pickpocketing",
 	SEARCH_FOR_CASH: "searchforcash",

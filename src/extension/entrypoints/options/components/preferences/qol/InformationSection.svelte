@@ -137,6 +137,11 @@
 				label="Search for Cash"
 				description="Disable the places below a minimum success chance."
 			/>
+			<StorageSwitch
+				path="settings.pages.crimes2.hideCardSkimmingSellButton"
+				label="Card Skimming sell button"
+				description="Hide the Sell button to avoid accidentally selling recovered card details."
+			/>
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 	<PreferenceSectionCard title="Lists">
