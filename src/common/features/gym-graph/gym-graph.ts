@@ -10,7 +10,7 @@ import { formatDate, formatNumber } from "@common/utils/functions/formatting";
 import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, hasDarkMode } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS, readableErrorMessage } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 import { Chart, registerables } from "chart.js";
 
@@ -239,15 +239,15 @@ async function showGraph() {
 }
 
 function errorHandling(error: any) {
-	if (typeof error !== "object" || !("error" in error)) {
-		return JSON.stringify(error);
+	if (typeof error !== "object" || error === null || !("error" in error)) {
+		return readableErrorMessage(error);
 	}
 
 	if (error.error instanceof HTTPException) {
 		return error.error.message;
 	}
 
-	if ("code" in error.error) {
+	if (typeof error.error === "object" && error.error !== null && "code" in error.error) {
 		const code = error.error.code;
 
 		switch (code) {

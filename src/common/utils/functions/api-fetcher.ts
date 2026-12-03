@@ -1,6 +1,6 @@
 import { DATA_FETCHER, OFFLOAD_SERVICE, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import type { FetchResponse } from "@common/utils/context";
-import { api, settings } from "@common/utils/data/database";
+import { api, loadDatabase, settings } from "@common/utils/data/database";
 import { getBadgeText, setBadge } from "@common/utils/functions/extension";
 import { logger } from "@common/utils/functions/logger";
 import { getRFC } from "@common/utils/functions/torn";
@@ -70,6 +70,9 @@ export async function fetchData<R = any>(location: FetchLocation, partialOptions
 	if (SCRIPT_TYPE !== "BACKGROUND" && !RUNTIME_INFORMATION.isUserscript() && !CSP_ALLOWED_PLATFORMS.includes(location)) {
 		return OFFLOAD_SERVICE.fetchRelay(location, options);
 	}
+
+	// The background may receive a relay before its own startup load finished, and the URL needs the stored API keys.
+	if (SCRIPT_TYPE === "BACKGROUND") await loadDatabase();
 
 	const request = buildFetchRequest(location, options);
 
