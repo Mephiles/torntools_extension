@@ -1,14 +1,18 @@
 import { describe, expect, it, mock } from "bun:test";
 
-mock.module("../data/database", () => ({
+const database = {
 	settings: { apiUsage: { comment: "" }, formatting: {} },
 	api: { torn: { key: "" }, tornstats: { key: "" }, yata: { key: "" }, ffScouter: { key: "" } },
 	torndata: {},
 	userdata: {},
-}));
+};
+const loadDatabase = mock(async () => {});
 
+mock.module("../data/database", () => ({ ...database, loadDatabase }));
+
+import { setDataFetcher } from "@common/utils/context";
 import type { FetchOptions } from "./api-fetcher";
-import { buildFetchRequest, HTTPException } from "./api-fetcher";
+import { buildFetchRequest, fetchData, HTTPException } from "./api-fetcher";
 
 const BASE_OPTIONS: FetchOptions = {
 	section: "",
@@ -58,7 +62,7 @@ describe("api-fetcher", () => {
 			expect(request).toEqual({
 				url: "https://api.torn.com/v2/user/?selections=profile%2Cbars%2Cprofile&legacy=profile",
 				method: "GET",
-				headers: { Authorization: "ApiKey abc" },
+				headers: { Authorization: "ApiKey abc", "X-Http-Status-Codes": "true" },
 			});
 		});
 
@@ -120,6 +124,33 @@ describe("api-fetcher", () => {
 			});
 
 			expect(request.url).toBe("https://ffscouter.com/api/v1/player?key=fkey");
+		});
+	});
+
+	describe("fetchData", () => {
+		it("should load the database before using the api key", async () => {
+			const { tornstats } = database.api;
+			delete (database.api as { tornstats?: unknown }).tornstats;
+
+			let requestedUrl = "";
+			setDataFetcher({
+				fetch: async (url) => {
+					requestedUrl = url;
+					return { text: "{}", status: 200, ok: true };
+				},
+			});
+			loadDatabase.mockImplementation(async () => {
+				database.api.tornstats = { key: "TS_loaded" };
+			});
+
+			try {
+				await fetchData("tornstats", { section: "battlestats/graph" });
+
+				expect(loadDatabase).toHaveBeenCalled();
+				expect(requestedUrl).toBe("https://www.tornstats.com/api/v2/TS_loaded/battlestats/graph");
+			} finally {
+				database.api.tornstats = tornstats;
+			}
 		});
 	});
 });

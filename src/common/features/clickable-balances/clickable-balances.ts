@@ -42,19 +42,22 @@ function fillClickedBalance(event: MouseEvent) {
 function fillBalance(user: string, amount: number, activeMember: boolean) {
 	const moneyRoot = moneyRootElement();
 	if (!moneyRoot) {
-		logger.warn(`Failed to fill the balance for ${user} with ${amount} because we didn't find the money root.`);
+		logger.to("remote").warn("Failed to fill the balance because we didn't find the money root.");
+		logger.to("local").warn(`Failed to fill the balance for ${user} with ${amount} because we didn't find the money root.`);
 		return;
 	}
 
 	const moneyInput = findElement<HTMLInputElement>(".input-money:not([type='hidden'])", moneyRoot, true);
 	if (!moneyInput) {
-		logger.warn(`Failed to fill the balance for ${user} with ${amount} because we didn't find the money input.`);
+		logger.to("remote").warn("Failed to fill the balance because we didn't find the money input.");
+		logger.to("local").warn(`Failed to fill the balance for ${user} with ${amount} because we didn't find the money input.`);
 		return;
 	}
 
 	const userInput = findElement<HTMLInputElement>("[class*='userAutocomplete___']", moneyRoot, true);
 	if (!userInput) {
-		logger.warn(`Failed to fill the balance for ${user} with ${amount} because we didn't find the user input.`);
+		logger.to("remote").warn("Failed to fill the balance because we didn't find the user input.");
+		logger.to("local").warn(`Failed to fill the balance for ${user} with ${amount} because we didn't find the user input.`);
 		return;
 	}
 

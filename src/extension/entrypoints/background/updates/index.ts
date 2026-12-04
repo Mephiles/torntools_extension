@@ -1,7 +1,7 @@
 import { ttStorage } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { api, companydata, factiondata, initializeDatabase, stockdata, torndata } from "@common/utils/data/database";
-import { isTemporaryTornApiError, isTornApiError } from "@common/utils/functions/api";
+import { isExpectedTornApiError, isTemporaryTornApiError, isTornApiError } from "@common/utils/functions/api";
 import { CUSTOM_API_ERROR } from "@common/utils/functions/api-fetcher";
 import { logger } from "@common/utils/functions/logger";
 import { hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
@@ -104,14 +104,16 @@ export async function timedUpdates() {
 
 	function logError(message: any, error: any) {
 		if (error.code === CUSTOM_API_ERROR.NO_PERMISSION) {
-			logger.warn(`You disabled our permission to call the API!`);
+			logger.to("local").warn(`You disabled our permission to call the API!`);
 		} else if (error.code === CUSTOM_API_ERROR.NO_NETWORK) {
-			logger.warn(`Error due to no internet while ${message}.`);
+			logger.to("local").warn(`Error due to no internet while ${message}.`);
 		} else if (error.code === CUSTOM_API_ERROR.CANCELLED) {
-			logger.warn(`Error due to requests taking too long while ${message}.`);
+			logger.to("local").warn(`Error due to requests taking too long while ${message}.`);
 		} else if (isTornApiError(error)) {
 			if (isTemporaryTornApiError(error.code)) {
-				logger.info(`Torn's API is temporarily unavailable while ${message}.`, error);
+				logger.to("local").info(`Torn's API is temporarily unavailable while ${message}.`, error);
+			} else if (isExpectedTornApiError(error.code)) {
+				logger.to("local").info(`Torn's API is currently not giving the expected response while ${message}.`, error);
 			} else {
 				logger.error(`Error while ${message}.`, error);
 			}

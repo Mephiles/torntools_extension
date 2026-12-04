@@ -6,7 +6,8 @@
 		"logs": {
 			"features": [
 				{ "message": "Optionally send logs to our logging server for debugging purposes, with 72-hour sessions.", "contributor": "DeKleineKobini" },
-				{ "message": "Download a data dump from the About page instead of through console code execution.", "contributor": "DeKleineKobini" }
+				{ "message": "Download a data dump from the About page instead of through console code execution.", "contributor": "DeKleineKobini" },
+				{ "message": "Fill in property vault deposits and withdrawals from a URL.", "contributor": "DeKleineKobini" }
 			],
 			"fixes": [
 				{ "message": "Don't break when trying to map sourcemaps with an invalid line.", "contributor": "DeKleineKobini" },
@@ -19,6 +20,14 @@
 				{ "message": "Show the gym gain estimate as soon as the gym page has loaded.", "contributor": "DeKleineKobini" },
 				{ "message": "Keep the export working when Firefox's extension storage is corrupted.", "contributor": "DeKleineKobini" },
 				{ "message": "Keep the full data dump working when Firefox's extension storage is corrupted.", "contributor": "DeKleineKobini" },
+				{ "message": "Detect Scrooge as attackable NPC for the 'Prevent Join Attack' feature.", "contributor": "DeKleineKobini" },
+				{
+					"message": "Don't run any content scripts on captures.torn.com (the image host), api-playground.torn.com (API v2 playground) or on the OpenAPI spec.",
+					"contributor": "DeKleineKobini"
+				},
+				{ "message": "Avoid an error when the item page is not available due to flying.", "contributor": "DeKleineKobini" },
+				{ "message": "Avoid errors on the laptop page.", "contributor": "DeKleineKobini" },
+				{ "message": "Make relayed requests, like the 'Gym Graph', work right after the extension was reloaded.", "contributor": "DeKleineKobini" },
 				{
 					"message": "Equip temporary weapons from 'Quick Items' on the first click, without the missing information message.",
 					"contributor": "mavri"
@@ -27,13 +36,19 @@
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },
-				{ "message": "Show a warning text if you selected a custom sound but have non uploaded yet.", "contributor": "DeKleineKobini" }
+				{ "message": "Show a warning text if you selected a custom sound but have non uploaded yet.", "contributor": "DeKleineKobini" },
+				{ "message": "Log a warning with more details when the userdata was rejected because it's deemed invalid.", "contributor": "DeKleineKobini" },
+				{ "message": "Link the source of the car recommendations for 'Race Car Selector'.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
 			"technical": [
 				{ "message": "Cleanup old database keys that are no longer used.", "contributor": "DeKleineKobini" },
 				{ "message": "Minor change in 'Company Addiction' to make it easier to read.", "contributor": "DeKleineKobini" },
-				{ "message": "Block full data dumps being done where no DOM is available.", "contributor": "DeKleineKobini" }
+				{ "message": "Block full data dumps being done where no DOM is available.", "contributor": "DeKleineKobini" },
+				{ "message": "Allow the Torn API to use proper HTTP status codes in its response.", "contributor": "DeKleineKobini" },
+				{ "message": "Refactor the way we decide what logs go where.", "contributor": "DeKleineKobini" },
+				{ "message": "Tweak what logs we send remotely when opted in.", "contributor": "DeKleineKobini" },
+				{ "message": "Extract common function for getting your money on hand.", "contributor": "DeKleineKobini" }
 			]
 		}
 	},

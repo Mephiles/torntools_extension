@@ -3,6 +3,7 @@
 	import { ttStorage } from "@common/utils/context";
 	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
 	import { formatGearbox, formatSurface, getGuideSetup, getRecommendation } from "@features/race-car-selector/racing-recommendations";
+	import ReferenceSourceLink from "@/entrypoints/options/components/preferences/ReferenceSourceLink.svelte";
 	import { settingsStore, userdataStore } from "../../../stores/database-store.svelte";
 	import ItemSelect from "../ItemSelect.svelte";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
@@ -44,6 +45,9 @@
 </script>
 
 <PreferenceSectionCard title="Race Car Selector">
+	<div class="mb-1">
+		<ReferenceSourceLink url="https://www.torn.com/forums.php#/p=threads&amp;f=61&amp;t=16126414">Car recommendations</ReferenceSourceLink>
+	</div>
 	<StorageSwitch path="settings.pages.racing.carSelector" label="Auto-select your car for each race" />
 
 	{#if enlistedCars.length}

@@ -3,7 +3,7 @@ import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadat
 const metadata: UserscriptMetadata = {
 	name: "Balance Warning",
 	description: "Warn when giving faction money that exceeds the recipient's balance.",
-	version: "1.0.0",
+	version: "1.0.1",
 	matches: ["https://*.torn.com/factions.php*"],
 	runAt: "document-end",
 };

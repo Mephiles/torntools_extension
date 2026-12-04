@@ -3,7 +3,7 @@ import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadat
 const metadata: UserscriptMetadata = {
 	name: "Clickable Balances",
 	description: "Click a balance on a faction member to fill in the 'Give to user' form.",
-	version: "1.0.0",
+	version: "1.0.1",
 	matches: ["https://*.torn.com/factions.php*"],
 	runAt: "document-end",
 };

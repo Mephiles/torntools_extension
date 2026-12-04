@@ -3,7 +3,7 @@ import { elementBuilder } from "@common/utils/functions/dom";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getMoneyOnHand, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./fill-max.module.css";
 
@@ -31,7 +31,7 @@ async function addFillMax() {
 			let max = convertToNumber(findElement(".instock", item).textContent);
 			if (!settings.pages.shops.maxBuyIgnoreCash) {
 				const price = convertToNumber(findElement(".price", item).firstChild!.textContent!);
-				const money = convertToNumber(findElement("#user-money").dataset.money);
+				const money = getMoneyOnHand();
 
 				if (Math.floor(money / price) < max) max = Math.floor(money / price);
 			}

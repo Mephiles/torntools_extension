@@ -207,6 +207,7 @@ export const NON_ATTACKABLE_ACCOUNT_IDS = NON_ATTACKABLE_ACCOUNTS.map(({ id }) =
 
 export const ATTACKABLE_NPCS = [
 	4, // Duke
+	10, // Scrooge
 	15, // Leslie
 	19, // Jimmy
 	20, // Fernando
@@ -1609,11 +1610,11 @@ export function isSellable(id: number) {
 }
 
 export function isFlying() {
-	return document.body.dataset.traveling === "true";
+	return document.body?.dataset.traveling === "true";
 }
 
 export function isAbroad() {
-	return !isFlying() && document.body.dataset.abroad === "true";
+	return !isFlying() && document.body?.dataset.abroad === "true";
 }
 
 type CountryOption = "south-africa";
@@ -1700,7 +1701,7 @@ export function getPage() {
 }
 
 export function isPageWithSidebar(): boolean {
-	return !["attack", "poker-fullscreen"].includes(getPage());
+	return !["attack", "poker-fullscreen", "pc"].includes(getPage());
 }
 
 export function isCaptcha() {
@@ -2017,6 +2018,13 @@ export function getPageStatus() {
 	if (findElement(".captcha", true)) return { access: false, message: "Captcha required" };
 	else if (findElement(".dirty-bomb", true)) return { access: false, message: "Dirty bomb screen" };
 	else if (is2FACheckPage()) return { access: false, message: "2 Factor Authentication" };
+
+	if (isFlying() || isAbroad()) {
+		const page = getPage();
+		if (page === "item") {
+			return { access: false, message: "This area is unavailable while you're traveling. " };
+		}
+	}
 
 	return { access: true };
 }
@@ -2639,4 +2647,8 @@ export function getUserActivity(element: ParentNode): UserActivityStatus | "" {
 	}
 
 	return "";
+}
+
+export function getMoneyOnHand(): number {
+	return convertToNumber(findElement("#user-money").dataset.money);
 }

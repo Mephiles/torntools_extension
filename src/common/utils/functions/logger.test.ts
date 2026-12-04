@@ -72,23 +72,6 @@ describe("logger", () => {
 			expect(spies.error).toHaveBeenCalledTimes(1);
 		});
 
-		it("should send remote-only logs to the sink without console output", () => {
-			const spies = captureConsole();
-			const sink = mock((_event: LogSinkEvent) => {});
-			setLogSink(sink);
-
-			logger.withSection("Feature").remote.error("remote error");
-			logger.remote.warn("remote warning");
-			logger.remote.info("remote info");
-
-			expect(sink).toHaveBeenCalledTimes(2);
-			expect(sink.mock.calls[0][0]).toMatchObject({ level: "error", section: "Feature", args: ["remote error"] });
-			expect(sink.mock.calls[1][0]).toMatchObject({ level: "warn", section: null, args: ["remote warning"] });
-			expect(spies.error).not.toHaveBeenCalled();
-			expect(spies.warn).not.toHaveBeenCalled();
-			expect(spies.log).not.toHaveBeenCalled();
-		});
-
 		it("should add context to remote logs without changing console output", () => {
 			const spies = captureConsole();
 			const sink = mock((_event: LogSinkEvent) => {});
@@ -98,6 +81,105 @@ describe("logger", () => {
 
 			expect(sink).toHaveBeenCalledWith(expect.objectContaining({ level: "error", section: "Feature", args: ["boom", { filename: "x.js", lineno: 1 }] }));
 			expect(spies.error).toHaveBeenCalledWith("[TornTools - Feature] boom");
+		});
+	});
+
+	describe("destinations", () => {
+		it("should write to the console and the sink by default", () => {
+			const spies = captureConsole();
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+
+			logger.warn("warning");
+
+			expect(spies.warn).toHaveBeenCalledWith("[TornTools] warning");
+			expect(sink).toHaveBeenCalledTimes(1);
+		});
+
+		it("should keep local-only logs out of the sink", () => {
+			const spies = captureConsole();
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+
+			logger.to("local").warn("warning");
+			logger.to("local").error("error");
+
+			expect(sink).not.toHaveBeenCalled();
+			expect(spies.warn).toHaveBeenCalledTimes(1);
+			expect(spies.error).toHaveBeenCalledTimes(1);
+		});
+
+		it("should allow both destinations explicitly", () => {
+			captureConsole();
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+
+			logger.to("local", "remote").error("error");
+
+			expect(sink).toHaveBeenCalledTimes(1);
+		});
+
+		it("should emit nothing without destinations", () => {
+			const spies = captureConsole();
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+			setLogLevel("debug");
+
+			logger.to().error("error");
+			logger.to().force.info("forced");
+
+			expect(sink).not.toHaveBeenCalled();
+			expect(spies.error).not.toHaveBeenCalled();
+			expect(spies.log).not.toHaveBeenCalled();
+		});
+
+		it("should replace the destinations instead of adding to them", () => {
+			const spies = captureConsole();
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+
+			logger.to("remote").to("local").warn("warning");
+
+			expect(sink).not.toHaveBeenCalled();
+			expect(spies.warn).toHaveBeenCalledTimes(1);
+		});
+
+		it("should still respect the log level for local", () => {
+			const spies = captureConsole();
+			setLogLevel("error");
+
+			logger.to("local").warn("warning");
+
+			expect(spies.warn).not.toHaveBeenCalled();
+		});
+
+		it("should let force bypass the level filter for local", () => {
+			const spies = captureConsole();
+			setLogLevel("error");
+
+			logger.to("local").force.info("forced");
+
+			expect(spies.log).toHaveBeenCalledWith("[TornTools] forced");
+		});
+
+		it("should not let force forward info to the sink", () => {
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+
+			logger.force.info("forced");
+
+			expect(sink).not.toHaveBeenCalled();
+		});
+
+		it("should compose with sections", () => {
+			const spies = captureConsole();
+			const sink = mock((_event: LogSinkEvent) => {});
+			setLogSink(sink);
+
+			logger.withSection("Feature").to("local").error("boom");
+
+			expect(spies.error).toHaveBeenCalledWith("[TornTools - Feature] boom");
+			expect(sink).not.toHaveBeenCalled();
 		});
 	});
 

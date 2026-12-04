@@ -1,12 +1,12 @@
 import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadata";
 
 const metadata: UserscriptMetadata = {
-	name: "Profile Box: Personal Stats",
-	description: "Compare personal stats from the profile you are currently viewing.",
-	version: "1.1.4",
+	name: "Profile Box: Stats & Spies",
+	description: "Compare personal stats and spy results from the profile you are currently viewing.",
+	version: "2.0.0",
 	matches: ["https://*.torn.com/profiles.php*"],
 	runAt: "document-end",
-	connect: ["api.torn.com"],
+	connect: ["api.torn.com", "yata.yt", "www.tornstats.com"],
 };
 
 export default metadata;

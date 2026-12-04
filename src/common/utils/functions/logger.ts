@@ -1,5 +1,9 @@
 export type LogLevel = "error" | "warn" | "info" | "debug";
 
+/** Where a log call ends up: `local` is the browser console, `remote` is the registered log sink. */
+export type LogDestination = "local" | "remote";
+
+const DEFAULT_DESTINATIONS: readonly LogDestination[] = ["local", "remote"];
 const LEVEL_PRIORITY: Record<LogLevel, number> = { error: 0, warn: 1, info: 2, debug: 3 };
 const DEFAULT_LEVEL: LogLevel = typeof __TT_DEV__ !== "undefined" && __TT_DEV__ ? "debug" : "warn";
 const USERSCRIPT_NAME_PREFIX = "TORN: TornTools - ";
@@ -73,17 +77,17 @@ function withPrefix(section: string | null, args: unknown[]): unknown[] {
 interface LoggerOptions {
 	section: string | null;
 	force: boolean;
-	remoteOnly: boolean;
+	destinations: readonly LogDestination[];
 	remoteContext?: unknown;
 }
 
 function write(
 	level: LogLevel,
 	method: "error" | "warn" | "log" | "debug",
-	{ section, force, remoteOnly, remoteContext }: LoggerOptions,
+	{ section, force, destinations, remoteContext }: LoggerOptions,
 	args: unknown[],
 ): void {
-	if ((level === "warn" || level === "error") && logSink) {
+	if (destinations.includes("remote") && (level === "warn" || level === "error") && logSink) {
 		try {
 			const allArgs = remoteContext === undefined ? args : [...args, remoteContext];
 
@@ -93,7 +97,7 @@ function write(
 		}
 	}
 
-	if (remoteOnly) return;
+	if (!destinations.includes("local")) return;
 	if (!force && !isEnabled(level)) return;
 
 	console[method](...withPrefix(section, args));
@@ -107,11 +111,9 @@ function createLogger(options: LoggerOptions): Logger {
 		debug: (...args: unknown[]) => write("debug", "debug", options, args),
 		withSection: (section: string) => createLogger({ ...options, section }),
 		withRemoteContext: (remoteContext: unknown) => createLogger({ ...options, remoteContext }),
+		to: (...destinations: LogDestination[]) => createLogger({ ...options, destinations }),
 		get force() {
 			return createLogger({ ...options, force: true });
-		},
-		get remote() {
-			return createLogger({ ...options, remoteOnly: true });
 		},
 	};
 }
@@ -134,10 +136,11 @@ export interface Logger extends Log {
 	readonly force: Logger;
 
 	/**
-	 * Returns a logger that only forwards warnings and errors to the log sink, without writing to the console.
-	 * Composes with sections and `force`: `logger.withSection("FeatureManager").remote.error(...)`.
+	 * Returns a logger that writes only to the given destinations, replacing the current ones.
+	 * `logger.to("local")` keeps a call in the console without forwarding it to the log sink.
+	 * Composes with sections, `force` and `to`: `logger.withSection("FeatureManager").to("local").warn(...)`.
 	 */
-	readonly remote: Logger;
+	to(...destinations: LogDestination[]): Logger;
 
 	/**
 	 * Returns a logger that appends the given context to remote sink events only, without changing console output.
@@ -146,4 +149,4 @@ export interface Logger extends Log {
 	withRemoteContext(context: unknown): Logger;
 }
 
-export const logger: Logger = createLogger({ section: null, force: false, remoteOnly: false });
+export const logger: Logger = createLogger({ section: null, force: false, destinations: DEFAULT_DESTINATIONS });

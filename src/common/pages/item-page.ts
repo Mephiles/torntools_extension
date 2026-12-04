@@ -3,8 +3,9 @@ import { elementBuilder } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { addXHRListener } from "@common/utils/functions/listeners";
+import { logger } from "@common/utils/functions/logger.ts";
 import { requireItemsLoaded } from "@common/utils/functions/requires";
-import { isInfiniteUsageItem } from "@common/utils/functions/torn";
+import { getPageStatus, isInfiniteUsageItem } from "@common/utils/functions/torn";
 
 interface ActionItem {
 	item: string;
@@ -108,20 +109,26 @@ export function setupItemPage() {
 		}
 	});
 
-	requireItemsLoaded().then(() => {
-		for (const icon of findAllElements("#categoriesList > li:not(.no-items):not(.m-show):not(.hide)")) {
-			icon.addEventListener("click", async () => {
-				await requireItemsLoaded();
+	requireItemsLoaded()
+		.then(() => {
+			for (const icon of findAllElements("#categoriesList > li:not(.no-items):not(.m-show):not(.hide)")) {
+				icon.addEventListener("click", async () => {
+					await requireItemsLoaded();
 
-				triggerCustomListener(EVENT_CHANNELS.ITEM_SWITCH_TAB, { tab: icon.dataset.type! });
-			});
-		}
+					triggerCustomListener(EVENT_CHANNELS.ITEM_SWITCH_TAB, { tab: icon.dataset.type! });
+				});
+			}
 
-		const tab = getCurrentTab();
-		if (tab) {
-			triggerCustomListener(EVENT_CHANNELS.ITEM_ITEMS_LOADED, { tab, initial: false });
-		}
-	});
+			const tab = getCurrentTab();
+			if (tab) {
+				triggerCustomListener(EVENT_CHANNELS.ITEM_ITEMS_LOADED, { tab, initial: false });
+			}
+		})
+		.catch((reason) => {
+			if (!getPageStatus().access) return;
+
+			logger.error("Failed to properly load the item page.", reason);
+		});
 }
 
 function getCurrentTab() {

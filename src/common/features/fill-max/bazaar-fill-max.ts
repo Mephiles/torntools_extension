@@ -2,7 +2,7 @@ import { settings } from "@common/utils/data/database";
 import { elementBuilder, mobile, tabletVertical } from "@common/utils/functions/dom";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { requireElement } from "@common/utils/functions/requires";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getMoneyOnHand, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./fill-max.module.css";
 
@@ -49,7 +49,7 @@ async function maxBuyListener(clickEvent: any = null) {
 						const price = mobile
 							? parseInt(findElement("[class*='price_']", parent).childNodes[0].textContent!.replaceAll(/[,$]/g, ""))
 							: parseInt(findElement("[class*='price_']", parent).textContent.replaceAll(/[,$]/g, ""));
-						const money = parseInt(findElement("#user-money").dataset.money!);
+						const money = getMoneyOnHand();
 						if (Math.floor(money / price) < max) max = Math.floor(money / price);
 					}
 					if (max > 10000) max = 10000;

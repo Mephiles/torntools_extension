@@ -21,8 +21,22 @@ const TEMPORARY_TORN_API_ERROR_CODES = [
 	24, // Closed temporarily
 ];
 
+const EXPECTED_TORN_API_ERROR_CODES = [
+	...TEMPORARY_TORN_API_ERROR_CODES,
+	8, // IP block
+	10, // Key owner is in federal jail
+	13, // The key is temporarily disabled due to owner inactivity
+	14, // Daily read limit reached
+	16, // Access level of this key is not high enough
+	18, // API key has been paused by the owner
+];
+
 export function isTemporaryTornApiError(code: number | null | undefined): boolean {
 	return typeof code === "number" && TEMPORARY_TORN_API_ERROR_CODES.includes(code);
+}
+
+export function isExpectedTornApiError(code: number | null | undefined): boolean {
+	return typeof code === "number" && EXPECTED_TORN_API_ERROR_CODES.includes(code);
 }
 
 export function hasAPIData(): boolean {

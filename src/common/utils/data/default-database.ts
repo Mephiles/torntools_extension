@@ -44,6 +44,7 @@ export const DEFAULT_STORAGE = {
 			error: new DefaultSetting<string | null>("string"),
 			errorCode: new DefaultSetting<number | null>("number"),
 			owner: new DefaultSetting<number | null>("number"),
+			statusCode: new DefaultSetting<number | null>("number"),
 		},
 		tornstats: {
 			key: new DefaultSetting<string | null>("string"),

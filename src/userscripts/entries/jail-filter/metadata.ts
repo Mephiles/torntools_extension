@@ -3,7 +3,7 @@ import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadat
 const metadata: UserscriptMetadata = {
 	name: "Jail Filter",
 	description: "Filter the list of users currently in jail.",
-	version: "1.2.3",
+	version: "1.2.4",
 	matches: ["https://*.torn.com/jailview.php*"],
 	runAt: "document-end",
 };

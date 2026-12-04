@@ -1,6 +1,6 @@
 import { DATA_FETCHER, OFFLOAD_SERVICE, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import type { FetchResponse } from "@common/utils/context";
-import { api, settings } from "@common/utils/data/database";
+import { api, loadDatabase, settings } from "@common/utils/data/database";
 import { getBadgeText, setBadge } from "@common/utils/functions/extension";
 import { logger } from "@common/utils/functions/logger";
 import { getRFC } from "@common/utils/functions/torn";
@@ -71,6 +71,9 @@ export async function fetchData<R = any>(location: FetchLocation, partialOptions
 		return OFFLOAD_SERVICE.fetchRelay(location, options);
 	}
 
+	// The background may receive a relay before its own startup load finished, and the URL needs the stored API keys.
+	if (SCRIPT_TYPE === "BACKGROUND") await loadDatabase();
+
 	const request = buildFetchRequest(location, options);
 
 	let result: ParsedResult;
@@ -84,16 +87,16 @@ export async function fetchData<R = any>(location: FetchLocation, partialOptions
 
 		result = parseFetchResponse(response, location);
 	} catch (error) {
-		return await handleError(location, options, error);
+		return await handleError(location, options, null, error);
 	}
 
 	if (!result.success) {
-		return await handleError(location, options, result);
+		return await handleError(location, options, result.status, result);
 	} else if (isApiErrorResponse(result.data)) {
-		return await handleError(location, options, result.data);
+		return await handleError(location, options, result.status, result.data);
 	}
 
-	await handleTornApiState(location, options);
+	await handleTornApiState(location, options, result.status);
 	return result.data;
 }
 
@@ -213,6 +216,7 @@ function buildHeaders(location: FetchLocation, options: FetchOptions): Record<st
 
 	if (location === "tornv2") {
 		headers["Authorization"] = `ApiKey ${options.key || api.torn.key}`;
+		headers["X-Http-Status-Codes"] = "true";
 	}
 
 	if (location === "tornw3b" && options.includeKey) {
@@ -238,46 +242,46 @@ function buildBody(options: FetchOptions) {
 	return options.body instanceof URLSearchParams ? options.body : JSON.stringify(options.body);
 }
 
-type ParsedResult = { data?: any } & ({ success: true } | { success: false; error: any });
+type ParsedResult = { data?: any; status: number } & ({ success: true } | { success: false; error: any });
 
 function parseFetchResponse(response: FetchResponse, location: FetchLocation): ParsedResult {
 	try {
-		return { data: JSON.parse(response.text), success: true };
+		return { data: JSON.parse(response.text), success: true, status: response.status };
 	} catch {
 		if (TEXT_RESPONSE_PLATFORMS.includes(location)) {
-			return { data: response.text, success: true };
+			return { data: response.text, success: true, status: response.status };
 		}
 
-		if (response.ok) return { success: true };
-		return { success: false, error: new HTTPException(response.status) };
+		if (response.ok) return { success: true, status: response.status };
+		return { success: false, error: new HTTPException(response.status), status: response.status };
 	}
 }
 
-async function handleError(location: FetchLocation, options: FetchOptions, result: any): Promise<never> {
+async function handleError(location: FetchLocation, options: FetchOptions, statusCode: number | null, result: any): Promise<never> {
 	if (result instanceof DOMException) {
 		return handleTimeoutError(location, options);
 	}
 
 	if (result instanceof TypeError) {
-		return handleNetworkError(location, options, result.message);
+		return handleNetworkError(location, options, statusCode, result.message);
 	}
 
-	return handleApiError(location, options, result);
+	return handleApiError(location, options, statusCode, result);
 }
 
 async function handleTimeoutError(location: FetchLocation, options: FetchOptions): Promise<never> {
 	const error = "Request cancelled because it took too long.";
 
-	await handleTornApiState(location, options, error);
+	await handleTornApiState(location, options, null, error);
 
 	throw { error, isLocal: false, code: CUSTOM_API_ERROR.CANCELLED };
 }
 
-async function handleTornApiState(location: FetchLocation, options: FetchOptions, error?: string, errorCode: number | null = null) {
+async function handleTornApiState(location: FetchLocation, options: FetchOptions, statusCode: number | null, error?: string, errorCode: number | null = null) {
 	if (!TORN_API_PLATFORMS.includes(location) || options.silent || SCRIPT_TYPE !== "BACKGROUND") return;
 
 	if (error) {
-		await ttStorage.change({ api: { torn: { error, errorCode } } });
+		await ttStorage.change({ api: { torn: { error, errorCode, statusCode } } });
 		await setBadge("error");
 	} else {
 		await getBadgeText()
@@ -286,11 +290,11 @@ async function handleTornApiState(location: FetchLocation, options: FetchOptions
 			})
 			.catch(() => logger.error("Couldn't get the badge text."));
 
-		await ttStorage.change({ api: { torn: { error: "", errorCode: null } } });
+		await ttStorage.change({ api: { torn: { error: "", errorCode: null, statusCode } } });
 	}
 }
 
-async function handleNetworkError(location: FetchLocation, options: FetchOptions, message: string): Promise<never> {
+async function handleNetworkError(location: FetchLocation, options: FetchOptions, statusCode: number | null, message: string): Promise<never> {
 	let error = message;
 	let isLocal = false;
 	let code: string | undefined;
@@ -306,7 +310,7 @@ async function handleNetworkError(location: FetchLocation, options: FetchOptions
 		}
 	}
 
-	await handleTornApiState(location, options, error);
+	await handleTornApiState(location, options, statusCode, error);
 
 	throw { error, isLocal, code };
 }
@@ -315,17 +319,17 @@ async function hasOrigins(...locations: FetchLocation[]): Promise<boolean> {
 	return browser.permissions.contains({ origins: locations.map(getPermissionOrigin) });
 }
 
-async function handleApiError(location: FetchLocation, options: FetchOptions, result: any): Promise<never> {
+async function handleApiError(location: FetchLocation, options: FetchOptions, statusCode: number | null, result: any): Promise<never> {
 	if (TORN_API_PLATFORMS.includes(location)) {
 		if (result.error instanceof HTTPException) {
 			const error = result.error.asObject();
 
-			await handleTornApiState(location, options, result.error.toString(), error.code);
+			await handleTornApiState(location, options, statusCode, result.error.toString(), error.code);
 
 			throw error;
 		}
 
-		await handleTornApiState(location, options, result.error.error, result.error.code);
+		await handleTornApiState(location, options, statusCode, result.error.error, result.error.code);
 
 		throw result.error;
 	}

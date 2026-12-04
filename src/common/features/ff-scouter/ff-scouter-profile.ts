@@ -23,7 +23,7 @@ async function showFF() {
 			if ("error" in reason) {
 				showResult({ player_id: id, message: reason.error, message_short: reason.error, isError: true });
 			} else {
-				logger.error("Failed to scout ff for the profile.", reason);
+				logger.to("local").error("Failed to scout ff for the profile.", reason);
 			}
 		});
 }
