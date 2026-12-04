@@ -2,26 +2,13 @@ import "./quick-items.css";
 import { isUseItem } from "@common/pages/item-page";
 import type { TornInternalGetCategoryList } from "@common/pages/item-page";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
-import type { DatabaseCache } from "@common/utils/data/cache";
 import { quick, settings } from "@common/utils/data/database";
 import { fetchData } from "@common/utils/functions/api-fetcher";
 import { elementBuilder, findParent, mobile, tablet } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { addFetchListener, addXHRListener } from "@common/utils/functions/listeners";
-import { logger } from "@common/utils/functions/logger";
 import { requireContent, requireItemsLoaded } from "@common/utils/functions/requires";
-import {
-	extractXIDFromDOM,
-	extractXIDFromHTML,
-	extractXIDFromJson,
-	extractXIDFromMutations,
-	getEquipPosition,
-	getPageStatus,
-	isEquipable,
-} from "@common/utils/functions/torn";
-import type { ExtractedXID } from "@common/utils/functions/torn";
+import { getEquipPosition, getPageStatus, isEquipable } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { calculateAndShowTotalValueInQuickItems, shouldDisplayOpenedValue } from "@features/opened-supply-pack-value/opened-supply-pack-value";
 import {
@@ -32,7 +19,7 @@ import {
 	initialiseQuickItems,
 } from "@features/quick-items/shared/quick-items-common.ts";
 import type { QuickItem, QuickItemId, UseContext } from "@features/quick-items/shared/quick-items-common.ts";
-import { customError, executeSpecialAction, isSpecialAction } from "@features/quick-items/shared/special-actions.ts";
+import { executeSpecialAction, isSpecialAction } from "@features/quick-items/shared/special-actions.ts";
 import type { MedicalItemsSource } from "@features/quick-items/shared/special-actions.ts";
 
 let controller: ReturnType<typeof createQuickItemsController> | undefined;
@@ -67,19 +54,6 @@ function initialiseListeners() {
 		controller?.refreshEditListeners();
 	});
 	addCustomListener(EVENT_CHANNELS.ITEM_EQUIPPED, ({ item, equip }) => updateEquippedItem(item, equip));
-
-	cacheXID(extractXIDFromDOM(document));
-	new MutationObserver((mutations) => {
-		cacheXID(extractXIDFromMutations(mutations));
-	}).observe(document, { childList: true, subtree: true });
-	addFetchListener(({ detail: { json, text } }) => {
-		if (json) cacheXID(extractXIDFromJson(json));
-		else cacheXID(extractXIDFromHTML(text));
-	});
-	addXHRListener(({ detail: { xhr, json } }) => {
-		if (json) cacheXID(extractXIDFromJson(json));
-		cacheXID(extractXIDFromHTML(xhr.responseText!));
-	});
 }
 
 async function loadQuickItems() {
@@ -127,37 +101,18 @@ async function useQuickItem({ id }: QuickItem, context: UseContext) {
 	const { itemWrap, responseWrap, innerContent } = context;
 	const itemId = id as number;
 	const staticItem = ITEM_RESOLVER.getStaticItem(itemId);
-	const itemType = staticItem?.type ?? "";
-	const equipItem = isEquipable(itemId, itemType);
-	const equipPosition = equipItem ? getEquipPosition(itemId, itemType) : false;
-
-	const xid: number | null = getXID(itemId);
-	if (equipItem && xid === null) {
-		getXIDWithDirectCall(itemId)
-			.then((result) => {
-				responseWrap.style.display = "block";
-				responseWrap.textContent = "";
-
-				if (result) {
-					customError(responseWrap, "We were missing information for this item, we got that now. Try again.");
-				} else {
-					customError(responseWrap, "Couldn't get the missing information. You might not have this item anymore.");
-				}
-			})
-			.catch((cause) => {
-				responseWrap.textContent = "";
-				customError(responseWrap, "We were missing information for this item, but something went wrong when getting that information. Try again.");
-				logger.error(cause);
-			});
-		return;
-	}
+	const equipItem = isEquipable(itemId, staticItem?.type ?? "");
+	const equipPosition = equipItem ? getEquipPosition(itemId, staticItem?.sub_type ?? "") : false;
 
 	const body = new URLSearchParams();
 	if (equipItem) {
 		body.set("step", "actionForm");
 		body.set("confirm", "1");
 		body.set("action", "equip");
-		body.set("id", xid!.toString());
+		body.set("id", "1");
+		body.set("item", itemId.toString());
+		body.set("item_id", itemId.toString());
+		body.set("type", String(equipPosition));
 	} else {
 		body.set("step", "useItem");
 		body.set("id", itemId.toString());
@@ -222,28 +177,12 @@ async function useQuickItem({ id }: QuickItem, context: UseContext) {
 
 			formatResponseTimers(responseWrap);
 		} else {
-			if (result.includes("Wrong itemID")) {
-				removeXIDFromCache(itemId);
-
-				responseWrap.style.display = "block";
-				responseWrap.textContent = "";
-				customError(
-					responseWrap,
-					"We are missing information for this item. Use the item again to fetch that information, and then another time to use the item.",
-				);
-				return;
-			}
-
 			responseWrap.style.display = "block";
 			responseWrap.innerHTML = result;
 
-			findAllElements(`.item.equipped[data-equip-position="${equipPosition}"]`, innerContent).forEach((x) => x.classList.remove("equipped"));
-
-			if (result.includes(" equipped ")) {
+			if (/ (un)?equipped /.test(result))
 				findAllElements(`.item.equipped[data-equip-position="${equipPosition}"]`, innerContent).forEach((x) => x.classList.remove("equipped"));
-				itemWrap.classList.add("equipped");
-			} else if (result.includes(" unequipped "))
-				findAllElements(`.item.equipped[data-equip-position="${equipPosition}"]`, innerContent).forEach((x) => x.classList.remove("equipped"));
+			if (result.includes(" equipped ")) itemWrap.classList.add("equipped");
 		}
 	});
 }
@@ -292,7 +231,7 @@ function allowQuickItem(id: QuickItemId, category: string | null) {
 }
 
 function updateEquippedItem(id: number, isEquip: boolean) {
-	const equipPosition = getEquipPosition(id, ITEM_RESOLVER.getStaticItem(id)?.type ?? "");
+	const equipPosition = getEquipPosition(id, ITEM_RESOLVER.getStaticItem(id)?.sub_type ?? "");
 	findAllElements(`.item.equipped[data-equip-position="${equipPosition}"]`).forEach((x) => x.classList.remove("equipped"));
 
 	if (isEquip && findElement(`.item[data-id="${id}"]`, true)) findElement(`.item[data-id="${id}"]`).classList.add("equipped");
@@ -304,48 +243,6 @@ function setupOverlayItems(tab: Element) {
 
 		item.classList.add("tt-overlay-ignore");
 	}
-}
-
-function cacheXID(xids: ExtractedXID[]) {
-	if (!xids.length) return;
-
-	const cacheObject: DatabaseCache = xids.reduce(
-		(map, c) => {
-			if (!(c.item in map)) map[c.item] = c.xid;
-			return map;
-		},
-		{} as Record<number, number>,
-	);
-
-	ttCache.setIndefinite(cacheObject, "xid--temp");
-}
-
-function getXID(item: number): number | null {
-	const fromDOM: ExtractedXID | undefined = extractXIDFromDOM(document).find((e) => e.item === item);
-	if (fromDOM) return fromDOM.xid;
-
-	if (ttCache.hasValue("xid--temp", item)) {
-		return ttCache.get("xid--temp", item)!;
-	}
-
-	return null;
-}
-
-async function getXIDWithDirectCall(item: number): Promise<boolean> {
-	const body = new URLSearchParams();
-	body.set("step", "getSearchList");
-	body.set("q", ITEM_RESOLVER.getStaticItem(item)?.name ?? "");
-
-	const result = await fetchData("torn_direct", { action: "item.php", method: "POST", body });
-
-	const extracted = extractXIDFromHTML(result.html);
-	cacheXID(extracted);
-
-	return extracted.length > 0;
-}
-
-function removeXIDFromCache(item: number) {
-	ttCache.remove("xid--temp", item);
 }
 
 export default class QuickItemsFeature extends Feature {
