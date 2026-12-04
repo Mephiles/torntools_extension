@@ -63,7 +63,9 @@ async function handleTab(params: URLSearchParams) {
 					triggerCustomListener(EVENT_CHANNELS.RACING__SELECT_CAR_CUSTOM_CREATED, { trackId });
 				}
 			} else {
-				await requireElement(".events-list");
+				const foundElement = await requireElement(".events-list, #infoSpot");
+				if (foundElement?.id === "infoSpot") return;
+
 				triggerCustomListener(EVENT_CHANNELS.RACING__CUSTOM_RACES__LIST);
 			}
 			break;
