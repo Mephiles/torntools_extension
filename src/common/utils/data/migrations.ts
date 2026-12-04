@@ -315,7 +315,20 @@ export const MIGRATIONS: MigrationScript[] = [
 			flags.updateTorndata = true;
 		},
 	},
+	{
+		id: "af425d4e-24b2-42ac-a7cd-b075bb13b88d",
+		version: "9.4.2",
+		execute(database, _flags, _oldStorage) {
+			return clearCacheSection(database, "xid--temp");
+		},
+	},
 ];
+
+function clearCacheSection(database: Database, section: string): Promise<void> {
+	delete database.cache[section];
+	// The migration result is written back as upserts, so the section has to be removed from the IDB store explicitly.
+	return ttStorage.clearCache(section);
+}
 
 export async function executeMigrationScripts(storage: Database, oldStorage: any) {
 	const migrations = MIGRATIONS.filter(({ version }) => toNumericVersion(version) >= toNumericVersion(storage.version.initial)).filter(
