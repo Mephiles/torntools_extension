@@ -33,7 +33,11 @@
 					"contributor": "mavri"
 				},
 				{ "message": "Highlight the temporary weapon that 'Quick Items' equipped.", "contributor": "mavri" },
-				{ "message": "Avoid an error on the racing page when in a race.", "contributor": "DeKleineKobini" }
+				{ "message": "Avoid an error on the racing page when in a race.", "contributor": "DeKleineKobini" },
+				{
+					"message": "Properly show the crime reward icons on Firefox when the OC filter hides a row.",
+					"contributor": "DeKleineKobini"
+				}
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },

@@ -5,12 +5,14 @@ import { hasOC1Data } from "@common/utils/functions/api";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { checkboxesSection, createFilter } from "@common/utils/functions/filters";
 import type { FilterController } from "@common/utils/functions/filters";
-import { findElement } from "@common/utils/functions/find-elements";
+import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
+import { uniquifyRowSvgIds } from "./svg-ids";
 
 let filter: FilterController | undefined;
+let uniqueSvgIdPrefix = 0;
 
 type OC2FilterState = { enabled: boolean; difficulty: string[]; status: string[] };
 
@@ -79,9 +81,17 @@ async function addFilterContainer() {
 		},
 		preserveHeight: 175,
 		presets: { key: "oc2" },
+		onAfterRun: uniquifyHiddenRowSvgIds,
 	});
 
 	await filter.run();
+}
+
+function uniquifyHiddenRowSvgIds() {
+	findAllElements(".tt-oc2-list > [class*='wrapper___'].tt-hidden:not([data-tt-svg-ids])").forEach((row) => {
+		row.dataset.ttSvgIds = "unique";
+		uniquifyRowSvgIds(row, `tt-oc-svg-${++uniqueSvgIdPrefix}-`);
+	});
 }
 
 function isCompletedCrimesTab() {
