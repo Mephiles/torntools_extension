@@ -263,13 +263,6 @@ export const MIGRATIONS: MigrationScript[] = [
 		},
 	},
 	{
-		id: "00a1517d-27a6-48f2-a4f9-1c439d17e544",
-		version: "9.2.0",
-		execute(_database, flags, _oldStorage) {
-			flags.updateFactiondata = true;
-		},
-	},
-	{
 		id: "9f2e7b2c-c345-4e56-92a2-d26452a3b04f",
 		version: "9.3.3",
 		execute(database, _flags, oldStorage) {
@@ -328,6 +321,13 @@ export const MIGRATIONS: MigrationScript[] = [
 		execute(database, _flags, _oldStorage) {
 			database.stakeouts.list = dedupeById(database.stakeouts.list);
 			database.factionStakeouts.list = dedupeById(database.factionStakeouts.list);
+		},
+	},
+	{
+		id: "e45c3ae9-ede4-4129-85c0-749cb20d73f1",
+		version: "9.4.2",
+		execute(_database, flags, _oldStorage) {
+			flags.updateFactiondata = true;
 		},
 	},
 ];

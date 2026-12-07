@@ -1,19 +1,20 @@
-import { isAttackData } from "@common/pages/attack-loader-page";
-import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/utilities/dom/dom";
+import { isAttackData, userId } from "@common/pages/attack-loader-page";
+import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { getFactionInformation } from "@common/utilities/information/faction-mapping-information.ts";
+import { factiondata, settings } from "@common/utilities/storage/database";
 import { ATTACKABLE_NPCS, getPageStatus, isOwnProfile } from "@common/utilities/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
+import { isFightingFaction } from "./war-matching";
 import styles from "./prevent-join-attacks.module.css";
 
 let confirmed = false;
 let inProgress = false;
-let userId: number;
 
 function startListener() {
-	userId = parseInt(getSearchParameters().get("user2ID")!);
 	addFetchListener(({ detail: { page, json, fetch } }) => {
 		if (confirmed || page !== "page") return;
 
@@ -24,11 +25,33 @@ function startListener() {
 
 		void disableAttackButton();
 	});
+	addCustomListener(EVENT_CHANNELS.GLOBAL__FACTION_MAPPING, async ({ userId: user }) => {
+		if (user !== userId) return;
+
+		void disableAttackButton();
+	});
+}
+
+function isAtWar(userId: number): boolean {
+	const wars = "wars" in factiondata ? factiondata.wars : undefined;
+	if (!wars) return false;
+
+	let factionInformation = getFactionInformation(userId);
+	if (!factionInformation || "factionless" in factionInformation) return false;
+
+	return isFightingFaction(wars, factionInformation.id, {
+		ranked: settings.pages.profile.preventJoinAttacksSkipRankedWar,
+		territory: settings.pages.profile.preventJoinAttacksSkipTerritoryWars,
+		raids: settings.pages.profile.preventJoinAttacksSkipRaids,
+	});
 }
 
 async function disableAttackButton() {
+	if (typeof userId === "undefined") return;
+
 	if (settings.pages.profile.preventJoinAttacksSkipNpcs && ATTACKABLE_NPCS.includes(userId)) return;
 
+	if (isAtWar(userId)) return;
 	if (findElement(`.${styles.ttPreventJoinAttack}`, true)) return;
 
 	if (inProgress) return;

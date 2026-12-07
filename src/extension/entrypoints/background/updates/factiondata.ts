@@ -6,10 +6,12 @@ import { factiondata, setFactiondata, userdata } from "@common/utilities/storage
 import type { StoredFactiondata, StoredFactiondataBasic, StoredFactiondataNoAccess } from "@common/utilities/storage/default-database";
 import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
 import { calculateOC } from "@extension/entrypoints/background/updates-helper";
-import type { FactionBasicResponse, FactionMembersResponse, FactionRankedWarResponse } from "tornapi-typescript";
+import type { FactionBasicResponse, FactionMembersResponse, FactionRankedWarResponse, FactionWarsResponse } from "tornapi-typescript";
 
-export type FetchedFactiondataBasic = FactionBasicResponse & FactionRankedWarResponse & FactionMembersResponse;
+export type FetchedFactiondataBasic = FactionBasicResponse & FactionRankedWarResponse & FactionWarsResponse & FactionMembersResponse;
 export type FetchedFactiondataWithAccess = FetchedFactiondataBasic & FactionV1CrimesResponse;
+
+const SELECTIONS_BASIC = ["basic", "rankedwars", "members", "wars"];
 
 export async function updateFactiondata() {
 	if (!userdata?.faction) {
@@ -34,7 +36,7 @@ export async function updateFactiondata() {
 			// TODO - Migrate to V2 (faction/crimes).
 			const data = await fetchData<FetchedFactiondataWithAccess>("tornv2", {
 				section: "faction",
-				selections: ["basic", "rankedwars", "members"],
+				selections: SELECTIONS_BASIC,
 				legacySelections: ["crimes"],
 				silent: true,
 			});
@@ -60,7 +62,7 @@ export async function updateFactiondata() {
 		try {
 			const data = await fetchData<FetchedFactiondataBasic>("tornv2", {
 				section: "faction",
-				selections: ["basic", "rankedwars"],
+				selections: SELECTIONS_BASIC,
 				silent: true,
 			});
 

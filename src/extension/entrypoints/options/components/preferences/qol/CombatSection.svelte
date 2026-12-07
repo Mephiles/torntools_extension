@@ -44,6 +44,9 @@
 				<StorageSwitch path="settings.pages.attack.bonusInformation" label="Show information about weapon bonuses in the attack log" />
 				<StorageSwitch path="settings.pages.profile.preventJoinAttacks" label="Show a warning when joining an attack">
 					<StorageSwitch path="settings.pages.profile.preventJoinAttacksSkipNpcs" label="Skip the warning for attackable NPCs" />
+					<StorageSwitch path="settings.pages.profile.preventJoinAttacksSkipRankedWar" label="Skip the warning for ranked war opponents" />
+					<StorageSwitch path="settings.pages.profile.preventJoinAttacksSkipTerritoryWars" label="Skip the warning for territory war opponents" />
+					<StorageSwitch path="settings.pages.profile.preventJoinAttacksSkipRaids" label="Skip the warning for raid opponents" />
 				</StorageSwitch>
 			</PreferenceSettingGroup>
 
