@@ -38,6 +38,10 @@
 				{
 					"message": "Properly show the crime reward icons on Firefox when the OC filter hides a row.",
 					"contributor": "DeKleineKobini"
+				},
+				{
+					"message": "Don't show raw HTML tags like <b> in the popup status icon tooltips.",
+					"contributor": "DeKleineKobini"
 				}
 			],
 			"changes": [

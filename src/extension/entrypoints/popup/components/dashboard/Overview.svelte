@@ -81,6 +81,17 @@
 			];
 		});
 	}
+
+	/** Torn's icon text can contain HTML like <b>; render the emphasis without {@html}. */
+	function toSegments(html: string) {
+		return html
+			.split(/(<b>.*?<\/b>)/i)
+			.filter(Boolean)
+			.map((part) => {
+				const bold = part.match(/^<b>(.*?)<\/b>$/is);
+				return { text: bold?.[1] ?? part.replaceAll(/<[^>]*>/g, ""), bold: Boolean(bold) };
+			});
+	}
 </script>
 
 <Card size="sm" class="gap-2! rounded-lg">
@@ -106,7 +117,7 @@
 								href={icon.href}
 								target={icon.href ? "_blank" : undefined}
 								rel={icon.href ? "noreferrer" : undefined}
-								aria-label={icon.tooltip}
+								aria-label={icon.tooltip.replace(/<[^>]*>/g, "")}
 								class="block size-4 shrink-0 overflow-hidden"
 							>
 								<span
@@ -116,7 +127,13 @@
 							</svelte:element>
 						{/snippet}
 					</Tooltip.Trigger>
-					<Tooltip.Content sideOffset={4}>{icon.tooltip}</Tooltip.Content>
+					<Tooltip.Content sideOffset={4}>
+						<span>
+							{#each toSegments(icon.tooltip) as segment}
+								{#if segment.bold}<strong>{segment.text}</strong>{:else}{segment.text}{/if}
+							{/each}
+						</span>
+					</Tooltip.Content>
 				</Tooltip.Root>
 			{/each}
 		</CardContent>
