@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
+	import TemporaryMute from "@svelte/components/temporary-mute/TemporaryMute.svelte";
 	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../../PreferenceSettingGroup.svelte";
 	import StorageNumber from "../../StorageNumber.svelte";
@@ -16,6 +17,9 @@
 	<PreferenceSectionCard title="Delivery">
 		<div class="grid gap-1">
 			<StorageSwitch path="settings.notifications.types.global" label="Overall Notifications" />
+			<PreferenceSettingGroup title="Temporary mute" contentClass="grid gap-1">
+				<TemporaryMute settings={$settingsStore} />
+			</PreferenceSettingGroup>
 			<StorageSwitch path="settings.notifications.link" label="Open related page when clicking a notification" disabled={notificationsDisabled} />
 			<StorageSwitch path="settings.notifications.requireInteraction" label="Keep notifications visible until clicked" disabled={notificationsDisabled} />
 		</div>

@@ -4,6 +4,7 @@
 	import { formatNumber, formatTime } from "@common/utils/functions/formatting";
 	import { TO_MILLIS } from "@common/utils/functions/utilities";
 	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
+	import TemporaryMute from "@svelte/components/temporary-mute/TemporaryMute.svelte";
 	import { Button } from "@svelte/components/ui/button";
 	import BellIcon from "phosphor-svelte/lib/BellIcon";
 	import BellSlashIcon from "phosphor-svelte/lib/BellSlashIcon";
@@ -15,7 +16,7 @@
 	const notificationsEnabled = $derived(!!$settingsStore?.notifications?.types?.global);
 
 	async function toggleNotifications() {
-		await ttStorage.change({ settings: { notifications: { types: { global: !notificationsEnabled } } } });
+		await ttStorage.change({ settings: { notifications: { mutedUntil: null, types: { global: !notificationsEnabled } } } });
 	}
 
 	function getExtraInformation(userdata: DatabaseUserdata, settings: DatabaseSettings) {
@@ -59,18 +60,21 @@
 		<span>Updated</span>
 		<span class="text-foreground font-medium">{lastUpdated}</span>
 	</div>
-	<Button
-		variant={notificationsEnabled ? "secondary" : "outline"}
-		size="icon-sm"
-		class={notificationsEnabled ? "text-sidebar-primary" : "text-destructive"}
-		onclick={toggleNotifications}
-		aria-label={notificationsEnabled ? "Disable notifications" : "Enable notifications"}
-		title={notificationsEnabled ? "Notifications enabled" : "Notifications disabled"}
-	>
-		{#if notificationsEnabled}
-			<BellIcon />
-		{:else}
-			<BellSlashIcon />
-		{/if}
-	</Button>
+	<div class="flex items-center gap-1">
+		<TemporaryMute compact settings={$settingsStore} />
+		<Button
+			variant={notificationsEnabled ? "secondary" : "outline"}
+			size="icon-sm"
+			class={notificationsEnabled ? "text-sidebar-primary" : "text-destructive"}
+			onclick={toggleNotifications}
+			aria-label={notificationsEnabled ? "Disable notifications" : "Enable notifications"}
+			title={notificationsEnabled ? "Notifications enabled" : "Notifications disabled"}
+		>
+			{#if notificationsEnabled}
+				<BellIcon />
+			{:else}
+				<BellSlashIcon />
+			{/if}
+		</Button>
+	</div>
 </div>

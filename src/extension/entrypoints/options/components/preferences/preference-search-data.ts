@@ -38,6 +38,7 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 
 	// Section: Notifications
 	{ path: "settings.notifications.types.global", label: "Overall Notifications", group: "internal", section: "notifications" },
+	{ path: "settings.notifications.mutedUntil", label: "Temporary mute", group: "internal", section: "notifications" },
 	{ path: "settings.notifications.link", label: "Open related page when clicking a notification", group: "internal", section: "notifications" },
 	{ path: "settings.notifications.requireInteraction", label: "Require interaction for notifications", group: "internal", section: "notifications" },
 	{ path: "settings.notifications.sound", label: "Sound effect", group: "internal", section: "notifications", keywords: ["custom"] },

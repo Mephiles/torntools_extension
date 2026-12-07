@@ -89,6 +89,7 @@ export const DEFAULT_STORAGE = {
 			link: new DefaultSetting("boolean", true),
 			volume: new DefaultSetting("number", 100),
 			requireInteraction: new DefaultSetting("boolean", false),
+			mutedUntil: new DefaultSetting<number | null>("number"),
 			types: {
 				global: new DefaultSetting("boolean", () => globalThis.Notification?.permission === "granted"),
 				events: new DefaultSetting("boolean", true),

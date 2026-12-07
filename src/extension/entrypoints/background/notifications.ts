@@ -4,6 +4,7 @@ import { setNotificationHistory, settings } from "@common/utils/data/database";
 import type { TTFullNotification, TTNotification } from "@common/utils/data/default-database";
 import { hasInteractionSupport, hasSilentSupport } from "@common/utils/functions/browser";
 import { logger } from "@common/utils/functions/logger";
+import { isMuteActive } from "@common/utils/functions/notification-mute";
 import { isSpeechSynthesisAvailable, sleep, speakText, TO_MILLIS, noop } from "@common/utils/functions/utilities";
 import type { OffscreenMessage } from "@extension/entrypoints/offscreen/offscreen";
 
@@ -135,6 +136,8 @@ export async function cleanupNotifications() {
 }
 
 async function notifyUser(title: string, message: string, url?: string) {
+	if (isMuteActive(settings.notifications.mutedUntil)) return;
+
 	await setupSoundPlayer();
 
 	const icon = browser.runtime.getURL("/images/icon_128.png");
