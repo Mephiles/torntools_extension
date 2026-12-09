@@ -46,6 +46,10 @@
 				{
 					"message": "Prevent tracking the same user or faction twice, which broke the stakeouts in the popup.",
 					"contributor": "DeKleineKobini"
+				},
+				{
+					"message": "Don't serialize the whole page for every element wait, which caused lag on large pages like the ranked war report.",
+					"contributor": "DeKleineKobini"
 				}
 			],
 			"changes": [

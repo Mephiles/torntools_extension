@@ -143,15 +143,20 @@ function removeListenerFromRegistry(listener: PendingListener) {
 
 export class RequireElementConditionError extends CustomTornToolsError {
 	selector: string;
-	parent: string | null;
 	timeout: number;
+	private readonly parentNode: ParentNode;
 
-	constructor(selector: string, parent: string | null, inverted: boolean, timeout: number) {
+	constructor(selector: string, parent: ParentNode, inverted: boolean, timeout: number) {
 		super(`Element with selector ${selector} was expected to ${inverted ? "disappear" : "appear"} but didn't.`);
 		this.name = "RequireElementConditionError";
 		this.selector = selector;
-		this.parent = parent;
+		this.parentNode = parent;
 		this.timeout = timeout;
+	}
+
+	/** Serialized on read only: for the default `document` parent this is the entire page. */
+	get parent(): string | null {
+		return getParentContext(this.parentNode);
 	}
 }
 
@@ -170,7 +175,7 @@ export function requireElement<T extends Element = HTMLElement>(selector: string
 	};
 
 	// Preserve stack for throwing later when needed.
-	const error = new RequireElementConditionError(selector, getParentContext(options.parent), options.invert, options.timeout);
+	const error = new RequireElementConditionError(selector, options.parent, options.invert, options.timeout);
 
 	return createRequirePromise<T | true>((resolve, reject) => {
 		const element = findElement<T>(selector, options.parent, true);

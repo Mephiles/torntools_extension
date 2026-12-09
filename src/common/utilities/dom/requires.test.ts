@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { noop } from "@common/utilities/utilities";
-import { requireCondition } from "./requires";
+import { RequireElementConditionError, requireCondition } from "./requires";
 
 const FIREFOX_UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0";
 const CHROME_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36";
@@ -26,9 +26,29 @@ async function waitForReport() {
 }
 
 describe("require", () => {
+	describe("RequireElementConditionError", () => {
+		it("should not serialize the parent until the error is read", () => {
+			let reads = 0;
+			const parent = {
+				get textContent() {
+					reads++;
+					return "context";
+				},
+			};
+
+			const error = new RequireElementConditionError(".missing", parent as any, false, 1);
+
+			expect(reads).toBe(0);
+			expect(error.parent).toBe("context");
+			expect(reads).toBe(1);
+		});
+	});
+
 	beforeEach(() => {
 		dispatched = [];
 		(globalThis as any).window = { setTimeout, dispatchEvent: (event: any) => dispatched.push(event) };
+		(globalThis as any).Document = function Document() {};
+		(globalThis as any).Element = function Element() {};
 		(globalThis as any).PromiseRejectionEvent = class {
 			constructor(
 				public type: string,
@@ -44,6 +64,8 @@ describe("require", () => {
 
 		delete (globalThis as any).window;
 		delete (globalThis as any).PromiseRejectionEvent;
+		delete (globalThis as any).Document;
+		delete (globalThis as any).Element;
 	});
 
 	describe("unhandled rejections", () => {
