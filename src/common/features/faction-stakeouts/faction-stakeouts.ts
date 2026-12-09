@@ -10,6 +10,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { factionStakeouts, settings } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utilities/torn";
+import { pushUniqueById } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {
@@ -38,7 +39,7 @@ async function displayBox() {
 	checkbox.onChange(() => {
 		if (checkbox.isChecked()) {
 			ttStorage.update("factionStakeouts", (factionStakeouts) => {
-				factionStakeouts.list.push({
+				pushUniqueById(factionStakeouts.list, {
 					id: factionId,
 					order: Date.now(),
 					alerts: { chainReaches: false, memberCountDrops: false, rankedWarStarts: false, inRaid: false, inTerritoryWar: false },

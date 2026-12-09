@@ -42,6 +42,10 @@
 				{
 					"message": "Don't show raw HTML tags like <b> in the popup status icon tooltips.",
 					"contributor": "DeKleineKobini"
+				},
+				{
+					"message": "Prevent tracking the same user or faction twice, which broke the stakeouts in the popup.",
+					"contributor": "DeKleineKobini"
 				}
 			],
 			"changes": [

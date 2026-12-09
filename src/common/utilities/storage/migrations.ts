@@ -1,7 +1,7 @@
 import { OFFLOAD_SERVICE, ttStorage } from "@common/utilities/context";
 import type { Database, DatabaseNotes } from "@common/utilities/storage/database";
 import type { FactionStakeoutEntry, StakeoutData, StoredUserdata } from "@common/utilities/storage/default-database";
-import { toNumericVersion, noop } from "@common/utilities/utilities";
+import { dedupeById, toNumericVersion, noop } from "@common/utilities/utilities";
 import type { SavedCustomLink } from "@features/custom-links/custom-links";
 import type { QuickItemId } from "@features/quick-items/shared/quick-items-common.ts";
 import { SPECIAL_MEDICAL_HOSPITAL, SPECIAL_MEDICAL_LIFE } from "@features/quick-items/shared/special-actions.ts";
@@ -320,6 +320,14 @@ export const MIGRATIONS: MigrationScript[] = [
 		version: "9.4.2",
 		execute(database, _flags, _oldStorage) {
 			return clearCacheSection(database, "xid--temp");
+		},
+	},
+	{
+		id: "2c9b7f61-4d0e-4a83-9c5e-8f17b6a0d532",
+		version: "9.4.2",
+		execute(database, _flags, _oldStorage) {
+			database.stakeouts.list = dedupeById(database.stakeouts.list);
+			database.factionStakeouts.list = dedupeById(database.factionStakeouts.list);
 		},
 	},
 ];

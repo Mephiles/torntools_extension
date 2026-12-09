@@ -251,6 +251,25 @@ export function groupBy<TItem, TValue>(array: TItem[], fn: (item: TItem, index: 
 	}, {});
 }
 
+/** Adds the entry unless that id is already in the list, so a second add can never create a duplicate row. */
+export function pushUniqueById<T extends { id: number }>(list: T[], entry: T) {
+	if (list.some((existing) => existing.id === entry.id)) return;
+
+	list.push(entry);
+}
+
+/** Keeps the first entry per id, for lists that already ended up with duplicates. */
+export function dedupeById<T extends { id: number }>(list: T[]): T[] {
+	const ids = new Set<number>();
+
+	return list.filter((entry) => {
+		if (ids.has(entry.id)) return false;
+
+		ids.add(entry.id);
+		return true;
+	});
+}
+
 /**
  * Like keyof but for keys with specific value.
  *

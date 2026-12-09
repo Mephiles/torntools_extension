@@ -2,11 +2,13 @@ import { afterEach, describe, expect, it } from "bun:test";
 import {
 	arraysEquals,
 	calculateDatePeriod,
+	dedupeById,
 	getTypedKeyOf,
 	groupBy,
 	isIntNumber,
 	isSameUTCDay,
 	objectsEquals,
+	pushUniqueById,
 	readableErrorMessage,
 	singleFlight,
 	speakText,
@@ -292,6 +294,36 @@ describe("utilities", () => {
 
 			expect(synthesis.spoken).toHaveLength(0);
 		});
+	});
+});
+
+describe("pushUniqueById", () => {
+	it("should not add an id that is already tracked", () => {
+		const list = [{ id: 1, label: "first" }];
+
+		pushUniqueById(list, { id: 1, label: "second" });
+		pushUniqueById(list, { id: 2, label: "second" });
+
+		expect(list).toEqual([
+			{ id: 1, label: "first" },
+			{ id: 2, label: "second" },
+		]);
+	});
+});
+
+describe("dedupeById", () => {
+	it("should keep the first entry per id", () => {
+		const list = [
+			{ id: 1, label: "first" },
+			{ id: 2, label: "" },
+			{ id: 1, label: "duplicate" },
+			{ id: 2, label: "" },
+		];
+
+		expect(dedupeById(list)).toEqual([
+			{ id: 1, label: "first" },
+			{ id: 2, label: "" },
+		]);
 	});
 });
 

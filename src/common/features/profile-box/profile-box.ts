@@ -17,7 +17,7 @@ import { ttCache } from "@common/utilities/storage/cache";
 import { attackHistory, filters, settings, stakeouts, userdata } from "@common/utilities/storage/database";
 import type { StakeoutData } from "@common/utilities/storage/default-database";
 import { getPageStatus, isOwnProfile, millisToNewDay } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
+import { noop, pushUniqueById } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import { STATS } from "@features/profile-box/stats-list";
 import SortableJS from "sortablejs";
@@ -554,7 +554,7 @@ async function showBox() {
 		checkbox.onChange(() => {
 			if (checkbox.isChecked()) {
 				ttStorage.update("stakeouts", (stakeouts) => {
-					stakeouts.list.push({
+					pushUniqueById(stakeouts.list, {
 						id,
 						order: Date.now(),
 						info: readStakeoutDataFromProfilePage(),

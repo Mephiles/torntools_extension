@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ttStorage } from "@common/utilities/context";
 	import { logger } from "@common/utilities/logging/logger";
+	import { pushUniqueById } from "@common/utilities/utilities";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon";
@@ -33,7 +34,7 @@
 		const id = userId;
 		ttStorage
 			.update("stakeouts", (stakeouts) => {
-				stakeouts.list.push({
+				pushUniqueById(stakeouts.list, {
 					id,
 					order: Date.now(),
 					info: null,
