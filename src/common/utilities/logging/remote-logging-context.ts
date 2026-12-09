@@ -17,5 +17,5 @@ export function getRejectionEventContext(event: PromiseRejectionEvent) {
 
 	if (reason instanceof Error) return { reason: { name: reason.name, message: reason.message } };
 
-	return { reason: typeof reason === "string" ? reason.slice(0, 1_000) : String(reason), reasonType: typeof reason };
+	return { reason: typeof reason === "string" ? reason : String(reason), reasonType: typeof reason };
 }

@@ -57,12 +57,12 @@ export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[
 
 	return {
 		...redacted,
-		message: redacted.message.slice(0, 4_000),
-		...(redacted.data && { data: redacted.data.slice(0, 4_000) }),
-		...(redacted.stack && { stack: redacted.stack.slice(0, 10_000) }),
+		message: redacted.message,
+		...(redacted.data && { data: redacted.data }),
+		...(redacted.stack && { stack: redacted.stack }),
 		extraData: {
 			...redacted.extraData,
-			...(typeof redacted.extraData.parent === "string" && { parent: redacted.extraData.parent.slice(0, 2_000) }),
+			...(typeof redacted.extraData.parent === "string" && { parent: redacted.extraData.parent }),
 		},
 	};
 }
