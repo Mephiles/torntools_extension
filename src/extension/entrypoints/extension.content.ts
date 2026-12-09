@@ -11,6 +11,7 @@ export default defineContentScript({
 		"https://*.torn.com/swagger.php*",
 		"https://*.torn.com/swagger/openapi.json*",
 		"https://*.torn.com/joblisting.php*",
+		"https://*.torn.com/*__cf_chl_tk*",
 		"https://wiki.torn.com/*",
 		"https://api.torn.com/*",
 		"https://api-playground.torn.com/*",
