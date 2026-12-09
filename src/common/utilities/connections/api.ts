@@ -29,6 +29,7 @@ const EXPECTED_TORN_API_ERROR_CODES = [
 	14, // Daily read limit reached
 	16, // Access level of this key is not high enough
 	18, // API key has been paused by the owner
+	31, // Cron failed, no city stats for this date => Cron job went outside the expected window, no big deal
 ];
 
 export function isTemporaryTornApiError(code: number | null | undefined): boolean {
