@@ -1,3 +1,4 @@
+import { usingFirefox } from "@common/utilities/compatibility/browser";
 import {
 	setDataFetcher,
 	setEventHandler,
@@ -14,7 +15,6 @@ import type { DataFetcher, FetchResponse, OffloadService } from "@common/utils/c
 import { torndata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import type { FetchLocation } from "@common/utils/functions/api-fetcher";
-import { usingFirefox } from "@common/utils/functions/browser";
 import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utils/functions/context-interfaces";
 import { executeScript } from "@common/utils/functions/dom";
 import type { ScriptInjector } from "@common/utils/functions/script-injector";

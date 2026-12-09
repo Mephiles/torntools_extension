@@ -1,4 +1,4 @@
-import type { DeviceInfo } from "@common/utils/functions/device.ts";
+import type { DeviceInfo } from "@common/utilities/compatibility/device";
 import { createRemoteLoggingId } from "./remote-logging";
 import type { RemoteLoggingState } from "./remote-logging";
 import type { SerializedLogEntry } from "./remote-logging-entry";

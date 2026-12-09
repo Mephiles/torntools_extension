@@ -1,10 +1,10 @@
+import { createSwipeSafeClickEvents } from "@common/utilities/compatibility/gestures";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context.ts";
 import { settings } from "@common/utils/data/database.ts";
 import { createContainer } from "@common/utils/functions/containers.ts";
 import { elementBuilder, findParent, isElement, isHTMLElement, mobile, tablet } from "@common/utils/functions/dom.ts";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements.ts";
 import { formatTime } from "@common/utils/functions/formatting.ts";
-import { createSwipeSafeClickEvents } from "@common/utils/functions/gestures.ts";
 import { ALLOWED_BLOOD, getBloodType, getEquipPosition, getItemEnergy, getUserBar, isEquipable } from "@common/utils/functions/torn.ts";
 import { PHEye, PHPlus, PHX } from "@common/utils/icons/phosphor-icons.ts";
 import { getSpecialAction, isSpecialAction, toggleSpecialQuickOptions } from "@features/quick-items/shared/special-actions.ts";

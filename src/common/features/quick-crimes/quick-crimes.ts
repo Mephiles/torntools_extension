@@ -1,7 +1,7 @@
 import "./quick-crimes.css";
+import { usingFirefox } from "@common/utilities/compatibility/browser";
 import { ttStorage } from "@common/utils/context";
 import { quick, settings } from "@common/utils/data/database";
-import { usingFirefox } from "@common/utils/functions/browser";
 import { createContainer, findContainer } from "@common/utils/functions/containers";
 import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";

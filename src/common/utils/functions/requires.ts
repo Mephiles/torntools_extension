@@ -1,4 +1,4 @@
-import { usingFirefox } from "@common/utils/functions/browser";
+import { usingFirefox } from "@common/utilities/compatibility/browser";
 import { getParentContext } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { CustomTornToolsError } from "@common/utils/functions/torntools-errors.ts";
