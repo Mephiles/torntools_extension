@@ -1,11 +1,11 @@
 import "./weapon-bonus-information.css";
+import { PHFillInfo } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
 import { elementBuilder, isElement } from "@common/utils/functions/dom";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { addXHRListener } from "@common/utils/functions/listeners";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
-import { PHFillInfo } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 
 interface Bonus {

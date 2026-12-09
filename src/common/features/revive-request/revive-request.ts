@@ -1,4 +1,5 @@
 import "./revive-request.css";
+import { PHFillStethoscope } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { calculateRevivePrice, doRequestRevive } from "@common/utils/functions/api-external-revives";
@@ -8,7 +9,6 @@ import { capitalizeText } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
 import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
-import { PHFillStethoscope } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 
 let observer: MutationObserver;

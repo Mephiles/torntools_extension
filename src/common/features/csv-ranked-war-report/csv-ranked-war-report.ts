@@ -1,3 +1,4 @@
+import { PHFillTable } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
 import { createContainer } from "@common/utils/functions/containers";
 import { CSVExport } from "@common/utils/functions/csv";
@@ -5,7 +6,6 @@ import { elementBuilder, getSearchParameters } from "@common/utils/functions/dom
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, getUsername } from "@common/utils/functions/torn";
-import { PHFillTable } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 import styles from "./csv-ranked-war-report.module.css";
 

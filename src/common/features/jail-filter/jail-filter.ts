@@ -1,4 +1,5 @@
 import "./jail-filter.css";
+import { PHBoldArrowClockwise } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { filters, quick, settings, userdata } from "@common/utils/data/database";
 import type { QuickJail } from "@common/utils/data/default-database";
@@ -14,7 +15,6 @@ import { findAllElements, findElement } from "@common/utils/functions/find-eleme
 import { convertToNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
 import { extractFactionsFromPage, getPageStatus } from "@common/utils/functions/torn";
-import { PHBoldArrowClockwise } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

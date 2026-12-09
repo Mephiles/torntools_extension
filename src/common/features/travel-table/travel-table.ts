@@ -1,5 +1,6 @@
-import { logger } from "@common/utilities/logging/logger";
+import { PHFillAirplane, PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
 import "./travel-table.css";
+import { logger } from "@common/utilities/logging/logger";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
 import { filters, settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
@@ -12,7 +13,6 @@ import { requireElement } from "@common/utils/functions/requires";
 import { createTTTopLinks, getPage, isAbroad, isCaptcha, isFlying, TAX_RATES } from "@common/utils/functions/torn";
 import type { TravelCountry, TravelType } from "@common/utils/functions/torn";
 import { toCorrectType } from "@common/utils/functions/utilities";
-import { PHFillAirplane, PHFillCaretDown, PHFillCaretRight } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 import { fetchTravelData } from "@features/travel-table/travel-data-fetcher";
 import type { TravelData } from "@features/travel-table/travel-data-fetcher";

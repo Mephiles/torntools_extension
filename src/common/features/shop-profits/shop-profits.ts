@@ -1,4 +1,5 @@
 import "./shop-profits.css";
+import { PHFillCaretDown, PHFillCaretUp } from "@common/utilities/icons/phosphor-icons";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
 import { elementBuilder } from "@common/utils/functions/dom";
@@ -6,7 +7,6 @@ import { findAllElements, findElement } from "@common/utils/functions/find-eleme
 import { formatNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
-import { PHFillCaretDown, PHFillCaretUp } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 
 async function showProfits() {

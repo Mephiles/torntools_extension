@@ -1,4 +1,5 @@
 import "./forum-menu.css";
+import { torntools } from "@common/utilities/icons/torntools";
 import { ttStorage } from "@common/utils/context";
 import { localdata, settings } from "@common/utils/data/database";
 import { elementBuilder, getHashParameters } from "@common/utils/functions/dom";
@@ -8,7 +9,6 @@ import { addXHRListener } from "@common/utils/functions/listeners";
 import { requireElement } from "@common/utils/functions/requires";
 import { getUsername } from "@common/utils/functions/torn";
 import { toClipboard } from "@common/utils/functions/utilities";
-import { torntools } from "@common/utils/icons/torntools";
 import { Feature } from "@features/feature";
 
 type ForumsPreference = "hideThreads" | "hidePosts" | "highlightThreads" | "highlightPosts" | "ignoredThreads";

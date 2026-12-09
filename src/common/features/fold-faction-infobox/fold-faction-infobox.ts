@@ -1,5 +1,6 @@
 import "./fold-faction-infobox.css";
 import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page";
+import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { getSearchParameters } from "@common/utils/functions/dom";
@@ -7,7 +8,6 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/event
 import { findElement } from "@common/utils/functions/find-elements";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
-import { PHFillCaretDown, PHFillCaretRight } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {

@@ -1,10 +1,10 @@
+import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { checkDevice, isElement, isHTMLElement } from "@common/utils/functions/dom";
 import { findElementWithText } from "@common/utils/functions/find-elements";
 import { requireSidebar } from "@common/utils/functions/requires";
 import { isFlyoutSidebar, isPageWithSidebar } from "@common/utils/functions/torn";
-import { PHFillCaretDown } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 import styles from "./collapsible-areas.module.css";
 

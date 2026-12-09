@@ -1,4 +1,5 @@
 import "./npc-loot-times.css";
+import { PHFillBell, PHFillBellSlash } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { npcs, settings } from "@common/utils/data/database";
 import { createContainer } from "@common/utils/functions/containers";
@@ -10,7 +11,6 @@ import { requireSidebar } from "@common/utils/functions/requires";
 import { countdownTimers } from "@common/utils/functions/timers";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
-import { PHFillBell, PHFillBellSlash } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 
 async function showNPCs() {

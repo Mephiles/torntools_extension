@@ -1,3 +1,4 @@
+import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utilities/icons/phosphor-icons";
 import { logger as _logger } from "@common/utilities/logging/logger";
 import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context.ts";
 import { CustomTornToolsError } from "@common/utilities/torntools-errors";
@@ -7,7 +8,6 @@ import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/e
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { requireCondition, requireDOMContentLoaded, requireDOMInteractive, requireElement } from "@common/utils/functions/requires";
 import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utils/functions/utilities";
-import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utils/icons/phosphor-icons";
 import { SOURCE_SERVICE } from "@extension/services/proxy-services";
 import "./extension-feature-manager.css";
 import { ExecutionTiming } from "@features/feature";

@@ -1,4 +1,5 @@
 import "./stacking-mode.css";
+import { PHX } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
@@ -6,7 +7,6 @@ import { findAllElements, findElement } from "@common/utils/functions/find-eleme
 import { addFetchListener } from "@common/utils/functions/listeners";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPage, isOwnProfile } from "@common/utils/functions/torn";
-import { PHX } from "@common/utils/icons/phosphor-icons.ts";
 import { Feature } from "@features/feature";
 
 let currentPage: string;

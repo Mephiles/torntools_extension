@@ -1,4 +1,4 @@
-import { PHBoldCheckCircle, PHBoldInfo, PHBoldWarningCircle, PHBoldXCircle, PHX } from "@common/utils/icons/phosphor-icons";
+import { PHBoldCheckCircle, PHBoldInfo, PHBoldWarningCircle, PHBoldXCircle, PHX } from "@common/utilities/icons/phosphor-icons";
 import { elementBuilder } from "./dom";
 import { findElement } from "./find-elements";
 import styles from "./alerts.module.css";

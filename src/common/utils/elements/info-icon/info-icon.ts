@@ -1,6 +1,6 @@
+import { PHBoldInfo } from "@common/utilities/icons/phosphor-icons";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { getUUID } from "@common/utils/functions/utilities.ts";
-import { PHBoldInfo } from "@common/utils/icons/phosphor-icons";
 
 interface InfoIconOptions {
 	description: string;

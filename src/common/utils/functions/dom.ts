@@ -1,8 +1,8 @@
 import "./dom.css";
+import { PHFillCaretDown, PHFillCaretUp } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements.ts";
 import { requireCondition, requireDOMInteractive, requireElement } from "@common/utils/functions/requires";
-import { PHFillCaretDown, PHFillCaretUp } from "@common/utils/icons/phosphor-icons";
 
 export let mobile: boolean, tablet: boolean, hasSidebar: boolean, tabletHorizontal: boolean, tabletVertical: boolean;
 

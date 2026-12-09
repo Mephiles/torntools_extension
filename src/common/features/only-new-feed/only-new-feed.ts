@@ -1,10 +1,10 @@
+import { PHEye, PHEyeSlash } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { localdata, settings } from "@common/utils/data/database";
 import { elementBuilder, getHashParameters, getSearchParameters } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { addXHRListener } from "@common/utils/functions/listeners";
 import { requireElement } from "@common/utils/functions/requires";
-import { PHEye, PHEyeSlash } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 import styles from "./only-new-feed.module.css";
 

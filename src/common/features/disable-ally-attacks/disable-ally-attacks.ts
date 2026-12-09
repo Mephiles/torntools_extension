@@ -1,3 +1,4 @@
+import { PHX } from "@common/utilities/icons/phosphor-icons";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
@@ -5,7 +6,6 @@ import { convertToNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, isOwnProfile } from "@common/utils/functions/torn";
 import { isIntNumber } from "@common/utils/functions/utilities";
-import { PHX } from "@common/utils/icons/phosphor-icons.ts";
 import { Feature } from "@features/feature";
 import styles from "./disable-ally-attacks.module.css";
 

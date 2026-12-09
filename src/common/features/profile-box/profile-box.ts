@@ -1,4 +1,5 @@
 import "./profile-box.css";
+import { PHBoldArrowClockwise, PHFillArrowsOutCardinal, PHFillGear } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { ttStorage } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
@@ -17,7 +18,6 @@ import { formatNumber } from "@common/utils/functions/formatting";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, isOwnProfile, millisToNewDay } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities";
-import { PHBoldArrowClockwise, PHFillArrowsOutCardinal, PHFillGear } from "@common/utils/icons/phosphor-icons";
 import { Feature } from "@features/feature";
 import { STATS } from "@features/profile-box/stats-list";
 import SortableJS from "sortablejs";

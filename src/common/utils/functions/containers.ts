@@ -1,9 +1,9 @@
+import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { filters } from "@common/utils/data/database";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { camelCase } from "@common/utils/functions/formatting";
-import { PHFillCaretDown } from "@common/utils/icons/phosphor-icons";
 import styles from "@common/utils/components/container/container.module.css";
 
 export type ContainerPosition = { parentElement: Element } | { nextElement: Element } | { previousElement: Element } | { defaultPosition: true };

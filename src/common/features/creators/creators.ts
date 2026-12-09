@@ -1,9 +1,9 @@
 import "./creators.css";
+import { torntools } from "@common/utilities/icons/torntools";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
-import { torntools } from "@common/utils/icons/torntools";
 import { CORE_TEAM } from "@common/utils/team";
 import { Feature } from "@features/feature";
 
