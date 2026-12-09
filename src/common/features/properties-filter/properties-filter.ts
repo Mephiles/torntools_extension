@@ -130,6 +130,7 @@ async function addFilterContainer() {
 				if ((index + 1) % 3 === 0) row.classList.add("m-clear");
 			});
 		},
+		presets: { key: "properties" },
 	});
 }
 
