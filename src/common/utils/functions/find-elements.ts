@@ -1,5 +1,5 @@
+import { CustomTornToolsError } from "@common/utilities/torntools-errors";
 import { getParentContext } from "@common/utils/functions/dom.ts";
-import { CustomTornToolsError } from "@common/utils/functions/torntools-errors.ts";
 
 export class ElementNotFoundError extends CustomTornToolsError {
 	selector: string;
