@@ -894,6 +894,11 @@ export function createFilter<State extends Record<string, unknown> & { enabled: 
 			await onStateChange(state as State);
 		}
 
+		// Sections can be added by a concurrent rerenderSections() while onStateChange awaits, so fill in the values the snapshot missed.
+		for (const section of sections) {
+			if (!values.has(section.key)) values.set(section.key, section.getValue());
+		}
+
 		if (!enabled) {
 			const allRows = findAllElements(rowSelector);
 			for (const row of allRows) {

@@ -60,6 +60,10 @@
 				{
 					"message": "Don't remotely log errors about the cron job slightly going outside the expected 40-minute window.",
 					"contributor": "DeKleineKobini"
+				},
+				{
+					"message": "Avoid an error in 'Pickpocketing Filter' when the body type filter becomes available after the page loaded.",
+					"contributor": "DeKleineKobini"
 				}
 			],
 			"changes": [
