@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { TRACKS } from "@common/pages/racing-page.ts";
+	import { fetchData } from "@common/utilities/connections/api-fetcher";
 	import { ttCache } from "@common/utils/data/cache";
-	import { fetchData } from "@common/utils/functions/api-fetcher";
 	import { TO_MILLIS } from "@common/utils/functions/utilities";
 	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
 	import { getRecommendation } from "@features/race-car-selector/racing-recommendations";

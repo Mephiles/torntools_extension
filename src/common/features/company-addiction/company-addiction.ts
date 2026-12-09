@@ -1,10 +1,10 @@
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { ttCache } from "@common/utils/data/cache";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
 import { getUserDetails, isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
 import { getTimeUntilNextJobUpdate } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

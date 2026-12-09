@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { formatMuteRemaining, getMaxMuteAmount, isMuteActive, MAX_MUTE_DURATION, parseMuteDuration } from "./notification-mute";
-import { TO_MILLIS } from "./utilities";
 
 describe("isMuteActive", () => {
 	it("treats an unset mute as inactive", () => {

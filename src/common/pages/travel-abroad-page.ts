@@ -1,8 +1,8 @@
 import { isHTMLElement } from "@common/utilities/dom/dom";
 import { findAllElements } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { addFetchListener } from "@common/utils/functions/listeners";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { isAbroad } from "@common/utils/functions/torn";
 import type { SyncItem } from "@features/travel-table/travel-table-sync";
 

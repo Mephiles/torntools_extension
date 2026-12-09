@@ -1,9 +1,9 @@
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatNumber } from "@common/utilities/formatting";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./ranked-war-value.module.css";

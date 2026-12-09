@@ -1,6 +1,6 @@
+import { EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { EVENT_HANDLER } from "@common/utils/context";
-import { EVENT_CHANNELS } from "@common/utils/functions/events.ts";
 import type { JQuery } from "@common/utils/type-helper";
 
 declare const $: (selector: string) => JQuery;

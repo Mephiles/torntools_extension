@@ -1,10 +1,10 @@
 import "./weapon-bonus-information.css";
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { PHFillInfo } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

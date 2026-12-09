@@ -1,13 +1,13 @@
 import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
+import { hasOC1Data } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { capitalizeText, formatNumber } from "@common/utilities/formatting";
 import { ttCache } from "@common/utils/data/cache.ts";
 import { settings } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher.ts";
-import { hasOC1Data } from "@common/utils/functions/api.ts";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { capitalizeText, formatNumber } from "@common/utils/functions/formatting.ts";
 import { TO_MILLIS } from "@common/utils/functions/utilities.ts";
 import { Feature } from "@features/feature";
 import styles from "./oc-weights.module.css";

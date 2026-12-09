@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { capitalizeText } from "@common/utils/functions/formatting";
+	import { capitalizeText } from "@common/utilities/formatting";
 	import type { DisplayableLog } from "@/utils/changelog.ts";
 
 	export let title: string;

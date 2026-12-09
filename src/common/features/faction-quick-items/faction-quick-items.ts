@@ -2,13 +2,13 @@ import "./faction-quick-items.css";
 import { isInternalFaction } from "@common/pages/factions-page";
 import type { TornInternalArmouryTabContent } from "@common/pages/factions-page";
 import type { TornInternalUseItem } from "@common/pages/item-page";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { findContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, findParent, mobile, tablet } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { quick, settings } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import {

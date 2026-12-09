@@ -1,23 +1,23 @@
 import "./city-items.css";
 import { isMapData } from "@common/pages/city-page";
 import type { DecodedCityItem, InternalCityItem } from "@common/pages/city-page";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import type { FullItem } from "@common/utilities/connections/torn-api/items.types";
 import { displayAlert } from "@common/utilities/dom/alerts";
 import { createContainer, findContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
 import { createSelect } from "@common/utilities/dom/elements/select/select";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
+import { EVENT_CHANNELS } from "@common/utilities/events";
+import { formatDate, formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { EVENT_HANDLER, ITEM_RESOLVER, RUNTIME_INFORMATION, SCRIPT_INJECTOR, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { EVENT_CHANNELS } from "@common/utils/functions/events";
-import { formatDate, formatNumber } from "@common/utils/functions/formatting";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { MONTHS } from "@common/utils/functions/utilities";
-import type { FullItem } from "@common/utils/torn-api/items.types";
 import { ExecutionTiming, Feature } from "@features/feature";
 import type { CityItemsMapEntry } from "./city-items-map";
 

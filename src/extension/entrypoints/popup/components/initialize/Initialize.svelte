@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
 	import { loadDatabase } from "@common/utils/data/database";
-	import { changeAPIKey, checkAPIPermission } from "@common/utils/functions/api-key";
 	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn.ts";
 	import { sleep, TO_MILLIS } from "@common/utils/functions/utilities";
 	import { Button } from "@svelte/components/ui/button";

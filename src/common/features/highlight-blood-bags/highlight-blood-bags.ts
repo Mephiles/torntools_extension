@@ -3,10 +3,10 @@ import { isInternalFaction } from "@common/pages/factions-page";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireContent, requireElement, requireItemsLoaded } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { formatNumber } from "@common/utilities/formatting";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { ALLOWED_BLOOD, getBloodType, getPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

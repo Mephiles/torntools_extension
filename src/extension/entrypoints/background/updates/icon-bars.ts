@@ -1,5 +1,5 @@
+import { hasAPIData } from "@common/utilities/connections/api";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
 import { getNextChainBonus } from "@common/utils/functions/torn";
 
 let context: { canvas: OffscreenCanvas; canvasContext: OffscreenCanvasRenderingContext2D } | undefined;

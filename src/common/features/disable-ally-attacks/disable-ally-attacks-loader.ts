@@ -1,10 +1,10 @@
 import { isAttackData } from "@common/pages/attack-loader-page";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { addFetchListener } from "@common/utils/functions/listeners";
 import { getPageStatus, isOwnProfile } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 import styles from "./disable-ally-attacks.module.css";

@@ -1,14 +1,7 @@
 import { isInternalFaction } from "@common/pages/factions-page";
-import { elementBuilder } from "@common/utilities/dom/dom";
+import { hasFactionAPIAccess } from "@common/utilities/connections/api";
 import "./armory-worth.css";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { logger } from "@common/utilities/logging/logger";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
-import { settings, torndata, userdata } from "@common/utils/data/database";
-import { hasFactionAPIAccess } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import type {
 	FactionV1ArmorResponse,
 	FactionV1BoostersResponse,
@@ -17,9 +10,16 @@ import type {
 	FactionV1MedicalResponse,
 	FactionV1TemporaryResponse,
 	FactionV1WeaponsResponse,
-} from "@common/utils/functions/api-v1.types";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { formatNumber } from "@common/utils/functions/formatting";
+} from "@common/utilities/connections/torn-api/api-v1.types";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { formatNumber } from "@common/utilities/formatting";
+import { logger } from "@common/utilities/logging/logger";
+import { ITEM_RESOLVER } from "@common/utils/context";
+import { ttCache } from "@common/utils/data/cache";
+import { settings, torndata, userdata } from "@common/utils/data/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 import type { FactionBalanceResponse, FactionBasicResponse } from "tornapi-typescript";

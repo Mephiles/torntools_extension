@@ -1,8 +1,8 @@
 import { findElement } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatTime } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { formatTime } from "@common/utils/functions/formatting";
-import { addFetchListener } from "@common/utils/functions/listeners";
 import { Feature } from "@features/feature";
 
 function initialiseMiniProfile() {

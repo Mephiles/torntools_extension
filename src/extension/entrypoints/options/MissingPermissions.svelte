@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { REVIVE_PROVIDERS } from "@common/utilities/connections/api-external-revives";
+	import { FETCH_PLATFORMS, getPermissionOrigin } from "@common/utilities/connections/api-fetcher";
+	import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
 	import { loadDatabase } from "@common/utils/data/database";
-	import { REVIVE_PROVIDERS } from "@common/utils/functions/api-external-revives";
-	import { FETCH_PLATFORMS, getPermissionOrigin } from "@common/utils/functions/api-fetcher";
-	import type { FetchLocation } from "@common/utils/functions/api-fetcher";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { onMount } from "svelte";

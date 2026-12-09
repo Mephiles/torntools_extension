@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { exposeDebugObjects } from "@common/utils/functions/pages-debug";
+	import { exposeDebugObjects } from "@common/utilities/pages-debug";
 	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
 	import { Separator } from "@svelte/components/ui/separator";
 	import { Toaster } from "@svelte/components/ui/sonner";

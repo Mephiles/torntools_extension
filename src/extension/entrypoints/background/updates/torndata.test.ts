@@ -13,7 +13,7 @@ mock.module("@common/utils/context", () => ({
 	ttStorage: { set: () => Promise.resolve() },
 }));
 
-mock.module("@common/utils/functions/api-fetcher", () => ({
+mock.module("@common/utilities/connections/api-fetcher", () => ({
 	fetchData: async (_location: string, options: { selections: string[] }) => {
 		state.selections = options.selections;
 		return state.response;

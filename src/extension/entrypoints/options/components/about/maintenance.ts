@@ -1,5 +1,5 @@
+import { fullDataDump } from "@common/utilities/pages-debug";
 import { loadDatabase, migrateDatabase } from "@common/utils/data/database.ts";
-import { fullDataDump } from "@common/utils/functions/pages-debug";
 import { toast } from "svelte-sonner";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 

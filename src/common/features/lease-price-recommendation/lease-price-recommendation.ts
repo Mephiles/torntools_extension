@@ -1,14 +1,14 @@
 import "./lease-price-recommendation.css";
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireCondition, requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { formatNumber } from "@common/utilities/formatting";
 import { ttCache } from "@common/utils/data/cache";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { getPageStatus, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

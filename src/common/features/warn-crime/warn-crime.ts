@@ -1,12 +1,12 @@
 import "./warn-crime.css";
 import { getFactionSubpage, isInternalFaction, isOrganizedCrimeList } from "@common/pages/factions-page";
+import { hasOC1Data } from "@common/utilities/connections/api";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { hasOC1Data } from "@common/utils/functions/api";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { addFetchListener } from "@common/utils/functions/listeners";
 import { getUserDetails } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

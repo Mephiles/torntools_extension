@@ -1,8 +1,8 @@
+import { hasAPIData } from "@common/utilities/connections/api";
 import { checkDevice } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings, storageListeners } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { mount } from "svelte";

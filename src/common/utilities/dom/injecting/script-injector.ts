@@ -1,5 +1,5 @@
+import { capitalizeText } from "@common/utilities/formatting";
 import { RUNTIME_INFORMATION } from "@common/utils/context";
-import { capitalizeText } from "@common/utils/functions/formatting";
 import { isIntNumber } from "@common/utils/functions/utilities";
 
 export interface ScriptInjector {

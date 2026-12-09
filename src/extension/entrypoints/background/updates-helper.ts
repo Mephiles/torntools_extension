@@ -1,4 +1,4 @@
-import type { FactionV1Crimes } from "@common/utils/functions/api-v1.types";
+import type { FactionV1Crimes } from "@common/utilities/connections/torn-api/api-v1.types";
 
 export function calculateOC(crimes: FactionV1Crimes, user: number) {
 	return (

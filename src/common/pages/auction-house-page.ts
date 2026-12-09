@@ -1,6 +1,6 @@
 import { findAllElements } from "@common/utilities/dom/find-elements";
 import { requireDOMContentLoaded } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export async function setupAuctionHousePage() {
 	await requireDOMContentLoaded();

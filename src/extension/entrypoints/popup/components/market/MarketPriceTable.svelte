@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatNumber } from "@common/utils/functions/formatting";
+	import { formatNumber } from "@common/utilities/formatting";
 	import * as Table from "@svelte/components/ui/table";
 
 	type Listing = {

@@ -1,15 +1,15 @@
 import { isInternalFaction, readFactionDetails } from "@common/pages/factions-page";
 import "./show-faction-spy.css";
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import type { TornstatsFactionSpyResponse, YATASpyResponse } from "@common/utilities/connections/api.types";
 import { elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
 import { ttCache } from "@common/utils/data/cache";
 import { settings } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import type { TornstatsFactionSpyResponse, YATASpyResponse } from "@common/utils/functions/api.types";
-import { formatNumber, formatTime } from "@common/utils/functions/formatting";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 

@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { formatTime } from "@common/utilities/formatting";
 	import type { DatabaseSettings, DatabaseUserdata } from "@common/utils/data/database";
-	import { formatTime } from "@common/utils/functions/formatting";
 	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import { cn } from "@svelte/utils";
 

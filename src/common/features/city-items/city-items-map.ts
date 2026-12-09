@@ -1,7 +1,7 @@
 import type { InternalCityItem, TornCityMapRuntime, TornCityObject } from "@common/pages/city-page";
 import { findElement } from "@common/utilities/dom/find-elements";
+import { EVENT_CHANNELS } from "@common/utilities/events";
 import { EVENT_HANDLER } from "@common/utils/context";
-import { EVENT_CHANNELS } from "@common/utils/functions/events";
 
 export interface CityItemsMapEntry {
 	entryId: string;

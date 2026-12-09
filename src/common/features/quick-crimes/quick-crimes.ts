@@ -4,10 +4,10 @@ import { createContainer, findContainer } from "@common/utilities/dom/containers
 import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHFillPlus, PHX } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { quick, settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

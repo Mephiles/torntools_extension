@@ -1,9 +1,9 @@
 import "./high-low-helper.css";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
+import { capitalizeText } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { capitalizeText } from "@common/utils/functions/formatting";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { Feature } from "@features/feature";
 
 let deck: Record<string, number[]>;

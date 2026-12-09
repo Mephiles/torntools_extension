@@ -1,6 +1,6 @@
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import type { FetchOptions } from "@common/utilities/connections/api-fetcher";
 import { settings } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import type { FetchOptions } from "@common/utils/functions/api-fetcher";
 
 export async function fetchTornW3B<R = any>(options: Omit<Partial<FetchOptions>, "key" | "includeKey" | "apiKey"> = {}): Promise<R> {
 	const allowed = settings.external.tornw3b && settings.external.tornw3bSendKey;

@@ -2,8 +2,8 @@ import "./casino-net-total.css";
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { getPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

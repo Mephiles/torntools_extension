@@ -2,8 +2,8 @@ import "./recommended-nnb.css";
 import { isInternalFaction } from "@common/pages/factions-page";
 import { elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

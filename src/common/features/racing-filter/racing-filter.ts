@@ -2,10 +2,10 @@ import { getSearchParameters, isTextNode } from "@common/utilities/dom/dom";
 import { checkboxesSection, createFilter, multiSelectSection, sliderSection, textSection } from "@common/utilities/dom/filters";
 import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

@@ -1,4 +1,4 @@
-import { formatTime } from "@common/utils/functions/formatting";
+import { formatTime } from "@common/utilities/formatting";
 
 export let countdownTimers: HTMLElement[] = [];
 export const countTimers: HTMLElement[] = [];

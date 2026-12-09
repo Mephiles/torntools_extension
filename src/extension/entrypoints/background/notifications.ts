@@ -1,10 +1,10 @@
 import { hasInteractionSupport, hasSilentSupport } from "@common/utilities/compatibility/browser";
 import { logger } from "@common/utilities/logging/logger";
+import { isMuteActive } from "@common/utilities/notification-mute";
 import { ttStorage } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { setNotificationHistory, settings } from "@common/utils/data/database";
 import type { TTFullNotification, TTNotification } from "@common/utils/data/default-database";
-import { isMuteActive } from "@common/utils/functions/notification-mute";
 import { isSpeechSynthesisAvailable, sleep, speakText, TO_MILLIS, noop } from "@common/utils/functions/utilities";
 import type { OffscreenMessage } from "@extension/entrypoints/offscreen/offscreen";
 

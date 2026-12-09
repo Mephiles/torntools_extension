@@ -1,13 +1,13 @@
 import "./efficient-rehab.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireCondition, requireElement } from "@common/utilities/dom/requires";
+import { EVENT_CHANNELS } from "@common/utilities/events";
+import { applyPlural, convertToNumber } from "@common/utilities/formatting";
 import { EVENT_HANDLER, SCRIPT_INJECTOR } from "@common/utils/context";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { EVENT_CHANNELS } from "@common/utils/functions/events.ts";
-import { applyPlural, convertToNumber } from "@common/utils/functions/formatting";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { Feature } from "@features/feature";
 
 let isInjected = false;

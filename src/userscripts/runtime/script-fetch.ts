@@ -1,9 +1,9 @@
+import { checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { ttStorage } from "@common/utils/context.ts";
 import { api } from "@common/utils/data/database.ts";
-import { checkAPIPermission } from "@common/utils/functions/api-key";
 import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities.ts";
 import { isPDA } from "@userscripts/utils/script-utils";

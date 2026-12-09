@@ -1,11 +1,11 @@
+import { hasAPIData } from "@common/utilities/connections/api";
 import { createFilter, duoCheckboxesSection, getSpecialIcons, presetSection, sliderSection } from "@common/utilities/dom/filters";
 import type { DuoCheckboxState, FilterController, FilterSectionDef, SliderRange } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireCondition, requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { getPageStatus, HOSPITALIZATION_REASONS, SPECIAL_FILTER_ICONS } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

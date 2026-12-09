@@ -1,14 +1,14 @@
 import "./bank-investment-info.css";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { createContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import type { BaseElement } from "@common/utilities/dom/elements/base-element";
 import { createTable, stringCellRenderer } from "@common/utilities/dom/elements/table/table";
 import type { TableColumnDef, TableElement } from "@common/utilities/dom/elements/table/table";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatNumber, roundNearest } from "@common/utilities/formatting";
 import { ttCache } from "@common/utils/data/cache";
 import { settings } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { formatNumber, roundNearest } from "@common/utils/functions/formatting";
 import { getPageStatus, millisToNewDay } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities.ts";
 import { Feature } from "@features/feature";

@@ -1,8 +1,8 @@
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { addFetchListener } from "@common/utils/functions/listeners.ts";
 import type { UserActivityStatus } from "@common/utils/functions/torn";
 import { getUserActivity } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

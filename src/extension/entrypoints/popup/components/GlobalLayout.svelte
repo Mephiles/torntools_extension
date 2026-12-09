@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { exposeDebugObjects } from "@common/utils/functions/pages-debug";
+	import { exposeDebugObjects } from "@common/utilities/pages-debug";
 	import { Button } from "@svelte/components/ui/button/index";
 	import { Toaster } from "@svelte/components/ui/sonner";
 	import * as Tooltip from "@svelte/components/ui/tooltip";

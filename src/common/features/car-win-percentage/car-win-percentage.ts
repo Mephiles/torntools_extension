@@ -1,9 +1,9 @@
 import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElementOptionally } from "@common/utilities/dom/requires";
+import { convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { convertToNumber } from "@common/utils/functions/formatting";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

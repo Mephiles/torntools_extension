@@ -1,11 +1,11 @@
 import "./missing-sets.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { formatNumber } from "@common/utilities/formatting";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { getPageStatus, SETS } from "@common/utils/functions/torn";
 import type { SetItem } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

@@ -1,15 +1,15 @@
 import { BACKUP_CALENDAR_2026 } from "@common/constants/fallback/backup-calendar.ts";
 import { COMMON_PROPERTY_TYPES } from "@common/constants/torn/properties.ts";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder, findParent, getSearchParameters } from "@common/utilities/dom/dom";
 import { findAllElements, findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireCondition, requireElement } from "@common/utilities/dom/requires";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting";
 import { torntools } from "@common/utilities/icons/torntools";
 import { INFORMATION_RETRIEVER, ITEM_RESOLVER } from "@common/utils/context";
 import { settings, torndata, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
 import { getCookie, isIntNumber, TO_MILLIS } from "@common/utils/functions/utilities";
 import type { TornCalendarActivity, TornCalendarResponse, TornInventoryItemType, UserLastActionStatusEnum, UserStock } from "tornapi-typescript";
-import { convertToNumber, formatNumber } from "./formatting";
 
 export const LINKS = {
 	auction: "https://www.torn.com/amarket.php",

@@ -2,9 +2,9 @@ import type { PropertiesPage } from "@common/pages/properties-page.ts";
 import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { convertToNumber, formatNumber } from "@common/utils/functions/formatting";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

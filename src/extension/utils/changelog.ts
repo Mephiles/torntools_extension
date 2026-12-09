@@ -1,4 +1,4 @@
-import { daySuffix } from "@common/utils/functions/formatting";
+import { daySuffix } from "@common/utilities/formatting";
 import { MONTHS } from "@common/utils/functions/utilities";
 import { CONTRIBUTOR_COLORS, getContributor } from "@common/utils/team";
 import changelog from "@/assets/changelog.json";

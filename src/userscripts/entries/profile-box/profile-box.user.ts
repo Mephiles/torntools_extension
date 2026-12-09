@@ -1,8 +1,8 @@
 import { createOverlay } from "@common/pages/global-page";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { FEATURE_MANAGER } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { setUserdata, userdata } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import ProfileBoxFeature from "@features/profile-box/profile-box";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";

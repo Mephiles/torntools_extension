@@ -1,10 +1,10 @@
 import { isInternalFaction } from "@common/pages/factions-page";
+import { hasAPIData, hasOC1Data } from "@common/utilities/connections/api";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { dropDecimals } from "@common/utilities/formatting";
 import { factiondata, settings } from "@common/utils/data/database";
-import { hasAPIData, hasOC1Data } from "@common/utils/functions/api";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { dropDecimals } from "@common/utils/functions/formatting";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

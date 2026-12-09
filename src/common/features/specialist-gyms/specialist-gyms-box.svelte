@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Container from "@common/utilities/dom/components/container/container.svelte";
+	import { formatNumber } from "@common/utilities/formatting";
 	import { ttStorage } from "@common/utils/context";
-	import { formatNumber } from "@common/utils/functions/formatting";
 	import BattleStatInfo from "./battle-stat-info.svelte";
 	import { battleStats } from "./models/battle-stat";
 	import type { BattleStat } from "./models/battle-stat";

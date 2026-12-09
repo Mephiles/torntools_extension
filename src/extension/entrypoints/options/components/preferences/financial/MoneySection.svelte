@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { capitalizeText } from "@common/utilities/formatting";
 	import { ttStorage } from "@common/utils/context";
-	import { capitalizeText } from "@common/utils/functions/formatting";
 	import { CASINO_GAMES } from "@common/utils/functions/torn";
 	import * as Field from "@svelte/components/ui/field";
 	import { Switch } from "@svelte/components/ui/switch";

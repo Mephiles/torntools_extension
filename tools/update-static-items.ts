@@ -4,7 +4,7 @@ import { writeFile } from "node:fs/promises";
 import * as process from "node:process";
 import { createInterface } from "node:readline/promises";
 import { promisify } from "node:util";
-import type { AmmoName, StaticItem, StaticItemMap, StaticItems, Vendor } from "@common/utils/torn-api/items.types";
+import type { AmmoName, StaticItem, StaticItemMap, StaticItems, Vendor } from "@common/utilities/connections/torn-api/items.types";
 import type { TornItem, TornItemArmorDetails, TornItemsResponse, TornItemWeaponDetails } from "tornapi-typescript";
 
 const WORKING_DIRECTORY = "src/extension/utils/static-data";
@@ -135,7 +135,7 @@ const staticItemMap: StaticItemMap = staticItems.reduce((acc, item) => {
 }, {} as StaticItemMap);
 
 const fileOutput = `// Don't update this file manually. Changes might be overwritten by the script located in 'tools/update-static-items.ts'.
-import type { StaticItemMap, StaticItems } from "@common/utils/torn-api/items.types";
+import type { StaticItemMap, StaticItems } from "@common/utilities/connections/torn-api/items.types";
 
 export const STATIC_ITEMS: StaticItems = ${JSON.stringify(staticItems, null, 2)};
 

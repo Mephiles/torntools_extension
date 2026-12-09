@@ -1,4 +1,4 @@
-import { formatTime } from "@common/utils/functions/formatting";
+import { formatTime } from "@common/utilities/formatting";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 
 export type MuteUnit = "hours" | "minutes";

@@ -2,13 +2,13 @@ import "./trade-timer.css";
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded, requireElement } from "@common/utilities/dom/requires";
+import { SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__SEND_BUTTON, SELECTOR_CHAT_V3__TRADE_CHAT } from "@common/utilities/dom/selectors/chat-selectors";
 import { countdownTimers, removeCountdownTimer } from "@common/utilities/dom/timers";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { dropDecimals, formatTime } from "@common/utilities/formatting";
 import { ttStorage } from "@common/utils/context";
 import { localdata, settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { dropDecimals, formatTime } from "@common/utils/functions/formatting";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
-import { SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__SEND_BUTTON, SELECTOR_CHAT_V3__TRADE_CHAT } from "@common/utils/global/selectors/chatSelectors";
 import { Feature } from "@features/feature";
 
 function initialise() {

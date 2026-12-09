@@ -2,8 +2,8 @@ import "./item-market-fill-max.css";
 import { mobile, tablet } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { getMoneyOnHand, getPageStatus, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

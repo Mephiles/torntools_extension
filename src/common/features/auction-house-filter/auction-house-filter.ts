@@ -2,11 +2,11 @@ import { createFilter, createWeaponBonusSection, selectSection, textSection } fr
 import type { FilterController, FilterSectionDef } from "@common/utilities/dom/filters";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { convertToNumber } from "@common/utilities/formatting";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import type { WeaponBonusFilter } from "@common/utils/data/default-database";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { ARMOR_SETS, ITEM_TYPES } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

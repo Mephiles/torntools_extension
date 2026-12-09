@@ -1,8 +1,8 @@
+import { hasAPIData } from "@common/utilities/connections/api";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
+import { formatNumber } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { sleep } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

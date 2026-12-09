@@ -1,10 +1,10 @@
 import "./gym-progress.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
+import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { convertToNumber, dropDecimals, formatNumber } from "@common/utils/functions/formatting";
 import { Feature } from "@features/feature";
 
 async function addProgress() {

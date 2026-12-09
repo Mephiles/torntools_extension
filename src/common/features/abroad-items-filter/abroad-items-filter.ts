@@ -3,10 +3,10 @@ import { checkboxesSection, checkboxSection, createFilter, selectorExemption } f
 import type { FilterController } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { convertToNumber } from "@common/utilities/formatting";
 import { FEATURE_MANAGER, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { getPageStatus, isAbroad, TAX_RATES } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import TravelItemProfitsFeature from "@features/travel-item-profits/travel-item-profits";

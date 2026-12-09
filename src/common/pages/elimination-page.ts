@@ -1,6 +1,6 @@
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events.ts";
-import { addFetchListener } from "@common/utils/functions/listeners.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export function setupEliminationPage() {
 	addFetchListener(async ({ detail: { page, json, fetch } }) => {

@@ -1,8 +1,8 @@
 import { setupTravelHomePage } from "@common/pages/travel-home-page";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { FEATURE_MANAGER } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { setTorndata, setUserdata, torndata, userdata } from "@common/utils/data/database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
 import { isAbroad, isFlying } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import TravelCooldownsFeature from "@features/travel-cooldowns/travel-cooldowns";

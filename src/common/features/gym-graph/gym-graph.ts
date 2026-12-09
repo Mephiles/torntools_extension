@@ -1,14 +1,14 @@
 import "./gym-graph.css";
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData, HTTPException } from "@common/utilities/connections/api-fetcher";
 import { createContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, mobile, showLoadingPlaceholder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatDate, formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utils/data/cache";
 import { settings } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData, HTTPException } from "@common/utils/functions/api-fetcher";
-import { formatDate, formatNumber } from "@common/utils/functions/formatting";
 import { getPageStatus, hasDarkMode } from "@common/utils/functions/torn";
 import { TO_MILLIS, readableErrorMessage } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

@@ -1,10 +1,10 @@
 import { isInternalFaction } from "@common/pages/factions-page";
 import { getHashParameters, isHTMLElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { convertToNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { convertToNumber } from "@common/utils/functions/formatting.ts";
 import { getPageStatus, getUsername, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./clickable-balances.module.css";

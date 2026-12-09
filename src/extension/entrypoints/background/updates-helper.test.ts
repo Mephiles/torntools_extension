@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { FactionV1Crimes } from "@common/utils/functions/api-v1.types";
+import type { FactionV1Crimes } from "@common/utilities/connections/torn-api/api-v1.types";
 import { calculateOC } from "@extension/entrypoints/background/updates-helper";
 
 describe("updates", () => {

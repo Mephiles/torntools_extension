@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatBytes } from "@common/utils/functions/formatting";
+	import { formatBytes } from "@common/utilities/formatting";
 	import { Button } from "@svelte/components/ui/button";
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";

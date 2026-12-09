@@ -1,9 +1,9 @@
 <script lang="ts">
+	import { FETCH_PLATFORMS, fetchData } from "@common/utilities/connections/api-fetcher";
+	import type { TornW3BResult } from "@common/utilities/connections/api.types";
+	import { fetchTornW3B } from "@common/utilities/connections/external-fetcher";
+	import { formatNumber } from "@common/utilities/formatting";
 	import { ttCache } from "@common/utils/data/cache";
-	import { FETCH_PLATFORMS, fetchData } from "@common/utils/functions/api-fetcher";
-	import type { TornW3BResult } from "@common/utils/functions/api.types";
-	import { fetchTornW3B } from "@common/utils/functions/external-fetcher";
-	import { formatNumber } from "@common/utils/functions/formatting";
 	import { isSellable } from "@common/utils/functions/torn";
 	import { readableErrorMessage, TO_MILLIS } from "@common/utils/functions/utilities";
 	import MarketPrice from "@extension/entrypoints/popup/components/market/MarketPrice.svelte";

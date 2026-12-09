@@ -1,6 +1,6 @@
 import { findElement } from "@common/utilities/dom/find-elements";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { addXHRListener } from "@common/utils/functions/listeners";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export function setupMissionsPage() {
 	addXHRListener(async ({ detail: { page, xhr, ...detail } }) => {

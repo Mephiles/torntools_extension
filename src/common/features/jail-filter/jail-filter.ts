@@ -1,4 +1,5 @@
 import "./jail-filter.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { findContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
@@ -7,13 +8,12 @@ import { createFilter, defaultFactionsItems, presetSection, sliderSection, textS
 import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { convertToNumber } from "@common/utilities/formatting";
 import { PHBoldArrowClockwise } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { filters, quick, settings, userdata } from "@common/utils/data/database";
 import type { QuickJail } from "@common/utils/data/default-database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { extractFactionsFromPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

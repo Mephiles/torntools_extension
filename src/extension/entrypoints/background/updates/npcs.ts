@@ -1,10 +1,10 @@
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import type { LootRangersLoot, TornstatsLoot, YATALoot } from "@common/utilities/connections/api.types";
+import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { ttStorage } from "@common/utils/context";
 import { notifications, npcs, settings } from "@common/utils/data/database";
 import type { StoredNpc, StoredNpcs } from "@common/utils/data/default-database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import type { LootRangersLoot, TornstatsLoot, YATALoot } from "@common/utils/functions/api.types";
-import { formatNumber, formatTime } from "@common/utils/functions/formatting";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { dispatchNotification, newNotification } from "../notifications";
 

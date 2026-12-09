@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getMaxMuteAmount, parseMuteDuration } from "@common/utils/functions/notification-mute";
-	import type { MuteUnit } from "@common/utils/functions/notification-mute";
+	import { getMaxMuteAmount, parseMuteDuration } from "@common/utilities/notification-mute";
+	import type { MuteUnit } from "@common/utilities/notification-mute";
 	import { TO_MILLIS } from "@common/utils/functions/utilities";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";

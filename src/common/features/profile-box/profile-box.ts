@@ -1,4 +1,6 @@
 import "./profile-box.css";
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { createContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, isHTMLElement, showLoadingPlaceholder } from "@common/utilities/dom/dom";
 import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
@@ -6,16 +8,14 @@ import { createTable, stringCellRenderer } from "@common/utilities/dom/elements/
 import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { formatNumber } from "@common/utilities/formatting";
 import { PHBoldArrowClockwise, PHFillArrowsOutCardinal, PHFillGear } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { ttStorage } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { attackHistory, filters, settings, stakeouts, userdata } from "@common/utils/data/database";
 import type { StakeoutData } from "@common/utils/data/default-database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { getPageStatus, isOwnProfile, millisToNewDay } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

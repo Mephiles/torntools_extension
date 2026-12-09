@@ -1,10 +1,10 @@
 import "./total-portfolio-value.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { convertToNumber, formatNumber } from "@common/utils/functions/formatting";
 import { sleep } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 

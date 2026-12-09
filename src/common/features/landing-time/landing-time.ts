@@ -2,8 +2,8 @@ import "./landing-time.css";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatTime, textToTime } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { formatTime, textToTime } from "@common/utils/functions/formatting";
 import { isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

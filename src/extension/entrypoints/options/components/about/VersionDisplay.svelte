@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { formatBytes } from "@common/utilities/formatting";
 	import { ttStorage } from "@common/utils/context";
-	import { formatBytes } from "@common/utils/functions/formatting";
 	import { Spinner } from "@svelte/components/ui/spinner";
 	import { onMount } from "svelte";
 	import { browser } from "wxt/browser";

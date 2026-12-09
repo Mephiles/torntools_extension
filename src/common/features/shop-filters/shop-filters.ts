@@ -3,9 +3,9 @@ import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
 import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list/checkbox-list";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { convertToNumber } from "@common/utilities/formatting";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

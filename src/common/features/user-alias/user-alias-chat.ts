@@ -1,14 +1,14 @@
 import "./user-alias.css";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__HEADER_NAME,
 	SELECTOR_CHAT_V3__MESSAGE_SENDER,
 	SELECTOR_CHAT_V3__MINIMIZED_NAME,
-} from "@common/utils/global/selectors/chatSelectors";
+} from "@common/utilities/dom/selectors/chat-selectors";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { settings } from "@common/utils/data/database";
 import { Feature } from "@features/feature";
 import { getUserAliasById, getUserAliasByName } from "@features/user-alias/alias";
 

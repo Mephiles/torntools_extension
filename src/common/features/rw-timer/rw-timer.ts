@@ -1,11 +1,11 @@
+import { hasAPIData } from "@common/utilities/connections/api";
 import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { countdownTimers } from "@common/utilities/dom/timers";
+import { formatDate, formatTime } from "@common/utilities/formatting";
+import type { FormatTimeOptions } from "@common/utilities/formatting";
 import { factiondata, settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { formatDate, formatTime } from "@common/utils/functions/formatting";
-import type { FormatTimeOptions } from "@common/utils/functions/formatting";
 import { isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

@@ -1,13 +1,6 @@
 import { checkDevice, elementBuilder, getSearchParameters, isElement, isHTMLElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded, requireCondition, requireContent } from "@common/utilities/dom/requires";
-import { updateTimers } from "@common/utilities/dom/timers";
-import { logger } from "@common/utilities/logging/logger";
-import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utils/context";
-import { loadDatabase, settings, storageListeners } from "@common/utils/data/database";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { getPage } from "@common/utils/functions/torn";
-import { noop } from "@common/utils/functions/utilities.ts";
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__BOX,
@@ -15,7 +8,14 @@ import {
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_CONTENT,
 	SELECTOR_CHAT_V3__VARIOUS_ROOT,
-} from "@common/utils/global/selectors/chatSelectors";
+} from "@common/utilities/dom/selectors/chat-selectors";
+import { updateTimers } from "@common/utilities/dom/timers";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { logger } from "@common/utilities/logging/logger";
+import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utils/context";
+import { loadDatabase, settings, storageListeners } from "@common/utils/data/database";
+import { getPage } from "@common/utils/functions/torn";
+import { noop } from "@common/utils/functions/utilities.ts";
 
 export function handleDeviceSizeClasses() {
 	checkDevice().then(({ mobile, tablet }) => {

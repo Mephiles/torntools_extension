@@ -1,9 +1,9 @@
 import "./stock-acronyms.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings, stockdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

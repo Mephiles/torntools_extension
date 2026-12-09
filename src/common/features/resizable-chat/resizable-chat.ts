@@ -1,9 +1,9 @@
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded, requireElement } from "@common/utilities/dom/requires";
+import { SELECTOR_CHAT_ROOT, SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { ttStorage } from "@common/utils/context";
 import { localdata, settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { SELECTOR_CHAT_ROOT, SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utils/global/selectors/chatSelectors";
 import { Feature } from "@features/feature";
 import styles from "./resizable-chat.module.css";
 

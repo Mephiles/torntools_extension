@@ -1,4 +1,5 @@
 import "./filters.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers";
 import type { ContainerOptions, ContainerPosition } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
@@ -13,12 +14,11 @@ import type { TextboxWithoutDescriptionFilter } from "@common/utilities/dom/elem
 import { createFilterPresets } from "@common/utilities/dom/filter-presets";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { camelCase } from "@common/utilities/formatting";
 import { PHFillFunnel, PHFillFunnelX } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { userdata } from "@common/utils/data/database";
 import type { WeaponBonusFilter } from "@common/utils/data/default-database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { camelCase } from "@common/utils/functions/formatting";
 import { getUserActivity, RANK_TRIGGERS, WEAPON_BONUSES } from "@common/utils/functions/torn";
 import { getUUID } from "@common/utils/functions/utilities";
 

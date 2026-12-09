@@ -2,8 +2,8 @@ import "./employee-inactivity-warning.css";
 import { isOwnCompany } from "@common/pages/company-page";
 import { findAllElements } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { Feature } from "@features/feature";
 
 let lastActionState: boolean;

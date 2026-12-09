@@ -1,7 +1,7 @@
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { textToTime } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { textToTime } from "@common/utils/functions/formatting";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { isTabFocused, TO_MILLIS } from "@common/utils/functions/utilities";
 import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";

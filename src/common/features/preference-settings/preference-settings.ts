@@ -1,10 +1,10 @@
 import "./preference-settings.css";
+import { changeAPIKey } from "@common/utilities/connections/torn-api/api-key";
 import { createContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, getHashParameters, getSearchParameters } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { api } from "@common/utils/data/database";
-import { changeAPIKey } from "@common/utils/functions/api-key";
 import { Feature } from "@features/feature";
 
 async function executeFeature() {

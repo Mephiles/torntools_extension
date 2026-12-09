@@ -2,8 +2,8 @@ import "./user-alias.css";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { Feature } from "@features/feature";
 import { getUserAliasById } from "@features/user-alias/alias";
 

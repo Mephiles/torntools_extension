@@ -1,16 +1,16 @@
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { withoutEndPunctuation } from "@common/utils/functions/formatting";
-import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utils/functions/torn";
 import {
 	SELECTOR_CHAT_V3__BOX_SCROLLER,
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_SELF,
 	SELECTOR_CHAT_V3__MESSAGE_SENDER,
 	SELECTOR_CHAT_V3__VARIOUS_ROOT,
-} from "@common/utils/global/selectors/chatSelectors";
+} from "@common/utilities/dom/selectors/chat-selectors";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { withoutEndPunctuation } from "@common/utilities/formatting";
+import { settings } from "@common/utils/data/database";
+import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 
 export interface SavedHighlight {

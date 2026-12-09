@@ -1,10 +1,10 @@
 import "./racing-upgrades.css";
 import { elementBuilder, findParent } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
+import { applyPlural } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { applyPlural } from "@common/utils/functions/formatting";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

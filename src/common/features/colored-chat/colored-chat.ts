@@ -1,10 +1,10 @@
 import "./colored-chat.css";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded } from "@common/utilities/dom/requires";
+import { SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { CHAT_TITLE_COLORS, is2FACheckPage } from "@common/utils/functions/torn";
-import { SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utils/global/selectors/chatSelectors";
 import { Feature } from "@features/feature";
 
 async function initialiseColoredChats() {

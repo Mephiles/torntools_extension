@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatNumber } from "@common/utils/functions/formatting";
+	import { formatNumber } from "@common/utilities/formatting";
 	import type { BattleStat } from "./models/battle-stat";
 	import type { SpecialGymsCalcResult } from "./stats-calculations";
 

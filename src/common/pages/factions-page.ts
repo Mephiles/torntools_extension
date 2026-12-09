@@ -1,13 +1,13 @@
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { getHashParameters, getSearchParameters, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addFetchListener, addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utils/data/cache";
 import { userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { addFetchListener, addXHRListener } from "@common/utils/functions/listeners";
 import { isIntNumber, noop, TO_MILLIS } from "@common/utils/functions/utilities";
 import type { UserFactionResponse } from "tornapi-typescript";
 

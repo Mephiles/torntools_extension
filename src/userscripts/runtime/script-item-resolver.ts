@@ -1,7 +1,7 @@
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import type { FullItem, ItemResolver, StaticItem } from "@common/utilities/connections/torn-api/items.types";
 import { ttCache } from "@common/utils/data/cache";
-import { fetchData } from "@common/utils/functions/api-fetcher";
 import { millisToNewDay } from "@common/utils/functions/torn";
-import type { FullItem, ItemResolver, StaticItem } from "@common/utils/torn-api/items.types";
 import type { TornItem } from "tornapi-typescript";
 
 export const ScriptItemResolver: ItemResolver & {

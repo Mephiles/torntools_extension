@@ -1,13 +1,13 @@
+import { hasAPIData } from "@common/utilities/connections/api";
+import { isFullItem } from "@common/utilities/connections/torn-api/items.types";
+import type { StaticItem } from "@common/utilities/connections/torn-api/items.types";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { ITEM_RESOLVER } from "@common/utils/context.ts";
 import { userdata } from "@common/utils/data/database.ts";
-import { hasAPIData } from "@common/utils/functions/api.ts";
 import { ALLOWED_BLOOD, getBloodType, getHospitalTime, getMedicalCooldown, getUserBar } from "@common/utils/functions/torn.ts";
 import type { BloodType } from "@common/utils/functions/torn.ts";
 import { TO_MILLIS } from "@common/utils/functions/utilities.ts";
-import { isFullItem } from "@common/utils/torn-api/items.types.ts";
-import type { StaticItem } from "@common/utils/torn-api/items.types.ts";
 import type { QuickItem, QuickItemId } from "@features/quick-items/shared/quick-items-common.ts";
 import styles from "./special-actions.module.css";
 

@@ -1,10 +1,10 @@
 import "./cost-to-next-stock.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatNumber } from "@common/utilities/formatting";
 import { settings, stockdata, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { formatNumber } from "@common/utils/functions/formatting";
 import { getCostToNextStockBlock, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

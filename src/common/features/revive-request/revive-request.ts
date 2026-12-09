@@ -1,12 +1,12 @@
 import "./revive-request.css";
+import { calculateRevivePrice, doRequestRevive } from "@common/utilities/connections/api-external-revives";
 import { checkDevice, elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { capitalizeText } from "@common/utilities/formatting";
 import { PHFillStethoscope } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { calculateRevivePrice, doRequestRevive } from "@common/utils/functions/api-external-revives";
-import { capitalizeText } from "@common/utils/functions/formatting";
 import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

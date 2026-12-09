@@ -1,6 +1,6 @@
 import { getHashParameters } from "@common/utilities/dom/dom";
 import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export function setupHospitalPage() {
 	window.addEventListener("hashchange", (e) => {

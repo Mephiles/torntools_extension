@@ -1,10 +1,10 @@
 import type { TornInternalCrimeData, TornInternalCrimePlayerSlot, TornInternalOrganizedCrimeList } from "@common/pages/factions-page";
 import { isInternalFaction, isOrganizedCrimeList } from "@common/pages/factions-page";
+import { hasOC1Data } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { ttCache } from "@common/utils/data/cache.ts";
 import { settings } from "@common/utils/data/database";
-import { hasOC1Data } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher.ts";
-import { addFetchListener } from "@common/utils/functions/listeners.ts";
 import { noop } from "@common/utils/functions/utilities";
 import { ExecutionTiming, Feature } from "@features/feature";
 

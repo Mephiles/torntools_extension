@@ -1,6 +1,6 @@
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { addXHRListener } from "@common/utils/functions/listeners";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export function setupUserlistPage() {
 	addXHRListener(async ({ detail: { page, xhr } }) => {

@@ -1,7 +1,7 @@
 import { getSearchParameters } from "@common/utilities/dom/dom";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { addXHRListener } from "@common/utils/functions/listeners.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export function setupRacingPage() {
 	void triggerInitialEvent();

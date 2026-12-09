@@ -1,8 +1,8 @@
 import { FALLBACK_STATS } from "@common/constants/fallback/fallback-city-stats.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { ttStorage } from "@common/utils/context";
 import { setTorndata, torndata } from "@common/utils/data/database";
 import type { StoredTorndata } from "@common/utils/data/default-database";
-import { fetchData } from "@common/utils/functions/api-fetcher";
 import { isSameUTCDay } from "@common/utils/functions/utilities";
 import type {
 	TornCalendarResponse,

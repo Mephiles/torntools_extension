@@ -1,8 +1,8 @@
+import { hasAPIData } from "@common/utilities/connections/api";
 import { ttStorage } from "@common/utils/context";
 import { loadDatabase, userdata } from "@common/utils/data/database";
 import type { Database } from "@common/utils/data/database";
 import { getStorageValues } from "@common/utils/data/storage";
-import { hasAPIData } from "@common/utils/functions/api";
 import { browser } from "wxt/browser";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 

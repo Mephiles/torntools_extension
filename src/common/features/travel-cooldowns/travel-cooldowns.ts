@@ -1,11 +1,11 @@
 import "./travel-cooldowns.css";
 import { getTravelDuration } from "@common/pages/travel-home-page.ts";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder, mobile, tabletVertical } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { getPageStatus, hasFinishedEducation, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

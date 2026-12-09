@@ -2,8 +2,8 @@ import "./market-icons.css";
 import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireItemsLoaded } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { getPageStatus, isSellable } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

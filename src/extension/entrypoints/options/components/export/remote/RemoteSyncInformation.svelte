@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatBytes, formatDate, formatTime } from "@common/utils/functions/formatting";
+	import { formatBytes, formatDate, formatTime } from "@common/utilities/formatting";
 	import { Spinner } from "@svelte/components/ui/spinner";
 	import type { RemoteSyncState } from "./remote-export";
 

@@ -1,6 +1,6 @@
 import { isCustomEvent } from "@common/utilities/dom/dom";
-import { EVENT_CHANNELS } from "@common/utils/functions/events";
-import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utils/functions/events";
+import { EVENT_CHANNELS } from "@common/utilities/events";
+import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utilities/events";
 
 const CUSTOM_LISTENERS: { [K in keyof EventPayloads]: CustomEventListener<K>[] } = (() => {
 	const listeners: Partial<{ [K in keyof EventPayloads]: CustomEventListener<K>[] }> = {};

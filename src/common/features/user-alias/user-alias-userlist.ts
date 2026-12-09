@@ -3,9 +3,9 @@ import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { convertToNumber } from "@common/utils/functions/formatting";
 import { getPage } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { getUserAliasById } from "@features/user-alias/alias";

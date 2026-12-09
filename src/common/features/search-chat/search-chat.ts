@@ -2,8 +2,6 @@ import "./search-chat.css";
 import { elementBuilder, isElementOfTag } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__BOX,
@@ -11,7 +9,9 @@ import {
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_CONTENT,
 	SELECTOR_CHAT_V3__MESSAGE_SENDER,
-} from "@common/utils/global/selectors/chatSelectors";
+} from "@common/utilities/dom/selectors/chat-selectors";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { settings } from "@common/utils/data/database";
 import { Feature } from "@features/feature";
 
 function initialiseSearchChat() {

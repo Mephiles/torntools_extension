@@ -4,11 +4,11 @@ import { checkDevice, elementBuilder, findParent, isElement } from "@common/util
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { countdownTimers } from "@common/utilities/dom/timers";
+import { dropDecimals, formatTime } from "@common/utilities/formatting";
+import type { FormatTimeOptions } from "@common/utilities/formatting";
 import { PHFillBell, PHFillBellSlash } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { npcs, settings } from "@common/utils/data/database";
-import { dropDecimals, formatTime } from "@common/utils/functions/formatting";
-import type { FormatTimeOptions } from "@common/utils/functions/formatting";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

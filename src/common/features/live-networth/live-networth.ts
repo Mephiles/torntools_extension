@@ -1,11 +1,11 @@
 import "./live-networth.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { createContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireContent } from "@common/utilities/dom/requires";
+import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { formatNumber, formatTime } from "@common/utils/functions/formatting";
 import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import type { UserNetworthResponse, UserPersonalStatsFull } from "tornapi-typescript";

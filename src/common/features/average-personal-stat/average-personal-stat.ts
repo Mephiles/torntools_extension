@@ -1,8 +1,8 @@
 import { mobile } from "@common/utilities/dom/dom";
 import { findAllElements } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
+import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utils/data/database";
-import { formatNumber } from "@common/utils/functions/formatting.ts";
-import { addFetchListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 import styles from "./average-personal-stat.module.css";

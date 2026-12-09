@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { formatNumber } from "@common/utilities/formatting";
 	import { ttStorage } from "@common/utils/context";
-	import { formatNumber } from "@common/utils/functions/formatting";
 	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator";
 	import { Button } from "@svelte/components/ui/button";
 	import { Card, CardContent } from "@svelte/components/ui/card";

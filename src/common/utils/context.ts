@@ -1,9 +1,9 @@
+import type { ItemResolver } from "@common/utilities/connections/torn-api/items.types";
 import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
 import type { InformationRetriever } from "@common/utilities/dom/injecting/torn-injected";
+import type { EventHandler } from "@common/utilities/events";
 import type { TornToolsStorage } from "@common/utils/data/storage";
 import type { RuntimeInformation, RuntimeStorage } from "@common/utils/functions/context-interfaces";
-import type { EventHandler } from "@common/utils/functions/events";
-import type { ItemResolver } from "@common/utils/torn-api/items.types";
 import type { FeatureManager } from "@features/feature-manager";
 
 export let FEATURE_MANAGER: FeatureManager;

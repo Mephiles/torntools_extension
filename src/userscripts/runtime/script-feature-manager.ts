@@ -1,7 +1,7 @@
 import { handleDeviceSizeClasses } from "@common/pages/global-page";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { RUNTIME_INFORMATION } from "@common/utils/context";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import type { Feature } from "@features/feature";
 import type { FeatureManager } from "@features/feature-manager";
 

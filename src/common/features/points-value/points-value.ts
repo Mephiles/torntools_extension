@@ -1,11 +1,11 @@
 import "./points-value.css";
+import { hasAPIData } from "@common/utilities/connections/api";
 import { checkDevice, executeScript, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings, torndata } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { convertToNumber, formatNumber } from "@common/utils/functions/formatting";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

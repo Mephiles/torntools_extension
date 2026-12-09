@@ -1,13 +1,13 @@
+import { hasAPIData } from "@common/utilities/connections/api";
+import { fetchData } from "@common/utilities/connections/api-fetcher";
+import type { UserV1DisplayCaseResponse } from "@common/utilities/connections/torn-api/api-v1.types";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
+import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import type { UserV1DisplayCaseResponse } from "@common/utils/functions/api-v1.types";
-import { formatNumber } from "@common/utils/functions/formatting";
-import { addXHRListener } from "@common/utils/functions/listeners";
 import { createMessageBox, getUserDetails } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./display-case-worth.module.css";
