@@ -171,7 +171,7 @@ export async function updateUserdata(forceUpdate = false) {
 		params: { cat: "all", timestamp: Math.floor(Date.now() / 1000) },
 	};
 	const fetchedUserdata = await fetchData<FetchedUserdata>("tornv2", fetchOptions);
-	validateUserdataResponse(fetchedUserdata);
+	validateUserdataResponse(fetchedUserdata, selectionsV2);
 
 	const oldUserdata = (await loadDatabase()).userdata;
 	const newUserdata: StoredUserdata = {
@@ -859,20 +859,22 @@ function wasOnlineRecently(): boolean {
 	return !hasTimePassed(lastActionTimestamp * TO_MILLIS.SECONDS, TO_MILLIS.MINUTES * 5 + settings.apiUsage.delayEssential * 1_000);
 }
 
-function validateUserdataResponse(fetchedUserdata: FetchedUserdata) {
-	if (!fetchedUserdata?.profile?.id) {
-		logger.to("remote").warn("Returned userdata result wasn't complete.", {
-			present: {
-				userdata: !!fetchedUserdata,
-				profile: !!fetchedUserdata?.profile,
-				id: !!fetchedUserdata?.profile?.id,
-			},
-		});
-		logger.to("local").warn("Returned userdata result wasn't complete.", fetchedUserdata);
-		throw new Error("Aborted updating due to an unexpected response (no id present).");
-	}
+function validateUserdataResponse(fetchedUserdata: FetchedUserdata, selectionsV2: string[]) {
+	if (selectionsV2.includes("profile")) {
+		if (!fetchedUserdata?.profile?.id) {
+			logger.to("remote").warn("Returned userdata result wasn't complete.", {
+				present: {
+					userdata: !!fetchedUserdata,
+					profile: !!fetchedUserdata?.profile,
+					id: !!fetchedUserdata?.profile?.id,
+				},
+			});
+			logger.to("local").warn("Returned userdata result wasn't complete.", fetchedUserdata);
+			throw new Error("Aborted updating due to an unexpected response (no id present).");
+		}
 
-	if (api.torn.owner && api.torn.owner !== fetchedUserdata.profile.id) {
-		throw new Error(`Aborted updating since it seems you received the data from ${fetchedUserdata.profile.id} instead of ${api.torn.owner}.`);
+		if (api.torn.owner && api.torn.owner !== fetchedUserdata.profile.id) {
+			throw new Error(`Aborted updating since it seems you received the data from ${fetchedUserdata.profile.id} instead of ${api.torn.owner}.`);
+		}
 	}
 }

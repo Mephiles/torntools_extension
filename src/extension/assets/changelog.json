@@ -55,7 +55,8 @@
 					"message": "Draw the toolbar icon bars on a software-backed canvas, avoiding Chrome's repeated readback warning.",
 					"contributor": "DeKleineKobini"
 				},
-				{ "message": "Avoid logging an error about 'ResizeObserver' being logged by us if it isn't ours.", "contributor": "DeKleineKobini" }
+				{ "message": "Avoid logging an error about 'ResizeObserver' being logged by us if it isn't ours.", "contributor": "DeKleineKobini" },
+				{ "message": "Don't reject all userdata fetched that don't contain the essential dataset.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },
