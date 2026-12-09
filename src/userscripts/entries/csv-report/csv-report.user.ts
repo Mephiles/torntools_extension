@@ -1,5 +1,5 @@
 import { setupFactionsPage } from "@common/pages/factions-page";
-import { logger } from "@common/utilities/logging/logger.ts";
+import { logger } from "@common/utilities/logging/logger";
 import { FEATURE_MANAGER } from "@common/utils/context";
 import { getSearchParameters } from "@common/utils/functions/dom";
 import { getPage } from "@common/utils/functions/torn";

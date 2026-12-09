@@ -8,7 +8,7 @@ import type { TornstatsFactionSpyResponse, YATASpyResponse } from "@common/utils
 import { elementBuilder, mobile } from "@common/utils/functions/dom";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { formatNumber, formatTime } from "@common/utils/functions/formatting";
-import { executePriorityServices, PriorityService } from "@common/utils/functions/priority-services";
+import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
 import { requireElement } from "@common/utils/functions/requires";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

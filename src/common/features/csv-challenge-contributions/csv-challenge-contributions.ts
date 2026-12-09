@@ -2,7 +2,7 @@ import { isInternalFaction } from "@common/pages/factions-page";
 import { PHFillTable } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
 import { createContainer } from "@common/utils/functions/containers";
-import { CSVExport } from "@common/utils/functions/csv";
+import { CSVExport } from "@common/utilities/csv";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";

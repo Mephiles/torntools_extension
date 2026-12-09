@@ -1,7 +1,7 @@
 import { PHFillTable } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
 import { createContainer } from "@common/utils/functions/containers";
-import { CSVExport } from "@common/utils/functions/csv";
+import { CSVExport } from "@common/utilities/csv";
 import { elementBuilder, getSearchParameters } from "@common/utils/functions/dom";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { requireElement } from "@common/utils/functions/requires";

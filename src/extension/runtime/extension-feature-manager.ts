@@ -1,6 +1,6 @@
 import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utilities/icons/phosphor-icons";
 import { logger as _logger } from "@common/utilities/logging/logger";
-import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context.ts";
+import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context";
 import { CustomTornToolsError } from "@common/utilities/torntools-errors";
 import { companydata, factiondata, filters, loadDatabase, localdata, npcs, settings, storageListeners, userdata, version } from "@common/utils/data/database";
 import { checkDevice, elementBuilder } from "@common/utils/functions/dom";
