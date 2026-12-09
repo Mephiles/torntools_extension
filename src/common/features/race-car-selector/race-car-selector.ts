@@ -5,7 +5,7 @@ import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { findRecommendedCar, findTrackNamedCar, getRecommendedModelCars } from "@features/race-car-selector/car-ranking";

@@ -6,8 +6,8 @@ import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireCondition, requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS } from "@common/utilities/events";
 import { applyPlural, convertToNumber } from "@common/utilities/formatting";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { EVENT_HANDLER, SCRIPT_INJECTOR } from "@common/utils/context";
-import { settings, userdata } from "@common/utils/data/database";
 import { Feature } from "@features/feature";
 
 let isInjected = false;

@@ -4,8 +4,8 @@ import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

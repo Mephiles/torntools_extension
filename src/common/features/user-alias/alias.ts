@@ -1,4 +1,4 @@
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 
 export interface UserAlias {
 	userId: number;

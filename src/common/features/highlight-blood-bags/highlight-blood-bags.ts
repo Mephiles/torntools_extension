@@ -5,8 +5,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireContent, requireElement, requireItemsLoaded } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
+import { settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { settings } from "@common/utils/data/database";
 import { ALLOWED_BLOOD, getBloodType, getPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

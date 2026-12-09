@@ -1,6 +1,6 @@
 import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {

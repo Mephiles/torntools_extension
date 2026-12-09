@@ -7,8 +7,8 @@ import type { StatisticsResult } from "@common/utilities/dom/filters";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { Feature } from "@features/feature";
 
 function initialiseListener() {

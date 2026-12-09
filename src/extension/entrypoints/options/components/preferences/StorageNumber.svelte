@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utils/data/preference-storage";
-	import type { NumberPreferenceStoragePath } from "@common/utils/data/preference-storage";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
+	import type { NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
 	import * as Field from "@svelte/components/ui/field";
 	import type { FieldOrientation } from "@svelte/components/ui/field/helper.ts";
 	import { Input } from "@svelte/components/ui/input";

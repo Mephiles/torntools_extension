@@ -2,7 +2,7 @@
 	import { REVIVE_PROVIDERS } from "@common/utilities/connections/api-external-revives";
 	import { FETCH_PLATFORMS, getPermissionOrigin } from "@common/utilities/connections/api-fetcher";
 	import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
-	import { loadDatabase } from "@common/utils/data/database";
+	import { loadDatabase } from "@common/utilities/storage/database";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { onMount } from "svelte";

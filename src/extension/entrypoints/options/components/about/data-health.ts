@@ -1,4 +1,4 @@
-import type { DatabaseCompanydata, DatabaseFactiondata, DatabaseStockdata, DatabaseTorndata, DatabaseUserdata } from "@common/utils/data/database";
+import type { DatabaseCompanydata, DatabaseFactiondata, DatabaseStockdata, DatabaseTorndata, DatabaseUserdata } from "@common/utilities/storage/database";
 
 export type HealthStatus = "checking" | "healthy" | "corrupted";
 

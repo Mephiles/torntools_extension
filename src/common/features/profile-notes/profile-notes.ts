@@ -4,8 +4,8 @@ import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
+import { notes, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { notes, settings } from "@common/utils/data/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

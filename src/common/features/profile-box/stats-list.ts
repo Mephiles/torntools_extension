@@ -1,4 +1,4 @@
-import type { StoredUserdata } from "@common/utils/data/default-database";
+import type { StoredUserdata } from "@common/utilities/storage/default-database";
 import type { PersonalStatsCrimesV1, PersonalStatsCrimesV2, UserHofResponse, UserPersonalStatsFull } from "tornapi-typescript";
 
 export type StatFormat = "currency";

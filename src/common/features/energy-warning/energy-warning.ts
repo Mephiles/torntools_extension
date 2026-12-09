@@ -3,7 +3,7 @@ import { isInternalFaction } from "@common/pages/factions-page";
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElementOptionally } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getItemEnergy, getPage, getPageStatus, getUserBar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

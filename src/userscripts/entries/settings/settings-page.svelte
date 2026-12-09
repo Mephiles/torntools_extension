@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Container from "@common/utilities/dom/components/container/container.svelte";
 	import IconPicker from "@common/utilities/dom/components/icon-picker/icon-picker.svelte";
-	import type { DatabaseApi, DatabaseSettings } from "@common/utils/data/database";
-	import { getPreferenceValue } from "@common/utils/data/preference-storage";
-	import type { PreferenceStoragePath } from "@common/utils/data/preference-storage";
+	import type { DatabaseApi, DatabaseSettings } from "@common/utilities/storage/database";
+	import { getPreferenceValue } from "@common/utilities/storage/preference-storage";
+	import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage";
 	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
 	import type { RegisteredScript, SettingControlType, SettingsManifestEntry } from "@userscripts/settings/settings-manifest";
 	import { buildSettingsLayout } from "@userscripts/settings/settings-sections";

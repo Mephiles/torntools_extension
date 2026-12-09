@@ -1,6 +1,6 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { ttCache } from "@common/utilities/storage/cache";
 import { FEATURE_MANAGER } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
 import { millisToNewDay } from "@common/utils/functions/torn";
 import BankInvestmentInfoFeature from "@features/bank-investment-info/bank-investment-info";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";

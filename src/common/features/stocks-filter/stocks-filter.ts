@@ -4,8 +4,8 @@ import { createFilter, duoCheckboxesSection, textSection } from "@common/utiliti
 import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
+import { filters, settings, stockdata, userdata } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { filters, settings, stockdata, userdata } from "@common/utils/data/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

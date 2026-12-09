@@ -6,8 +6,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { Feature } from "@features/feature";
 import { uniquifyRowSvgIds } from "./svg-ids";
 

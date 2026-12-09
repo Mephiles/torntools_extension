@@ -9,7 +9,7 @@ import {
 } from "@common/utilities/dom/selectors/chat-selectors";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { withoutEndPunctuation } from "@common/utilities/formatting";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

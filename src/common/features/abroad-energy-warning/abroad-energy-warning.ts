@@ -1,5 +1,5 @@
 import "./abroad-energy-warning.css";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getPageStatus, isAbroad } from "@common/utils/functions/torn";
 import { DisabledUntilNoticeFeature } from "@features/feature";
 

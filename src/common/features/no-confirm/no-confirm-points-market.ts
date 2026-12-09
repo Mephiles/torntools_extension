@@ -1,6 +1,6 @@
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 
 function initialise() {

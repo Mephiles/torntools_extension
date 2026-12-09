@@ -3,8 +3,8 @@ import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { settings } from "@common/utils/data/database";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function initializeListeners() {

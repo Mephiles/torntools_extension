@@ -7,8 +7,8 @@ import {
 	startRemoteLoggingSession as startSession,
 } from "@common/utilities/logging/remote-logging";
 import type { RemoteLoggingState } from "@common/utilities/logging/remote-logging";
+import { updatePreferenceValue } from "@common/utilities/storage/preference-storage";
 import { ttStorage } from "@common/utils/context";
-import { updatePreferenceValue } from "@common/utils/data/preference-storage";
 import { browser } from "wxt/browser";
 
 interface DataCollectionPermissions {

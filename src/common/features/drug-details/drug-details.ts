@@ -6,7 +6,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { DRUG_INFORMATION, getPage, getPageStatus } from "@common/utils/functions/torn";
 import type { DrugDetail } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

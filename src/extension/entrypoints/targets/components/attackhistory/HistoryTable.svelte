@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatDate, formatTime } from "@common/utilities/formatting";
-	import type { AttackHistory } from "@common/utils/data/default-database";
+	import type { AttackHistory } from "@common/utilities/storage/default-database";
 	import { attackHistoryStore } from "@extension/entrypoints/targets/stores/database-store.svelte";
 	import { columns } from "./columns";
 	import type { HistoryRow, SwitchableKey } from "./columns";

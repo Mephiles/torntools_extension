@@ -16,9 +16,9 @@ import type { DuoCheckboxState, FilterController, SliderRange } from "@common/ut
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { ttCache } from "@common/utilities/storage/cache";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
-import { filters, settings } from "@common/utils/data/database";
 import { SPECIAL_FILTER_ICONS } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

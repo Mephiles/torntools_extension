@@ -10,7 +10,7 @@ import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getPage } from "@common/utils/functions/torn";
 import { isTabFocused } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

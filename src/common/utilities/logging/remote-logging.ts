@@ -1,5 +1,5 @@
-import type { DatabaseSettings } from "@common/utils/data/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utils/data/default-database";
+import type { DatabaseSettings } from "@common/utilities/storage/database";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
 import { TO_MILLIS } from "@common/utils/functions/utilities.ts";
 
 export const REMOTE_LOGGING_DSN = "https://47b6494935134cc2af81581d3778610b@logs.torntools.tornplayground.eu/1";

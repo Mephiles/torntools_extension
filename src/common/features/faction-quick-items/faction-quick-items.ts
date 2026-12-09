@@ -8,7 +8,7 @@ import { elementBuilder, findParent, mobile, tablet } from "@common/utilities/do
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { quick, settings } from "@common/utils/data/database";
+import { quick, settings } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import {

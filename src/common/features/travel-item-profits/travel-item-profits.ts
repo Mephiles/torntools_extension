@@ -4,8 +4,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber, formatNumber } from "@common/utilities/formatting";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { getPageStatus, isAbroad, TAX_RATES } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./travel-item-profits.module.css";

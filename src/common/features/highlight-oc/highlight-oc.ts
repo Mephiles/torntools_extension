@@ -3,7 +3,7 @@ import { isInternalFaction } from "@common/pages/factions-page";
 import { hasAPIData } from "@common/utilities/connections/api";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

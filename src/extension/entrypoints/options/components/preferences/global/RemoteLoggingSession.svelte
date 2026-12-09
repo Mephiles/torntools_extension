@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formatDate, formatTime } from "@common/utilities/formatting";
 	import { DEFAULT_REMOTE_LOGGING_STATE, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging";
-	import { updatePreferenceValue } from "@common/utils/data/preference-storage";
+	import { updatePreferenceValue } from "@common/utilities/storage/preference-storage";
 	import { Button } from "@svelte/components/ui/button";
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";

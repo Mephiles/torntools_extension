@@ -1,4 +1,4 @@
-import type { PreferenceStoragePath, PreferenceStorageValue } from "@common/utils/data/preference-storage.ts";
+import type { PreferenceStoragePath, PreferenceStorageValue } from "@common/utilities/storage/preference-storage";
 
 export type SettingControlType = "switch" | "number" | "text" | "select" | "icons" | "race-cars";
 

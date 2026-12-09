@@ -5,8 +5,8 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

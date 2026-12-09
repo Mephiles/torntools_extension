@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { camelCase } from "@common/utilities/formatting";
 	import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons";
+	import { filters } from "@common/utilities/storage/database";
 	import { ttStorage } from "@common/utils/context";
-	import { filters } from "@common/utils/data/database";
 	import type { Snippet } from "svelte";
 	import styles from "./container.module.css";
 

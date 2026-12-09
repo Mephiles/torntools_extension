@@ -5,7 +5,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getPageStatus, getUsername } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import type { ScouterResult, ScouterService } from "@features/ff-scouter/ff-scouter";

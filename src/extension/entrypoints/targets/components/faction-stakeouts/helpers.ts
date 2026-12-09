@@ -1,4 +1,4 @@
-import type { FactionStakeoutEntry, StoredFactionStakeouts } from "@common/utils/data/default-database";
+import type { FactionStakeoutEntry, StoredFactionStakeouts } from "@common/utilities/storage/default-database";
 import type { FactionStakeoutAlerts, FactionStakeoutRow } from "./columns";
 
 export function getFactionStakeoutRows(source: StoredFactionStakeouts | undefined): FactionStakeoutRow[] {

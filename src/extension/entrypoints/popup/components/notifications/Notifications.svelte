@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TTNotification } from "@common/utils/data/default-database";
+	import type { TTNotification } from "@common/utilities/storage/default-database";
 	import Notification from "@extension/entrypoints/popup/components/notifications/Notification.svelte";
 	import { notificationHistoryStore } from "../../stores/database-store.svelte";
 

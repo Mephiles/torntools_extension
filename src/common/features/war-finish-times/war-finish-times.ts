@@ -5,7 +5,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatDate, formatTime, textToTime } from "@common/utilities/formatting";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 
 function startListeners() {

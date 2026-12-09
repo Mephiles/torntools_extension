@@ -1,9 +1,9 @@
 import { isExpectedTornApiError, isTemporaryTornApiError, isTornApiError } from "@common/utilities/connections/api";
 import { CUSTOM_API_ERROR } from "@common/utilities/connections/api-fetcher";
 import { logger } from "@common/utilities/logging/logger";
+import { ttCache } from "@common/utilities/storage/cache";
+import { api, companydata, factiondata, initializeDatabase, stockdata, torndata } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
-import { api, companydata, factiondata, initializeDatabase, stockdata, torndata } from "@common/utils/data/database";
 import { hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
 import { updateCompanydata } from "@extension/entrypoints/background/updates/companydata";
 import { updateFactionStakeouts } from "@extension/entrypoints/background/updates/faction-stakeouts";

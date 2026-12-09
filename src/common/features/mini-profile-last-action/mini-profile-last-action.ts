@@ -2,7 +2,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatTime } from "@common/utilities/formatting";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 
 function initialiseMiniProfile() {

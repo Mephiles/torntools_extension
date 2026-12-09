@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, mock } from "bun:test";
 
 const state: { userdata: any; companydata?: any; response?: any; error?: any } = { userdata: {} };
 
-mock.module("@common/utils/data/database", () => ({
+mock.module("@common/utilities/storage/database", () => ({
 	userdata: state.userdata,
 	companydata: undefined,
 	setCompanydata(value: any) {

@@ -4,7 +4,7 @@ import { elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { sleep } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 

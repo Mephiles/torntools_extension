@@ -1,4 +1,4 @@
-import type { StakeoutData } from "@common/utils/data/default-database";
+import type { StakeoutData } from "@common/utilities/storage/default-database";
 import type { DataTableFeatures } from "@svelte/components/ui/data-table";
 import { createColumnHelper } from "@tanstack/svelte-table";
 

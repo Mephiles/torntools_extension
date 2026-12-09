@@ -4,7 +4,7 @@ import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 
 async function addProgress() {

@@ -1,5 +1,5 @@
 import { findElement } from "@common/utilities/dom/find-elements";
-import { stockdata, userdata } from "@common/utils/data/database";
+import { stockdata, userdata } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import type { PersonalStatsCrimesV1, PersonalStatsCrimesV2 } from "tornapi-typescript";
 

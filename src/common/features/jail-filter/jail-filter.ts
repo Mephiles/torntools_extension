@@ -11,9 +11,9 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { PHBoldArrowClockwise } from "@common/utilities/icons/phosphor-icons";
+import { filters, quick, settings, userdata } from "@common/utilities/storage/database";
+import type { QuickJail } from "@common/utilities/storage/default-database";
 import { ttStorage } from "@common/utils/context";
-import { filters, quick, settings, userdata } from "@common/utils/data/database";
-import type { QuickJail } from "@common/utils/data/default-database";
 import { extractFactionsFromPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

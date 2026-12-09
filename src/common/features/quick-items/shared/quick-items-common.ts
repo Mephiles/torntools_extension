@@ -4,8 +4,8 @@ import { elementBuilder, findParent, isElement, isHTMLElement, mobile, tablet } 
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { formatTime } from "@common/utilities/formatting";
 import { PHEye, PHPlus, PHX } from "@common/utilities/icons/phosphor-icons";
+import { settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context.ts";
-import { settings } from "@common/utils/data/database.ts";
 import { ALLOWED_BLOOD, getBloodType, getEquipPosition, getItemEnergy, getUserBar, isEquipable } from "@common/utils/functions/torn.ts";
 import { getSpecialAction, isSpecialAction, toggleSpecialQuickOptions } from "@features/quick-items/shared/special-actions.ts";
 import "@features/highlight-blood-bags/highlight-blood-bags.css";

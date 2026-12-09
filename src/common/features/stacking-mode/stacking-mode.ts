@@ -5,7 +5,7 @@ import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHX } from "@common/utilities/icons/phosphor-icons";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getPage, isOwnProfile } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

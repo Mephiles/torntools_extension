@@ -8,8 +8,8 @@ import { requireElement, requireItemsLoaded } from "@common/utilities/dom/requir
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
+import { settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { settings } from "@common/utils/data/database";
 import { getPage, getPageStatus, getUserDetails } from "@common/utils/functions/torn";
 import { noop, sleep } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

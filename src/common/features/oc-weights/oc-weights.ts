@@ -6,8 +6,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { capitalizeText, formatNumber } from "@common/utilities/formatting";
-import { ttCache } from "@common/utils/data/cache.ts";
-import { settings } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { settings } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities.ts";
 import { Feature } from "@features/feature";
 import styles from "./oc-weights.module.css";

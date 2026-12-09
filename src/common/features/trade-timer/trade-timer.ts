@@ -6,8 +6,8 @@ import { SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__SEND_BUTTON, SELECTOR_CHAT_V3_
 import { countdownTimers, removeCountdownTimer } from "@common/utilities/dom/timers";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { dropDecimals, formatTime } from "@common/utilities/formatting";
+import { localdata, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { localdata, settings } from "@common/utils/data/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 

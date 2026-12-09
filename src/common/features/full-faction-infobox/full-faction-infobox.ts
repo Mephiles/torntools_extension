@@ -5,8 +5,8 @@ import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

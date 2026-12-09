@@ -3,7 +3,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

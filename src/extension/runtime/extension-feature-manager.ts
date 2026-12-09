@@ -5,8 +5,19 @@ import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events"
 import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utilities/icons/phosphor-icons";
 import { logger as _logger } from "@common/utilities/logging/logger";
 import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context";
+import {
+	companydata,
+	factiondata,
+	filters,
+	loadDatabase,
+	localdata,
+	npcs,
+	settings,
+	storageListeners,
+	userdata,
+	version,
+} from "@common/utilities/storage/database";
 import { CustomTornToolsError } from "@common/utilities/torntools-errors";
-import { companydata, factiondata, filters, loadDatabase, localdata, npcs, settings, storageListeners, userdata, version } from "@common/utils/data/database";
 import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utils/functions/utilities";
 import { SOURCE_SERVICE } from "@extension/services/proxy-services";
 import "./extension-feature-manager.css";

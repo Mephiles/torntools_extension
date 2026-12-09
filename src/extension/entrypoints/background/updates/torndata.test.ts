@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, mock } from "bun:test";
 
 const state: { stored?: any; response?: any; selections?: string[] } = {};
 
-mock.module("@common/utils/data/database", () => ({
+mock.module("@common/utilities/storage/database", () => ({
 	torndata: undefined,
 	setTorndata(value: any) {
 		state.stored = value;

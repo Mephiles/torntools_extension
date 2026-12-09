@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { TornW3BResult } from "@common/utilities/connections/api.types";
 	import { formatNumber, formatTime } from "@common/utilities/formatting";
-	import { settings } from "@common/utils/data/database";
+	import { settings } from "@common/utilities/storage/database";
 	import { ITEM_ID_PARAMETER } from "@features/bazaar-item-highlight/bazaar-item-highlight.ts";
 	import type { SortField, SortOrder } from "./bazaar-listings.types.ts";
 	import styles from "./bazaar-market.module.css";

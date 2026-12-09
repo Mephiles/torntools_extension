@@ -5,7 +5,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { applyPlural } from "@common/utilities/formatting";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { COMPANY_INFORMATION, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

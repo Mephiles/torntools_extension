@@ -2,7 +2,7 @@ import "./add-debug-info.css";
 import { elementBuilder, executeScript, getHashParameters } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 import { browser } from "wxt/browser";
 

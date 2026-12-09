@@ -1,8 +1,8 @@
 import { FETCH_PLATFORMS, fetchData } from "@common/utilities/connections/api-fetcher";
 import type { FetchOptions } from "@common/utilities/connections/api-fetcher";
 import { formatNumber } from "@common/utilities/formatting";
-import { ttCache } from "@common/utils/data/cache";
-import { settings } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { settings } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 
 const __DEFAULT_REVIVE_REQUEST: Partial<FetchOptions> = {

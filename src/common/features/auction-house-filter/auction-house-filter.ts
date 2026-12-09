@@ -4,9 +4,9 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
+import { filters, settings } from "@common/utilities/storage/database";
+import type { WeaponBonusFilter } from "@common/utilities/storage/default-database";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
-import type { WeaponBonusFilter } from "@common/utils/data/default-database";
 import { ARMOR_SETS, ITEM_TYPES } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

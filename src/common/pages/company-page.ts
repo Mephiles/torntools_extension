@@ -4,8 +4,8 @@ import { getHashParameters, isElement } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { ttCache } from "@common/utils/data/cache";
-import { userdata } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { userdata } from "@common/utilities/storage/database";
 import { isIntNumber, TO_MILLIS } from "@common/utils/functions/utilities";
 
 export const isOwnCompany = location.pathname === "/companies.php";

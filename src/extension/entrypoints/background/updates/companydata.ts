@@ -1,8 +1,8 @@
 import { COMPANY_ACCESS } from "@common/utilities/connections/api";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { companydata, setCompanydata, userdata } from "@common/utilities/storage/database";
+import type { StoredCompanydata, StoredCompanydataBasic, StoredCompanydataNoAccess } from "@common/utilities/storage/default-database";
 import { ttStorage } from "@common/utils/context";
-import { companydata, setCompanydata, userdata } from "@common/utils/data/database";
-import type { StoredCompanydata, StoredCompanydataBasic, StoredCompanydataNoAccess } from "@common/utils/data/default-database";
 import { hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
 import type { CompanyEmployeeExtended, CompanyEmployeeFull, CompanyProfileExtendedResponse, CompanyProfileResponse } from "tornapi-typescript";
 

@@ -5,7 +5,7 @@ import { requireSidebar } from "@common/utilities/dom/requires";
 import { countdownTimers } from "@common/utilities/dom/timers";
 import { formatTime } from "@common/utilities/formatting";
 import type { FormatTimeOptions } from "@common/utilities/formatting";
-import { factiondata, settings, userdata } from "@common/utils/data/database";
+import { factiondata, settings, userdata } from "@common/utilities/storage/database";
 import { isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

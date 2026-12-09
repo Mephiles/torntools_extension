@@ -1,8 +1,8 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
+import { settings } from "@common/utilities/storage/database";
 import { RUNTIME_INFORMATION } from "@common/utils/context";
-import { settings } from "@common/utils/data/database";
 import { getPageStatus, isAbroad } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { ExecutionTiming, Feature } from "@features/feature";

@@ -3,8 +3,8 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { PHEye, PHEyeSlash } from "@common/utilities/icons/phosphor-icons";
+import { localdata, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { localdata, settings } from "@common/utils/data/database";
 import { Feature } from "@features/feature";
 import styles from "./only-new-feed.module.css";
 

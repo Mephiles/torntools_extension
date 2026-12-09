@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { BooleanPreferenceStoragePath, NumberPreferenceStoragePath } from "@common/utils/data/preference-storage";
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utils/data/preference-storage";
+	import type { BooleanPreferenceStoragePath, NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
 	import { buttonVariants } from "@svelte/components/ui/button";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { Input } from "@svelte/components/ui/input";

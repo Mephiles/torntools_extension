@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formatNumber, formatTime } from "@common/utilities/formatting";
+	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database";
 	import { ttStorage } from "@common/utils/context";
-	import type { DatabaseSettings, DatabaseUserdata } from "@common/utils/data/database";
 	import { TO_MILLIS } from "@common/utils/functions/utilities";
 	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import TemporaryMute from "@svelte/components/temporary-mute/TemporaryMute.svelte";

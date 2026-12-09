@@ -1,5 +1,5 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttCache } from "@common/utils/data/cache";
+import { ttCache } from "@common/utilities/storage/cache";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import type { UpgradeCatalog } from "@features/race-car-selector/car-ranking";
 import type { RaceCarUpgrade, RacingCarUpgradesResponse } from "tornapi-typescript";

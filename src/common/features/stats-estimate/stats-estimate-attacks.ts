@@ -3,7 +3,7 @@ import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/uti
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

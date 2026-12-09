@@ -3,7 +3,7 @@ import { hasAPIData } from "@common/utilities/connections/api";
 import { checkDevice, elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireContent } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { createTTTopLinks, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

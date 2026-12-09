@@ -3,7 +3,7 @@
 	import type { TornW3BResult } from "@common/utilities/connections/api.types";
 	import { fetchTornW3B } from "@common/utilities/connections/external-fetcher";
 	import { formatNumber } from "@common/utilities/formatting";
-	import { ttCache } from "@common/utils/data/cache";
+	import { ttCache } from "@common/utilities/storage/cache";
 	import { isSellable } from "@common/utils/functions/torn";
 	import { readableErrorMessage, TO_MILLIS } from "@common/utils/functions/utilities";
 	import MarketPrice from "@extension/entrypoints/popup/components/market/MarketPrice.svelte";

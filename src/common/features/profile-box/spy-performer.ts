@@ -3,8 +3,8 @@ import type { TornstatsSpy, YATASpyResponse } from "@common/utilities/connection
 import { formatTime } from "@common/utilities/formatting";
 import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
 import type { ServiceError } from "@common/utilities/priority-services";
-import { ttCache } from "@common/utils/data/cache";
-import { settings } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { settings } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 
 export interface SpyResult {

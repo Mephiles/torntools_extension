@@ -1,5 +1,5 @@
 import "./hide-newspaper-highlight.css";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function hideChats() {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { applyPlural, dropDecimals, formatNumber } from "@common/utilities/formatting";
+	import type { DatabaseSettings, DatabaseStockdata, DatabaseUserdata } from "@common/utilities/storage/database";
 	import { ttStorage } from "@common/utils/context";
-	import type { DatabaseSettings, DatabaseStockdata, DatabaseUserdata } from "@common/utils/data/database";
 	import { getCostToNextStockBlock, getStockBoughtPrice } from "@common/utils/functions/torn";
 	import BenefitInformation from "@extension/entrypoints/popup/components/stocks/BenefitInformation.svelte";
 	import StockSection from "@extension/entrypoints/popup/components/stocks/StockSection.svelte";

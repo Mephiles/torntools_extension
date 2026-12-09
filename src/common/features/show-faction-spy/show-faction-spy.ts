@@ -8,8 +8,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
-import { ttCache } from "@common/utils/data/cache";
-import { settings } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { settings } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 

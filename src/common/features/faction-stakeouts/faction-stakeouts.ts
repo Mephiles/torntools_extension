@@ -7,8 +7,8 @@ import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { factionStakeouts, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { factionStakeouts, settings } from "@common/utils/data/database";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

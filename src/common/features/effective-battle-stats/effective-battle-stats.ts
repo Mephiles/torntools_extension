@@ -4,7 +4,7 @@ import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireContent } from "@common/utilities/dom/requires";
 import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

@@ -7,8 +7,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { dropDecimals } from "@common/utilities/formatting";
-import { ttCache } from "@common/utils/data/cache";
-import { settings } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { settings } from "@common/utilities/storage/database";
 import { getUsername } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

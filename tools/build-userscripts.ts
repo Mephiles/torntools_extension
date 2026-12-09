@@ -16,7 +16,7 @@ const aliases = {
 	// WXT has claimed this alias, and thus is only allowed for extensions.
 	"@": "NOT_ALLOWED",
 	// Keep migrations out of userscript bundles (never executed there).
-	"@common/utils/data/migrations": resolve(root, "src/userscripts/runtime/migrations-noop.ts"),
+	"@common/utilities/storage/migrations": resolve(root, "src/userscripts/runtime/migrations-noop.ts"),
 	"@common": resolve(root, "src/common"),
 	"@features": resolve(root, "src/common/features"),
 	"@svelte": resolve(root, "src/extension/svelte"),

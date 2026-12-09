@@ -8,7 +8,7 @@ const database = {
 };
 const loadDatabase = mock(async () => {});
 
-mock.module("@common/utils/data/database", () => ({ ...database, loadDatabase }));
+mock.module("@common/utilities/storage/database", () => ({ ...database, loadDatabase }));
 
 import { setDataFetcher } from "@common/utils/context";
 import type { FetchOptions } from "./api-fetcher";

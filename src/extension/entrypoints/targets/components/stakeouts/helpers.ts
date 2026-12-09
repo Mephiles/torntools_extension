@@ -1,4 +1,4 @@
-import type { StakeoutData, StoredStakeouts } from "@common/utils/data/default-database";
+import type { StakeoutData, StoredStakeouts } from "@common/utilities/storage/default-database";
 import type { StakeoutAlerts, StakeoutRow } from "./columns";
 
 export function getStakeoutRows(source: StoredStakeouts | undefined): StakeoutRow[] {

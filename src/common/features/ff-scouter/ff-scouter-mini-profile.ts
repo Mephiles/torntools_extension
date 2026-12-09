@@ -3,7 +3,7 @@ import { elementBuilder } from "@common/utilities/dom/dom";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 import { buildScoutInformation, scouterService } from "@features/ff-scouter/ff-scouter";
 import type { ScouterResult, ScouterService } from "@features/ff-scouter/ff-scouter";

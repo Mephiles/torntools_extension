@@ -6,7 +6,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { capitalizeText } from "@common/utilities/formatting";
 import { PHFillStethoscope } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

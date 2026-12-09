@@ -3,8 +3,8 @@ import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { settings, userdata } from "@common/utils/data/database";
 import { getPageStatus, isEventActive, TORN_EVENTS } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

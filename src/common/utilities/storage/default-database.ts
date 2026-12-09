@@ -1,9 +1,9 @@
 import type { FilterPresetsMap } from "@common/utilities/dom/filter-presets";
 import type { SpecialFilterValue } from "@common/utilities/dom/filters";
 import type { LogLevel } from "@common/utilities/logging/logger";
+import type { DatabaseCache } from "@common/utilities/storage/cache";
+import type { StoredMigration } from "@common/utilities/storage/migrations";
 import { RUNTIME_INFORMATION } from "@common/utils/context";
-import type { DatabaseCache } from "@common/utils/data/cache";
-import type { StoredMigration } from "@common/utils/data/migrations";
 import type { FetchedCompanydataBasic, FetchedCompanydataWithAccess } from "@extension/entrypoints/background/updates/companydata";
 import type { FetchedFactiondataBasic, FetchedFactiondataWithAccess } from "@extension/entrypoints/background/updates/factiondata";
 import type { FetchedTorndata } from "@extension/entrypoints/background/updates/torndata";

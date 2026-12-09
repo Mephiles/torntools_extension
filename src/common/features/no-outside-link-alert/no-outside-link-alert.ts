@@ -1,5 +1,5 @@
 import { executeScript } from "@common/utilities/dom/dom";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 export default class NoOutsideLinkAlertFeature extends Feature {

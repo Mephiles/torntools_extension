@@ -2,8 +2,8 @@ import "./bazaar-sub-vendor-items.css";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireContent } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
+import { settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { settings } from "@common/utils/data/database";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 const CLASS_NAME = "tt-sub-vendor-highlight";

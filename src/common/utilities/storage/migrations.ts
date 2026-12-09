@@ -1,6 +1,6 @@
+import type { Database, DatabaseNotes } from "@common/utilities/storage/database";
+import type { FactionStakeoutEntry, StakeoutData, StoredUserdata } from "@common/utilities/storage/default-database";
 import { OFFLOAD_SERVICE, ttStorage } from "@common/utils/context";
-import type { Database, DatabaseNotes } from "@common/utils/data/database";
-import type { FactionStakeoutEntry, StakeoutData, StoredUserdata } from "@common/utils/data/default-database";
 import { toNumericVersion, noop } from "@common/utils/functions/utilities";
 import type { SavedCustomLink } from "@features/custom-links/custom-links";
 import type { QuickItemId } from "@features/quick-items/shared/quick-items-common.ts";

@@ -3,7 +3,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
-import { settings, torndata, userdata } from "@common/utils/data/database";
+import { settings, torndata, userdata } from "@common/utilities/storage/database";
 import { getPageStatus, getUserBar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation";

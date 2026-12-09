@@ -1,7 +1,7 @@
 import "./hide-icons.css";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { ALL_ICONS } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 

@@ -3,7 +3,7 @@ import { hasAPIData } from "@common/utilities/connections/api";
 import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 
 const observers: MutationObserver[] = [];

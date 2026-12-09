@@ -1,6 +1,6 @@
+import { initializeDatabase, storageListeners } from "@common/utilities/storage/database";
+import type { DatabaseSettings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { initializeDatabase, storageListeners } from "@common/utils/data/database";
-import type { DatabaseSettings } from "@common/utils/data/database";
 import { writable } from "svelte/store";
 
 let storesInitialized = $state(false);

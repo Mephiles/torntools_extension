@@ -1,8 +1,8 @@
 import { elementBuilder } from "@common/utilities/dom/dom";
+import { ttCache } from "@common/utilities/storage/cache";
+import type { Database } from "@common/utilities/storage/database";
+import { getStorageValues } from "@common/utilities/storage/storage";
 import { ttStorage } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
-import type { Database } from "@common/utils/data/database";
-import { getStorageValues } from "@common/utils/data/storage";
 import type { BackgroundService } from "@extension/services/BackgroundService";
 import type { ProxyService } from "@webext-core/proxy-service";
 

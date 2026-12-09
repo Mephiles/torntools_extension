@@ -7,8 +7,8 @@ import { createTable, stringCellRenderer } from "@common/utilities/dom/elements/
 import type { TableColumnDef, TableElement } from "@common/utilities/dom/elements/table/table";
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber, roundNearest } from "@common/utilities/formatting";
-import { ttCache } from "@common/utils/data/cache";
-import { settings } from "@common/utils/data/database";
+import { ttCache } from "@common/utilities/storage/cache";
+import { settings } from "@common/utilities/storage/database";
 import { getPageStatus, millisToNewDay } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities.ts";
 import { Feature } from "@features/feature";

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatDate, formatTime } from "@common/utilities/formatting";
-	import type { TTFullNotification } from "@common/utils/data/default-database";
+	import type { TTFullNotification } from "@common/utilities/storage/default-database";
 	import { isToday } from "@common/utils/functions/utilities";
 	import { Card, CardContent } from "@svelte/components/ui/card";
 

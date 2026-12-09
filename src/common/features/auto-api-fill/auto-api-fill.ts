@@ -1,7 +1,7 @@
 import { hasAPIData } from "@common/utilities/connections/api";
 import { executeScript } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
-import { api, settings } from "@common/utils/data/database";
+import { api, settings } from "@common/utilities/storage/database";
 
 export function loadAutoAPIFill() {
 	if (!hasAPIData()) return;

@@ -78,7 +78,7 @@ We have Oxfmt formatting and Oxlint linting to help you follow our coding conven
         - If a class contains `_` or `___`, make sure to not use the class selector, like `.SOMENAME_xyz` but instead
           use an attribute selector `[class*='SOMENAME_']`.
 - Some general rules are:
-    - Any setting for a new feature should be defined in `src/common/utils/data/default-database.ts` in `DEFAULT_STORAGE`.
+    - Any setting for a new feature should be defined in `src/common/utilities/storage/default-database.ts` in `DEFAULT_STORAGE`.
     - We have some preset color variables set inside `src/common/utils/global/globalVariables.css`. These should be
       used where possible.
 - All code should be formatted using Oxfmt and linted using Oxlint.

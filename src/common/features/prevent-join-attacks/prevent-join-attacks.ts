@@ -3,7 +3,7 @@ import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/uti
 import { findElement } from "@common/utilities/dom/find-elements";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { ATTACKABLE_NPCS, getPageStatus, isOwnProfile } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 import styles from "./prevent-join-attacks.module.css";

@@ -1,7 +1,7 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { logger } from "@common/utilities/logging/logger";
+import { factionStakeouts, loadDatabase, notifications, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { factionStakeouts, loadDatabase, notifications, settings } from "@common/utils/data/database";
 import { hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
 import type { FactionBasicResponse, FactionOngoingChainResponse, FactionWarsResponse } from "tornapi-typescript";
 import { dispatchNotification, newNotification } from "../notifications";

@@ -3,7 +3,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
 import { PHX } from "@common/utilities/icons/phosphor-icons";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { getPageStatus, isOwnProfile } from "@common/utils/functions/torn";
 import { isIntNumber } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

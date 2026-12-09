@@ -1,6 +1,6 @@
-import type { DatabaseNotes } from "@common/utils/data/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utils/data/default-database";
-import { createIndexedDBStore } from "@common/utils/data/idb";
+import type { DatabaseNotes } from "@common/utilities/storage/database";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
+import { createIndexedDBStore } from "@common/utilities/storage/idb";
 import { browser } from "wxt/browser";
 
 const store = createIndexedDBStore("tt-notes", "notes", 1);

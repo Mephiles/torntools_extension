@@ -1,4 +1,4 @@
-import { loadDatabase } from "@common/utils/data/database";
+import { loadDatabase } from "@common/utilities/storage/database";
 import { loadAPIDemo } from "@features/api-demo/api-demo";
 import { loadAutoAPIFill } from "@features/auto-api-fill/auto-api-fill";
 import { loadAPIPretty } from "@features/auto-pretty/auto-pretty";

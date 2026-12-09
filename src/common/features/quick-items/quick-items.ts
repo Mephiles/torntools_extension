@@ -6,8 +6,8 @@ import { elementBuilder, findParent, mobile, tablet } from "@common/utilities/do
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireContent, requireItemsLoaded } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { quick, settings } from "@common/utilities/storage/database";
 import { ITEM_RESOLVER } from "@common/utils/context";
-import { quick, settings } from "@common/utils/data/database";
 import { getEquipPosition, getPageStatus, isEquipable } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { calculateAndShowTotalValueInQuickItems, shouldDisplayOpenedValue } from "@features/opened-supply-pack-value/opened-supply-pack-value";

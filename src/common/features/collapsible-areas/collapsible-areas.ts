@@ -2,8 +2,8 @@ import { checkDevice, isElement, isHTMLElement } from "@common/utilities/dom/dom
 import { findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons";
+import { filters, settings } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { filters, settings } from "@common/utils/data/database";
 import { isFlyoutSidebar, isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./collapsible-areas.module.css";

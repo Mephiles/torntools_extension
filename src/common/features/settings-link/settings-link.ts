@@ -4,7 +4,7 @@ import { requireSidebar } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHBoldArrowBendUpLeft } from "@common/utilities/icons/phosphor-icons";
 import { torntools } from "@common/utilities/icons/torntools";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./settings-link.module.css";

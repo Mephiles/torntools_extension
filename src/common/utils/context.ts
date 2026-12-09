@@ -2,7 +2,7 @@ import type { ItemResolver } from "@common/utilities/connections/torn-api/items.
 import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
 import type { InformationRetriever } from "@common/utilities/dom/injecting/torn-injected";
 import type { EventHandler } from "@common/utilities/events";
-import type { TornToolsStorage } from "@common/utils/data/storage";
+import type { TornToolsStorage } from "@common/utilities/storage/storage";
 import type { RuntimeInformation, RuntimeStorage } from "@common/utils/functions/context-interfaces";
 import type { FeatureManager } from "@features/feature-manager";
 

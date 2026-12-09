@@ -1,7 +1,7 @@
-import type { CacheEntry, DatabaseCache } from "@common/utils/data/cache";
-import type { Database, DatabaseApi, DatabaseKey, DatabaseSettings, RecursivePartial, Writable } from "@common/utils/data/database";
-import { DEFAULT_STORAGE } from "@common/utils/data/default-database";
-import { TornToolsStorage } from "@common/utils/data/storage";
+import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache";
+import type { Database, DatabaseApi, DatabaseKey, DatabaseSettings, RecursivePartial, Writable } from "@common/utilities/storage/database";
+import { DEFAULT_STORAGE } from "@common/utilities/storage/default-database";
+import { TornToolsStorage } from "@common/utilities/storage/storage";
 import { UserscriptRuntimeStorage } from "@userscripts/runtime/context/script-database-context";
 import type { SettingsManifest } from "@userscripts/settings/settings-manifest.ts";
 import { applyApiPatch, applySettingsPatch, getEffectiveApi, getEffectiveSettings } from "@userscripts/settings/shared-settings";

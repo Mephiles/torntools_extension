@@ -7,7 +7,7 @@ import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
 import { countTimers } from "@common/utilities/dom/timers";
 import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
-import { settings, torndata, userdata } from "@common/utils/data/database";
+import { settings, torndata, userdata } from "@common/utilities/storage/database";
 import { getPage, isPageWithSidebar } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { ACHIEVEMENTS } from "@features/achievements/achievement-list";

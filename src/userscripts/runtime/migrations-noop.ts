@@ -1,9 +1,9 @@
 // noinspection JSUnusedGlobalSymbols
 
-import type { Database } from "@common/utils/data/database";
+import type { Database } from "@common/utilities/storage/database";
 
 /**
- * Userscript builds alias `@common/utils/data/migrations` to this module so the
+ * Userscript builds alias `@common/utilities/storage/migrations` to this module so the
  * migration scripts are not bundled (they are never executed in userscripts).
  */
 export function executeMigrationScripts(_storage: Database, _oldStorage: unknown): Promise<void> {

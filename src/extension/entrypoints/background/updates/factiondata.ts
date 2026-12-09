@@ -1,9 +1,9 @@
 import { FACTION_ACCESS, hasFactionAPIAccess } from "@common/utilities/connections/api";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import type { FactionV1CrimesResponse } from "@common/utilities/connections/torn-api/api-v1.types";
+import { factiondata, setFactiondata, userdata } from "@common/utilities/storage/database";
+import type { StoredFactiondata, StoredFactiondataBasic, StoredFactiondataNoAccess } from "@common/utilities/storage/default-database";
 import { ttStorage } from "@common/utils/context";
-import { factiondata, setFactiondata, userdata } from "@common/utils/data/database";
-import type { StoredFactiondata, StoredFactiondataBasic, StoredFactiondataNoAccess } from "@common/utils/data/default-database";
 import { hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
 import { calculateOC } from "@extension/entrypoints/background/updates-helper";
 import type { FactionBasicResponse, FactionMembersResponse, FactionRankedWarResponse } from "tornapi-typescript";

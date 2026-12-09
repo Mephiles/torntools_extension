@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getStorageValues } from "@common/utils/data/storage";
+import { getStorageValues } from "@common/utilities/storage/storage";
 
 const CORRUPTED_STORAGE_ERROR = "An unexpected error occurred";
 

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { getPermissionOrigin } from "@common/utilities/connections/api-fetcher";
 	import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
-	import type { BooleanPreferenceStoragePath, StringPreferenceStoragePath } from "@common/utils/data/preference-storage";
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utils/data/preference-storage";
+	import type { BooleanPreferenceStoragePath, StringPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
 	import * as AlertDialog from "@svelte/components/ui/alert-dialog";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Field from "@svelte/components/ui/field";

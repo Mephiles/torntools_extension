@@ -4,8 +4,8 @@ import ts from "typescript";
 import { getSourceFile, listFiles, REPOSITORY_ROOT, stringValue, walk } from "./ast";
 
 const PREFERENCE_DATA = resolve(REPOSITORY_ROOT, "src/extension/entrypoints/options/components/preferences/preference-search-data.ts");
-const API_FETCHER = resolve(REPOSITORY_ROOT, "src/common/utils/functions/api-fetcher.ts");
-const DEFAULT_DATABASE = resolve(REPOSITORY_ROOT, "src/common/utils/data/default-database.ts");
+const API_FETCHER = resolve(REPOSITORY_ROOT, "src/common/utilities/connections/api-fetcher.ts");
+const DEFAULT_DATABASE = resolve(REPOSITORY_ROOT, "src/common/utilities/storage/default-database.ts");
 const COMMON_SETTINGS_ENTRIES = resolve(REPOSITORY_ROOT, "src/userscripts/entries/settings/common-settings-entries.ts");
 const ENTRIES_DIRECTORY = resolve(REPOSITORY_ROOT, "src/userscripts/entries");
 

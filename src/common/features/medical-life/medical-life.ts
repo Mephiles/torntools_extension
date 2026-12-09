@@ -5,7 +5,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber, roundNearest } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utils/data/database";
+import { settings, userdata } from "@common/utilities/storage/database";
 import { getPage } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

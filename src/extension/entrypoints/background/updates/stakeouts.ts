@@ -1,8 +1,8 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { dropDecimals } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
+import { loadDatabase, notifications, settings, stakeouts } from "@common/utilities/storage/database";
 import { ttStorage } from "@common/utils/context";
-import { loadDatabase, notifications, settings, stakeouts } from "@common/utils/data/database";
 import { getHospitalizationReason } from "@common/utils/functions/torn";
 import { hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
 import type { UserProfileResponse } from "tornapi-typescript";

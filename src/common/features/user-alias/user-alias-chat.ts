@@ -8,7 +8,7 @@ import {
 	SELECTOR_CHAT_V3__MINIMIZED_NAME,
 } from "@common/utilities/dom/selectors/chat-selectors";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utils/data/database";
+import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
 import { getUserAliasById, getUserAliasByName } from "@features/user-alias/alias";
 

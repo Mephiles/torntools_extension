@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { DatabaseSettings } from "@common/utils/data/database";
-	import type { StoredStakeouts } from "@common/utils/data/default-database";
+	import type { DatabaseSettings } from "@common/utilities/storage/database";
+	import type { StoredStakeouts } from "@common/utilities/storage/default-database";
 	import { settingsStore, stakeoutsStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import { Button } from "@svelte/components/ui/button";
 	import CaretDownIcon from "phosphor-svelte/lib/CaretDownIcon";
