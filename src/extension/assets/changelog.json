@@ -65,7 +65,8 @@
 					"message": "Avoid an error in 'Pickpocketing Filter' when the body type filter becomes available after the page loaded.",
 					"contributor": "DeKleineKobini"
 				},
-				{ "message": "Don't cut off as much context for the remote logging.", "contributor": "DeKleineKobini" }
+				{ "message": "Don't cut off as much context for the remote logging.", "contributor": "DeKleineKobini" },
+				{ "message": "Don't run features when not logged in.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },
