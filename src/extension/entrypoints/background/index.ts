@@ -11,7 +11,7 @@ import type { NotificationRelation } from "@extension/entrypoints/background/not
 import { timedUpdates } from "@extension/entrypoints/background/updates/";
 import { showIconBars } from "@extension/entrypoints/background/updates/icon-bars";
 import { registerExtensionContext } from "@extension/runtime/extension-context";
-import { setSourceMapper } from "@extension/runtime/remote-logging";
+import { setSourceContext, setSourceMapper } from "@extension/runtime/remote-logging";
 import { ensureRemoteLoggingInstallId } from "@extension/runtime/remote-logging-state";
 import { BACKGROUND_SERVICE_KEY, SOURCE_SERVICE_KEY } from "@extension/services/proxy-service-keys";
 import { getSourceService } from "@extension/services/SourceService";
@@ -152,6 +152,7 @@ export default defineBackground(() => {
 	const sourceService = getSourceService();
 	registerService(SOURCE_SERVICE_KEY, sourceService);
 	setSourceMapper((stack) => sourceService.mappedStack(stack));
+	setSourceContext((frame) => sourceService.sourceContext(frame.filename, frame.lineno));
 
 	if ("connection" in navigator) {
 		// @ts-expect-error Not part of the standard, only available on Chromium-based browsers.

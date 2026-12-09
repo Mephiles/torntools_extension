@@ -1,4 +1,5 @@
 import { logger } from "@common/utilities/logging/logger";
+import type { FrameContext } from "@common/utilities/logging/remote-logging-transport";
 import { SourceMapConsumer } from "source-map";
 import type { BasicSourceMapConsumer, NullableMappedPosition, RawSourceMap } from "source-map";
 
@@ -18,6 +19,8 @@ export class SourceService {
 	private static readonly FIREFOX_STACK_LINE = /^@moz-extension:\/\/.*\/content-scripts\/extension\.js:(?<line>\d+):(?<column>\d+)$/;
 
 	private sourceMapConsumer: BasicSourceMapConsumer | null = null;
+	/** Raw sourcemap source by the cleaned path used in mapped stack frames. */
+	private readonly sourcePaths = new Map<string, string>();
 
 	constructor() {
 		this.initializeSourceMap().catch(logger.error);
@@ -34,6 +37,9 @@ export class SourceService {
 		const content: RawSourceMap = await fetch(name).then((res) => res.json());
 
 		this.sourceMapConsumer = await new SourceMapConsumer(content);
+		for (const source of this.sourceMapConsumer.sources) {
+			this.sourcePaths.set(SourceService.cleanPath(source), source);
+		}
 	}
 
 	mappedStack(stack?: string) {
@@ -52,6 +58,27 @@ export class SourceService {
 				return SourceService.formatMappedStackFrame(generatedFrame, location);
 			})
 			.join("\n");
+	}
+
+	/** The lines around a mapped location, read from the sourcemap's embedded sources. */
+	sourceContext(path: string, line: number): FrameContext | null {
+		const rawSource = this.sourcePaths.get(path);
+		if (!rawSource) return null;
+
+		return SourceService.sourceContextFor(this.sourceMapConsumer?.sourceContentFor(rawSource, true) ?? null, line);
+	}
+
+	static sourceContextFor(content: string | null, line: number): FrameContext | null {
+		if (content === null) return null;
+
+		const lines = content.split(/\r?\n/);
+		if (line < 1 || line > lines.length) return null;
+
+		return {
+			context_line: lines[line - 1],
+			pre_context: lines.slice(Math.max(0, line - 6), line - 1),
+			post_context: lines.slice(line, line + 5),
+		};
 	}
 
 	fromSource(line: number, column: number): SourceLocation | null {
@@ -108,15 +135,21 @@ export class SourceService {
 		if (raw.source === null || raw.line === null || raw.column === null) return null;
 
 		const splitPath = raw.source.split("/");
-		const cleanedPath = `/${splitPath.filter((p) => p !== "..").join("/")}`;
 
 		return {
 			rawPath: raw.source,
-			path: cleanedPath,
+			path: SourceService.cleanPath(raw.source),
 			file: splitPath.at(-1)!,
 			line: raw.line,
 			column: raw.column,
 		};
+	}
+
+	private static cleanPath(source: string): string {
+		return `/${source
+			.split("/")
+			.filter((part) => part !== "..")
+			.join("/")}`;
 	}
 }
 

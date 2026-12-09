@@ -9,12 +9,23 @@ export interface RemoteLogEnvironment {
 	device: DeviceInfo;
 }
 
+export interface FrameContext {
+	context_line: string;
+	pre_context: string[];
+	post_context: string[];
+}
+
+export type FrameContextProvider = (frame: StackFrame) => FrameContext | null;
+
 interface StackFrame {
 	filename: string;
 	function?: string;
 	lineno: number;
 	colno: number;
 	in_app: boolean;
+	context_line?: string;
+	pre_context?: string[];
+	post_context?: string[];
 }
 
 /** GlitchTip keeps every frame it is sent, so cap recursive stacks before they bloat the event. */
@@ -28,10 +39,16 @@ export function getRemoteLoggingEnvelopeUrl(dsn: string): string {
 	return `${url.protocol}//${url.host}/api/${projectId}/envelope/?sentry_key=${encodeURIComponent(publicKey)}&sentry_version=7`;
 }
 
-export function createRemoteLoggingEvent(entry: SerializedLogEntry, state: RemoteLoggingState, environment: RemoteLogEnvironment, eventId = createEventId()) {
+export function createRemoteLoggingEvent(
+	entry: SerializedLogEntry,
+	state: RemoteLoggingState,
+	environment: RemoteLogEnvironment,
+	eventId = createEventId(),
+	frameContext?: FrameContextProvider | null,
+) {
 	const page = entry.url ? getUrlPath(entry.url) : undefined;
 	const { browser, os, device } = environment.device;
-	const frames = entry.stack ? parseStackFrames(entry.stack) : [];
+	const frames = entry.stack ? parseStackFrames(entry.stack).map((frame) => withFrameContext(frame, frameContext)) : [];
 
 	return {
 		event_id: eventId,
@@ -73,6 +90,17 @@ export function createRemoteLoggingEvent(entry: SerializedLogEntry, state: Remot
 		sdk: { name: "torntools.remote-logging", version: "1" },
 		...(entry.stack ? {} : { fingerprint: ["{{ default }}", entry.section ?? "torntools", entry.message] }),
 	};
+}
+
+function withFrameContext(frame: StackFrame, provider?: FrameContextProvider | null): StackFrame {
+	if (!provider) return frame;
+
+	try {
+		const context = provider(frame);
+		return context ? { ...frame, ...context } : frame;
+	} catch {
+		return frame;
+	}
 }
 
 /** Turns a V8 (`at fn (url:1:2)`) or Gecko (`fn@url:1:2`) stack into Sentry frames, oldest call first. */

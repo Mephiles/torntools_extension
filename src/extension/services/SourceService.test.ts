@@ -60,6 +60,36 @@ describe("SourceService", () => {
 		});
 	});
 
+	describe("sourceContextFor", () => {
+		const content = Array.from({ length: 12 }, (_, i) => `line ${i + 1}`).join("\n");
+
+		it("should return the line with five lines on either side", () => {
+			expect(SourceService.sourceContextFor(content, 7)).toEqual({
+				context_line: "line 7",
+				pre_context: ["line 2", "line 3", "line 4", "line 5", "line 6"],
+				post_context: ["line 8", "line 9", "line 10", "line 11", "line 12"],
+			});
+		});
+
+		it("should stop at the start and end of the file", () => {
+			expect(SourceService.sourceContextFor(content, 2)).toEqual({
+				context_line: "line 2",
+				pre_context: ["line 1"],
+				post_context: ["line 3", "line 4", "line 5", "line 6", "line 7"],
+			});
+			expect(SourceService.sourceContextFor(content, 12)).toMatchObject({
+				pre_context: ["line 7", "line 8", "line 9", "line 10", "line 11"],
+				post_context: [],
+			});
+		});
+
+		it("should return null without content or with a line outside the file", () => {
+			expect(SourceService.sourceContextFor(null, 1)).toBeNull();
+			expect(SourceService.sourceContextFor(content, 0)).toBeNull();
+			expect(SourceService.sourceContextFor(content, 13)).toBeNull();
+		});
+	});
+
 	describe("convertSourceLocation", () => {
 		it("should convert source-map positions to source locations", () => {
 			expect(

@@ -6,7 +6,7 @@ import { REMOTE_LOGGING_DSN, isRemoteLoggingSessionActive } from "@common/utilit
 import { mapStackInLogEntry, sanitizePageUrl, serializeLogEntry } from "@common/utilities/logging/remote-logging-entry";
 import type { SerializedLogEntry } from "@common/utilities/logging/remote-logging-entry";
 import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "@common/utilities/logging/remote-logging-transport";
-import type { RemoteLogEnvironment } from "@common/utilities/logging/remote-logging-transport";
+import type { FrameContextProvider, RemoteLogEnvironment } from "@common/utilities/logging/remote-logging-transport";
 import { api } from "@common/utilities/storage/database";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 import { getRemoteLoggingState } from "./remote-logging-state";
@@ -17,10 +17,16 @@ const MAX_BATCH_SIZE = 10;
 let queue: SerializedLogEntry[] = [];
 let flushing = false;
 let sourceMapper: ((stack: string) => string) | null = null;
+let sourceContext: FrameContextProvider | null = null;
 
 /** Registers the source map mapper applied to remote log stacks; only the background has the source map. */
 export function setSourceMapper(mapper: (stack: string) => string): void {
 	sourceMapper = mapper;
+}
+
+/** Registers the lookup for the source lines shown with each mapped frame. */
+export function setSourceContext(provider: FrameContextProvider): void {
+	sourceContext = provider;
 }
 
 export function registerRemoteLoggingSink(isBackground: boolean): void {
@@ -66,7 +72,7 @@ async function flushRemoteLogs(): Promise<void> {
 				.map((entry) => {
 					try {
 						const mapped = sourceMapper ? mapStackInLogEntry(entry, sourceMapper) : entry;
-						return createRemoteLoggingEvent(mapped, state, environment);
+						return createRemoteLoggingEvent(mapped, state, environment, undefined, sourceContext);
 					} catch {
 						return null;
 					}

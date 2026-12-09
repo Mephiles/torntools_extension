@@ -136,6 +136,55 @@ describe("remote logging transport", () => {
 		expect(event.extra.stack).toBe("Error: boom");
 	});
 
+	it("should add the source context to the frames", () => {
+		const state = { enabled: true, installId: "install", sessionId: "session", sessionExpiresAt: 100_000 };
+		const event = createRemoteLoggingEvent(
+			{
+				level: "error",
+				section: "Feature",
+				timestamp: 12_345,
+				message: "Failed",
+				stack: ["Error: boom", "    at inner (/src/common/b.ts:2:3)", "    at outer (/src/common/a.ts:1:2)"].join("\n"),
+				extraData: {},
+			},
+			state,
+			environment,
+			"event-id",
+			(frame) => (frame.filename === "/src/common/b.ts" ? { context_line: "const b = 1;", pre_context: ["// above"], post_context: ["// below"] } : null),
+		);
+
+		const frames = event.exception?.values[0].stacktrace.frames ?? [];
+		expect(frames.at(-1)).toMatchObject({
+			filename: "/src/common/b.ts",
+			context_line: "const b = 1;",
+			pre_context: ["// above"],
+			post_context: ["// below"],
+		});
+		expect(frames[0]).not.toHaveProperty("context_line");
+	});
+
+	it("should still send the frames when the source context lookup fails", () => {
+		const state = { enabled: true, installId: "install", sessionId: "session", sessionExpiresAt: 100_000 };
+		const event = createRemoteLoggingEvent(
+			{
+				level: "error",
+				section: "Feature",
+				timestamp: 12_345,
+				message: "Failed",
+				stack: "Error: boom\n    at inner (/src/common/b.ts:2:3)",
+				extraData: {},
+			},
+			state,
+			environment,
+			"event-id",
+			() => {
+				throw new Error("no context");
+			},
+		);
+
+		expect(event.exception?.values[0].stacktrace.frames).toHaveLength(1);
+	});
+
 	it("should build an envelope with byte lengths", () => {
 		const event = {
 			event_id: "event-id",
