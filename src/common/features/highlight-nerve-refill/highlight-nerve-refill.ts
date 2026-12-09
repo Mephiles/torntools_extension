@@ -1,7 +1,7 @@
 import "./highlight-nerve-refill.css";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { requireElement } from "@common/utils/functions/requires";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 

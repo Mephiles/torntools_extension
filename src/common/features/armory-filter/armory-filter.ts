@@ -1,14 +1,14 @@
 import { isInternalFaction } from "@common/pages/factions-page";
+import { findContainer } from "@common/utilities/dom/containers";
+import { checkboxSection, createFilter, createWeaponBonusSection, selectSection, textSection } from "@common/utilities/dom/filters";
+import type { FilterController, FilterSectionDef } from "@common/utilities/dom/filters";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import type { WeaponBonusFilter } from "@common/utils/data/default-database";
-import { findContainer } from "@common/utils/functions/containers";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { checkboxSection, createFilter, createWeaponBonusSection, selectSection, textSection } from "@common/utils/functions/filters";
-import type { FilterController, FilterSectionDef } from "@common/utils/functions/filters";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { ARMOR_SETS } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

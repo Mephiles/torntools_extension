@@ -1,8 +1,8 @@
 import "./highlight-properties.css";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireSidebar } from "@common/utils/functions/requires";
 import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

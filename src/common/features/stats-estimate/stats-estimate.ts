@@ -1,10 +1,10 @@
 import "./stats-estimate.css";
+import { elementBuilder, showLoadingPlaceholder } from "@common/utilities/dom/dom";
+import { findAllElements } from "@common/utilities/dom/find-elements";
 import { ttCache } from "@common/utils/data/cache";
 import { settings } from "@common/utils/data/database";
 import { fetchData } from "@common/utils/functions/api-fetcher";
-import { elementBuilder, showLoadingPlaceholder } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { findAllElements } from "@common/utils/functions/find-elements";
 import { RANK_TRIGGERS, RANKS } from "@common/utils/functions/torn";
 import { sleep, TO_MILLIS, noop } from "@common/utils/functions/utilities";
 import type { UserPersonalStatsPopular, UserProfileResponse } from "tornapi-typescript";

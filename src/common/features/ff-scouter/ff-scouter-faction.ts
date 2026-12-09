@@ -1,11 +1,11 @@
 import { isDestroyed, isInternalFaction } from "@common/pages/factions-page";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, getUsername } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import type { ScouterResult, ScouterService } from "@features/ff-scouter/ff-scouter";

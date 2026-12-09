@@ -1,9 +1,9 @@
 import "./energy-warning.css";
 import { isInternalFaction } from "@common/pages/factions-page";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder, isElement } from "@common/utils/functions/dom";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireElementOptionally } from "@common/utils/functions/requires";
 import { getItemEnergy, getPage, getPageStatus, getUserBar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

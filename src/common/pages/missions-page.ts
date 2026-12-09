@@ -1,5 +1,5 @@
+import { findElement } from "@common/utilities/dom/find-elements";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
 import { addXHRListener } from "@common/utils/functions/listeners";
 
 export function setupMissionsPage() {

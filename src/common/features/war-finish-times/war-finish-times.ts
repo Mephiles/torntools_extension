@@ -1,11 +1,11 @@
 import "./war-finish-times.css";
 import { isDestroyed, isInternalFaction } from "@common/pages/factions-page";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { formatDate, formatTime, textToTime } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 
 function startListeners() {

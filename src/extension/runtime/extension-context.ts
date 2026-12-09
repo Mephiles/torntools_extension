@@ -1,4 +1,6 @@
 import { usingFirefox } from "@common/utilities/compatibility/browser";
+import { executeScript } from "@common/utilities/dom/dom";
+import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
 import {
 	setDataFetcher,
 	setEventHandler,
@@ -16,8 +18,6 @@ import { torndata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import type { FetchLocation } from "@common/utils/functions/api-fetcher";
 import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utils/functions/context-interfaces";
-import { executeScript } from "@common/utils/functions/dom";
-import type { ScriptInjector } from "@common/utils/functions/script-injector";
 import { SCRIPT_TYPE } from "@common/utils/functions/utilities";
 import type { FullItem, ItemResolver, StaticItem } from "@common/utils/torn-api/items.types";
 import { browser } from "wxt/browser";

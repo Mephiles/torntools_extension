@@ -1,9 +1,9 @@
 import "./highlight-oc.css";
 import { isInternalFaction } from "@common/pages/factions-page";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

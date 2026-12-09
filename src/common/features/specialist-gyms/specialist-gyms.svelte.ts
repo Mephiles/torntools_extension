@@ -1,5 +1,5 @@
+import { findElement } from "@common/utilities/dom/find-elements";
 import { filters, settings } from "@common/utils/data/database";
-import { findElement } from "@common/utils/functions/find-elements";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { toRecord } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

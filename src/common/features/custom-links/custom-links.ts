@@ -1,8 +1,8 @@
+import { createContainer, removeContainer } from "@common/utilities/dom/containers";
+import { elementBuilder, findParent, hasSidebar } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { createContainer, removeContainer } from "@common/utils/functions/containers";
-import { elementBuilder, findParent, hasSidebar } from "@common/utils/functions/dom";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireSidebar } from "@common/utils/functions/requires";
 import { ALL_AREAS, CUSTOM_LINKS_PRESET, getSidebarArea, isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import "./custom-links.css";

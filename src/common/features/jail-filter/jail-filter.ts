@@ -1,19 +1,19 @@
 import "./jail-filter.css";
+import { findContainer } from "@common/utilities/dom/containers";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
+import type { CheckboxObject } from "@common/utilities/dom/elements/checkbox/checkbox";
+import { createFilter, defaultFactionsItems, presetSection, sliderSection, textSection } from "@common/utilities/dom/filters";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { PHBoldArrowClockwise } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { filters, quick, settings, userdata } from "@common/utils/data/database";
 import type { QuickJail } from "@common/utils/data/default-database";
-import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
-import type { CheckboxObject } from "@common/utils/elements/checkbox/checkbox";
 import { hasAPIData } from "@common/utils/functions/api";
-import { findContainer } from "@common/utils/functions/containers";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { createFilter, defaultFactionsItems, presetSection, sliderSection, textSection } from "@common/utils/functions/filters";
-import type { FilterController, SliderRange } from "@common/utils/functions/filters";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { extractFactionsFromPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

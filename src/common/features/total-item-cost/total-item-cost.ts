@@ -1,9 +1,9 @@
 import "./total-item-cost.css";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder, isElement } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireElementOptionally } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

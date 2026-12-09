@@ -1,10 +1,10 @@
 import "./sidebar-notes.css";
+import { createContainer } from "@common/utilities/dom/containers";
+import { checkDevice, elementBuilder, findParent, isHTMLElement } from "@common/utilities/dom/dom";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
+import { requireSidebar } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { notes, settings } from "@common/utils/data/database";
-import { createContainer } from "@common/utils/functions/containers";
-import { checkDevice, elementBuilder, findParent, isHTMLElement } from "@common/utils/functions/dom";
-import { findElement, findElementWithText } from "@common/utils/functions/find-elements";
-import { requireSidebar } from "@common/utils/functions/requires";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

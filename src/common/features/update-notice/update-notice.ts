@@ -1,8 +1,8 @@
 import "./update-notice.css";
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
+import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings, version } from "@common/utils/data/database";
-import { checkDevice, elementBuilder } from "@common/utils/functions/dom";
-import { findElement, findElementWithText } from "@common/utils/functions/find-elements";
-import { requireSidebar } from "@common/utils/functions/requires";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

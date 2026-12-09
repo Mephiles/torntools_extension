@@ -1,10 +1,10 @@
 import "./effective-battle-stats.css";
+import { createContainer } from "@common/utilities/dom/containers";
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
+import { requireContent } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { createContainer } from "@common/utils/functions/containers";
-import { checkDevice, elementBuilder } from "@common/utils/functions/dom";
-import { findElement, findElementWithText } from "@common/utils/functions/find-elements";
 import { convertToNumber, dropDecimals, formatNumber } from "@common/utils/functions/formatting";
-import { requireContent } from "@common/utils/functions/requires";
 import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

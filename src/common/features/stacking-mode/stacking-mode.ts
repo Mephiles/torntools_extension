@@ -1,11 +1,11 @@
 import "./stacking-mode.css";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { PHX } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPage, isOwnProfile } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

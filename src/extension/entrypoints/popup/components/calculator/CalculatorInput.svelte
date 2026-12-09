@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { isHTMLElement } from "@common/utilities/dom/dom";
 	import { ttStorage } from "@common/utils/context";
-	import { isHTMLElement } from "@common/utils/functions/dom";
 	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator";
 	import * as Command from "@svelte/components/ui/command";
 	import { Input } from "@svelte/components/ui/input";

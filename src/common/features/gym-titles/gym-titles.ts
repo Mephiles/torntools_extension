@@ -1,7 +1,7 @@
+import { findAllElements } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { buildGymTitleHTML, parseGymTitleLabel } from "@features/gym-titles/gym-title-label";

@@ -1,4 +1,4 @@
-import { getHashParameters } from "@common/utils/functions/dom";
+import { getHashParameters } from "@common/utilities/dom/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { addXHRListener } from "@common/utils/functions/listeners";
 

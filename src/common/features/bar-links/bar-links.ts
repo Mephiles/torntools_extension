@@ -1,8 +1,8 @@
 import "./bar-links.css";
+import { checkDevice } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { checkDevice } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireSidebar } from "@common/utils/functions/requires";
 import { isInCountry, isPageWithSidebar } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 

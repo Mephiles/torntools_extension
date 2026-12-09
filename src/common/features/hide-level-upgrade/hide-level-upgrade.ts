@@ -1,7 +1,7 @@
 import "./hide-level-upgrade.css";
+import { findAllElements } from "@common/utilities/dom/find-elements";
+import { requireContent, requireDOMInteractive } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { findAllElements } from "@common/utils/functions/find-elements";
-import { requireContent, requireDOMInteractive } from "@common/utils/functions/requires";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function applyStyle() {

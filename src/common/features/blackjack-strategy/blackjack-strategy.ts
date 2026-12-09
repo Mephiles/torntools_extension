@@ -1,7 +1,7 @@
 import "./blackjack-strategy.css";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
 import { addXHRListener } from "@common/utils/functions/listeners";
 import { SUGGESTIONS } from "@features/blackjack-strategy/blackjack-suggestions.ts";
 import { Feature } from "@features/feature";

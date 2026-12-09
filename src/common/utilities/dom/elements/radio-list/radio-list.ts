@@ -1,7 +1,7 @@
 import "./radio-list.css";
-import { createRadio } from "@common/utils/elements/radio/radio.ts";
-import type { RadioObject } from "@common/utils/elements/radio/radio.ts";
-import { elementBuilder } from "@common/utils/functions/dom";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { createRadio } from "@common/utilities/dom/elements/radio/radio";
+import type { RadioObject } from "@common/utilities/dom/elements/radio/radio";
 
 interface RadioListOptions {
 	items: { value: string; description: string }[];

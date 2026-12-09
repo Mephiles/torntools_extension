@@ -1,11 +1,11 @@
 import { markTravelTableColumns } from "@common/pages/travel-abroad-page.ts";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api.ts";
-import { elementBuilder } from "@common/utils/functions/dom.ts";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events.ts";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements.ts";
 import { convertToNumber, dropDecimals } from "@common/utils/functions/formatting.ts";
-import { requireElement } from "@common/utils/functions/requires.ts";
 import { getPageStatus, isAbroad, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./fill-max.module.css";

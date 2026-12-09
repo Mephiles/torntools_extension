@@ -1,5 +1,5 @@
+import { findAllElements } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utils/data/database";
-import { findAllElements } from "@common/utils/functions/find-elements";
 
 export function loadAPIPretty() {
 	if (!settings.pages.api.autoPretty) return;

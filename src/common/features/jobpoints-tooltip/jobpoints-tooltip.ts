@@ -1,8 +1,8 @@
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { findElement } from "@common/utils/functions/find-elements.ts";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireElement, requireSidebar } from "@common/utils/functions/requires";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { sleep } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

@@ -1,8 +1,8 @@
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireChatsLoaded } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { withoutEndPunctuation } from "@common/utils/functions/formatting";
-import { requireChatsLoaded } from "@common/utils/functions/requires";
 import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utils/functions/torn";
 import {
 	SELECTOR_CHAT_V3__BOX_SCROLLER,

@@ -118,7 +118,7 @@
 	},
 	"overrides": [
 		{
-			"files": ["src/common/utils/functions/find-elements.ts", "src/common/utils/functions/dom.ts"],
+			"files": ["src/common/utilities/dom/find-elements.ts", "src/common/utilities/dom/dom.ts"],
 			"rules": {
 				"eslint/no-restricted-properties": "off"
 			}

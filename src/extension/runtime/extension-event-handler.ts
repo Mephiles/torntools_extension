@@ -1,4 +1,4 @@
-import { isCustomEvent } from "@common/utils/functions/dom.ts";
+import { isCustomEvent } from "@common/utilities/dom/dom";
 import { EVENT_CHANNELS } from "@common/utils/functions/events";
 import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utils/functions/events";
 

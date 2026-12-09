@@ -1,8 +1,8 @@
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { getMoneyOnHand, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./fill-max.module.css";

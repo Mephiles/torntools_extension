@@ -1,13 +1,13 @@
 import { COMMON_PROPERTY_TYPES } from "@common/constants/torn/properties.ts";
 import type { PropertiesPage } from "@common/pages/properties-page.ts";
+import { getHashParameters } from "@common/utilities/dom/dom";
+import { createFilter, multiSelectSection, radioSection, sliderSection } from "@common/utilities/dom/filters";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { getHashParameters } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { createFilter, multiSelectSection, radioSection, sliderSection } from "@common/utils/functions/filters";
-import type { FilterController, SliderRange } from "@common/utils/functions/filters";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

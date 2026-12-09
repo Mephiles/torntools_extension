@@ -1,7 +1,7 @@
 import { isInternalFaction } from "@common/pages/factions-page";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { applyPlural } from "@common/utils/functions/formatting";
 import { createMessageBox, getPageStatus } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities";

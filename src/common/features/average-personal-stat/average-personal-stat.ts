@@ -1,6 +1,6 @@
+import { mobile } from "@common/utilities/dom/dom";
+import { findAllElements } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utils/data/database";
-import { mobile } from "@common/utils/functions/dom.ts";
-import { findAllElements } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting.ts";
 import { addFetchListener } from "@common/utils/functions/listeners";
 import { getPageStatus } from "@common/utils/functions/torn";

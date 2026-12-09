@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Container from "@common/utils/components/container/container.svelte";
+	import Container from "@common/utilities/dom/components/container/container.svelte";
 	import { ttStorage } from "@common/utils/context";
 	import { formatNumber } from "@common/utils/functions/formatting";
 	import BattleStatInfo from "./battle-stat-info.svelte";

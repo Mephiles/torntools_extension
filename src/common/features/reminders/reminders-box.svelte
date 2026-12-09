@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Container from "@common/utils/components/container/container.svelte";
+	import Container from "@common/utilities/dom/components/container/container.svelte";
 	import type { ResolvedReminder } from "./reminders.svelte.ts";
 	import styles from "./reminders.module.css";
 

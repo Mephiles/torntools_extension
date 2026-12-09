@@ -1,7 +1,7 @@
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { DisabledUntilNoticeFeature } from "@features/feature";
 
 function initialiseListeners() {

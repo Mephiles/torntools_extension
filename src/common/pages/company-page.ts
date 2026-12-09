@@ -1,11 +1,11 @@
+import { getHashParameters, isElement } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ttCache } from "@common/utils/data/cache";
 import { userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { fetchData } from "@common/utils/functions/api-fetcher";
-import { getHashParameters, isElement } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { isIntNumber, TO_MILLIS } from "@common/utils/functions/utilities";
 
 export const isOwnCompany = location.pathname === "/companies.php";

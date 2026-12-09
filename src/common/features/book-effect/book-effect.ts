@@ -1,8 +1,8 @@
 import "./book-effect.css";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { BOOK_DESCRIPTIONS, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

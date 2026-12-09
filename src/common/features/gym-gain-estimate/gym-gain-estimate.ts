@@ -1,9 +1,9 @@
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, torndata, userdata } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires.ts";
 import { getPageStatus, getUserBar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation";

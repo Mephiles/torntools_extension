@@ -1,13 +1,13 @@
 import "./opened-supply-pack-value.css";
 import { isUseItem } from "@common/pages/item-page";
 import type { TornInternalUseItemSuccess } from "@common/pages/item-page";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { FEATURE_MANAGER, ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements.ts";
 import { convertToNumber, formatNumber } from "@common/utils/functions/formatting";
 import { addXHRListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { sleep, TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 

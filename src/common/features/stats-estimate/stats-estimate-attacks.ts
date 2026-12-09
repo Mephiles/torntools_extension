@@ -1,9 +1,9 @@
+import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { noop } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

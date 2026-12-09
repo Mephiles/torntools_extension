@@ -1,8 +1,8 @@
 import "./user-alias.css";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireChatsLoaded } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireChatsLoaded } from "@common/utils/functions/requires";
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__HEADER_NAME,

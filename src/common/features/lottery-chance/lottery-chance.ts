@@ -1,7 +1,7 @@
 import { isLotteryData } from "@common/pages/lottery-page.ts";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom.ts";
-import { findElement } from "@common/utils/functions/find-elements";
 import { addXHRListener } from "@common/utils/functions/listeners";
 import { Feature } from "@features/feature";
 import { lotteryTickets } from "./lottery-chance-calculation";

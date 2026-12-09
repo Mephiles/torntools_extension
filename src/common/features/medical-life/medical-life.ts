@@ -1,11 +1,11 @@
 import "./medical-life.css";
 import { isInternalFaction } from "@common/pages/factions-page";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
-import { elementBuilder, isElement } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber, roundNearest } from "@common/utils/functions/formatting";
 import { addXHRListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPage } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

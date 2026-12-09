@@ -1,5 +1,5 @@
 import "./textbox.css";
-import { elementBuilder } from "@common/utils/functions/dom";
+import { elementBuilder } from "@common/utilities/dom/dom";
 import { getUUID } from "@common/utils/functions/utilities";
 
 interface TextboxOptions {

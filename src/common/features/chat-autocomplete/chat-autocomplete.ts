@@ -1,8 +1,8 @@
+import { checkDevice } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireChatsLoaded, requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { checkDevice } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireChatsLoaded, requireElement, requireElementOptionally } from "@common/utils/functions/requires";
 import { REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utils/functions/torn";
 import {
 	SELECTOR_CHAT_V3__BOX_CONTENT,

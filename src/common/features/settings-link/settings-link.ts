@@ -1,10 +1,10 @@
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireSidebar } from "@common/utilities/dom/requires";
 import { PHBoldArrowBendUpLeft } from "@common/utilities/icons/phosphor-icons";
 import { torntools } from "@common/utilities/icons/torntools";
 import { settings } from "@common/utils/data/database";
-import { checkDevice, elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireSidebar } from "@common/utils/functions/requires";
 import { isPageWithSidebar } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./settings-link.module.css";

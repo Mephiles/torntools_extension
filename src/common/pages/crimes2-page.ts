@@ -1,7 +1,7 @@
+import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 
 export function setupCrimesV2Page() {
 	addFetchListener(

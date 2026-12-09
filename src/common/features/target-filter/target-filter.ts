@@ -1,13 +1,13 @@
+import { isElement } from "@common/utilities/dom/dom";
+import { createFilter, presetSection, sliderSection } from "@common/utilities/dom/filters";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { isElement } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { createFilter, presetSection, sliderSection } from "@common/utils/functions/filters";
-import type { FilterController, SliderRange } from "@common/utils/functions/filters";
-import { findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

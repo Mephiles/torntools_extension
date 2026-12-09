@@ -1,4 +1,4 @@
-import { ElementNotFoundError } from "@common/utils/functions/find-elements.ts";
+import { ElementNotFoundError } from "@common/utilities/dom/find-elements";
 import type { LogSinkEvent } from "./logger";
 
 export interface SerializedLogEntry {

@@ -1,6 +1,6 @@
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 
 async function addWorth() {

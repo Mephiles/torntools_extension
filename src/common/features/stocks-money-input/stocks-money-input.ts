@@ -1,7 +1,7 @@
+import { elementBuilder, isHTMLElement } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder, isHTMLElement } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./stocks-money-input.module.css";

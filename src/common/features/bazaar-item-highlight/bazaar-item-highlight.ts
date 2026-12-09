@@ -1,8 +1,8 @@
+import { getSearchParameters } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { getSearchParameters } from "@common/utils/functions/dom.ts";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events.ts";
-import { findElement } from "@common/utils/functions/find-elements.ts";
-import { requireElement, requireElementOptionally } from "@common/utils/functions/requires.ts";
 import { getPageStatus, getUserDetails } from "@common/utils/functions/torn.ts";
 import { Feature } from "@features/feature";
 import styles from "./bazaar-item-highlight.module.css";

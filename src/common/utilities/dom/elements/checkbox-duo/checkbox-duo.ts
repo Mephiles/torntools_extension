@@ -1,7 +1,7 @@
 import "./checkbox-duo.css";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
 import { PHBoldArrowDown, PHBoldArrowUp } from "@common/utilities/icons/phosphor-icons";
-import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { getUUID } from "@common/utils/functions/utilities";
 
 interface CheckboxDuoOptions {

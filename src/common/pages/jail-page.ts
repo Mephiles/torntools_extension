@@ -1,6 +1,6 @@
-import { getHashParameters } from "@common/utils/functions/dom";
+import { getHashParameters } from "@common/utilities/dom/dom";
+import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { requireElement } from "@common/utils/functions/requires";
 
 export function setupJailPage() {
 	window.addEventListener("hashchange", (e) => {

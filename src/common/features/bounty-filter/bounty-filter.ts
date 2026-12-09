@@ -1,14 +1,14 @@
 import "./bounty-filter.css";
+import { createContainer, findContainer } from "@common/utilities/dom/containers";
+import { checkDevice, elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
+import { createStatistics } from "@common/utilities/dom/filters";
+import type { StatisticsResult } from "@common/utilities/dom/filters";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
-import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
-import { createContainer, findContainer } from "@common/utils/functions/containers";
-import { checkDevice, elementBuilder, getHashParameters } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { createStatistics } from "@common/utils/functions/filters";
-import type { StatisticsResult } from "@common/utils/functions/filters";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 
 function initialiseListener() {

@@ -1,12 +1,12 @@
 import { extractArmorySubcategory, isInternalFaction } from "@common/pages/factions-page";
+import { elementBuilder, isElement, isHTMLElement } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder, isElement, isHTMLElement } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
 import { addXHRListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { DRUG_INFORMATION, getPage, getPageStatus } from "@common/utils/functions/torn";
 import type { DrugDetail } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

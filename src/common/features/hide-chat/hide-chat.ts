@@ -1,10 +1,10 @@
 import "./hide-chat.css";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireChatsLoaded } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireChatsLoaded } from "@common/utils/functions/requires";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function initializeListeners() {

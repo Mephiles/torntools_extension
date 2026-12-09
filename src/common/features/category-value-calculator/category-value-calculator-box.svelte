@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Container from "@common/utils/components/container/container.svelte";
-	import Table from "@common/utils/components/table/table.svelte";
-	import type { TableColumn } from "@common/utils/components/table/table.types";
+	import Container from "@common/utilities/dom/components/container/container.svelte";
+	import Table from "@common/utilities/dom/components/table/table.svelte";
+	import type { TableColumn } from "@common/utilities/dom/components/table/table.types";
 	import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
 	import { ttCache } from "@common/utils/data/cache";
 	import { filters } from "@common/utils/data/database";

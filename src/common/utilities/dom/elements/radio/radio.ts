@@ -1,37 +1,32 @@
-import "./checkbox.css";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { getUUID } from "@common/utils/functions/utilities";
+import "./radio.css";
+import { elementBuilder } from "@common/utilities/dom/dom";
 
-interface CheckboxOptions {
+interface RadioOptions {
 	description: string | Node;
 	isHTML: boolean;
 	reverseLabel: boolean;
-	id: string;
-	/** ID of the element describing this checkbox, for `aria-describedby`. */
-	describedBy: string;
 	class: string;
 }
 
-export interface CheckboxObject {
+export interface RadioObject {
 	element: HTMLDivElement;
 	setChecked: (isChecked: boolean) => void;
 	isChecked: () => boolean;
+	getValue: () => string;
 	onChange: (callback: () => void) => void;
 	dispose: () => void;
 }
 
-export function createCheckbox(partialOptions: Partial<CheckboxOptions> = {}): CheckboxObject {
-	const options: CheckboxOptions = {
+export function createRadio(name: string, value: string, partialOptions: Partial<RadioOptions> = {}): RadioObject {
+	const options: RadioOptions = {
 		description: "",
 		isHTML: false,
 		reverseLabel: false,
-		id: getUUID(),
-		describedBy: "",
 		class: "",
 		...partialOptions,
 	};
 
-	const checkbox = elementBuilder({ type: "input", id: options.id, attributes: { type: "checkbox" } });
+	const radio = elementBuilder({ type: "input", attributes: { type: "radio", name, value } });
 	let label: HTMLElement;
 	if (typeof options.description === "object") {
 		label = elementBuilder({
@@ -45,13 +40,11 @@ export function createCheckbox(partialOptions: Partial<CheckboxOptions> = {}): C
 		});
 	}
 
-	if (options.describedBy) checkbox.setAttribute("aria-describedby", options.describedBy);
-
-	label.insertAdjacentElement("afterbegin", checkbox);
+	label.insertAdjacentElement("afterbegin", radio);
 
 	const checkboxWrapper = elementBuilder({
 		type: "div",
-		class: `tt-checkbox-wrapper ${options.reverseLabel ? "reverse-label" : ""} ${options.class}`,
+		class: `tt-radio-wrapper ${options.reverseLabel ? "reverse-label" : ""} ${options.class}`,
 		children: [label],
 		events: {
 			click(event) {
@@ -63,21 +56,21 @@ export function createCheckbox(partialOptions: Partial<CheckboxOptions> = {}): C
 	let onChangeCallback: (() => void) | undefined;
 
 	function setChecked(isChecked: boolean) {
-		checkbox.checked = isChecked;
+		radio.checked = isChecked;
 	}
 
 	function isChecked() {
-		return checkbox.checked;
+		return radio.checked;
 	}
 
 	function onChange(callback: () => void) {
 		onChangeCallback = callback;
-		checkbox.addEventListener("change", _onChangeListener);
+		radio.addEventListener("change", _onChangeListener);
 	}
 
 	function dispose() {
 		if (onChangeCallback) {
-			checkbox.removeEventListener("change", _onChangeListener);
+			radio.removeEventListener("change", _onChangeListener);
 			onChangeCallback = undefined;
 		}
 	}
@@ -90,6 +83,7 @@ export function createCheckbox(partialOptions: Partial<CheckboxOptions> = {}): C
 		element: checkboxWrapper,
 		setChecked,
 		isChecked,
+		getValue: () => value,
 		onChange,
 		dispose,
 	};

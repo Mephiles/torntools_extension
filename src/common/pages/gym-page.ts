@@ -1,8 +1,8 @@
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements.ts";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireDOMContentLoaded, requireElement } from "@common/utils/functions/requires";
 
 const STATS: { [stat: string]: number } = {};
 

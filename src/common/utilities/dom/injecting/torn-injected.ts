@@ -1,4 +1,4 @@
-import { findElement } from "@common/utils/functions/find-elements";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { getSidebarData } from "@common/utils/functions/torn";
 
 export interface InformationRetriever {

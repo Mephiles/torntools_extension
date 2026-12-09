@@ -1,13 +1,13 @@
 import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
+import { checkboxesSection, createFilter } from "@common/utilities/dom/filters";
+import type { FilterController } from "@common/utilities/dom/filters";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { hasOC1Data } from "@common/utils/functions/api";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { checkboxesSection, createFilter } from "@common/utils/functions/filters";
-import type { FilterController } from "@common/utils/functions/filters";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 import { uniquifyRowSvgIds } from "./svg-ids";
 

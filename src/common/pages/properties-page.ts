@@ -1,7 +1,7 @@
-import { getHashParameters } from "@common/utils/functions/dom";
+import { getHashParameters } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 
 export type TornInternalSellPropertySuccess = { link: string; success: boolean; text: string };
 export type TornInternalSellProperty = { success: false; text: string } | TornInternalSellPropertySuccess;

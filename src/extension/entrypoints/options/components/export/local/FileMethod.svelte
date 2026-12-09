@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { elementBuilder } from "@common/utils/functions/dom";
+	import { elementBuilder } from "@common/utilities/dom/dom";
 	import { toast } from "svelte-sonner";
 	import { getExportData, importExportData, parseImportText } from "../export-data";
 	import type { ExportData } from "../export-data";

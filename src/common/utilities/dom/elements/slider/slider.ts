@@ -1,6 +1,6 @@
 import "./slider.css";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { roundNearest } from "@common/utils/functions/formatting";
 import { getUUID } from "@common/utils/functions/utilities";
 

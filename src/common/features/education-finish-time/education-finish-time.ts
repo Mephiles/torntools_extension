@@ -1,8 +1,8 @@
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { formatDate, formatTime } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

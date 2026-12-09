@@ -1,4 +1,4 @@
-import { findElement } from "@common/utils/functions/find-elements.ts";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { mount } from "svelte";
 import Targets from "./Targets.svelte";
 

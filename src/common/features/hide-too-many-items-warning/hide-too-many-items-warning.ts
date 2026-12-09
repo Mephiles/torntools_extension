@@ -1,5 +1,5 @@
+import { isHTMLElement } from "@common/utilities/dom/dom";
 import { settings } from "@common/utils/data/database";
-import { isHTMLElement } from "@common/utils/functions/dom";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

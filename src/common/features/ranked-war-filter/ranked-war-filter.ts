@@ -1,14 +1,14 @@
 import "./ranked-war-filter.css";
+import { checkboxesSection, createFilter, presetSection, radioSection, sliderSection, textSection } from "@common/utilities/dom/filters";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
-import { checkboxesSection, createFilter, presetSection, radioSection, sliderSection, textSection } from "@common/utils/functions/filters";
-import type { FilterController, SliderRange } from "@common/utils/functions/filters";
-import { findElement } from "@common/utils/functions/find-elements";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, getUsername } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

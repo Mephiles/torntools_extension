@@ -1,11 +1,11 @@
 import type { TornInternalSellProperty } from "@common/pages/properties-page";
+import { displayAlert } from "@common/utilities/dom/alerts";
+import { getHashParameters } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { displayAlert } from "@common/utils/functions/alerts";
 import { fetchData } from "@common/utils/functions/api-fetcher";
-import { getHashParameters } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
 import { Feature } from "@features/feature";
 
 function initialise() {

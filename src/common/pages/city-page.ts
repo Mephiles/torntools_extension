@@ -1,4 +1,4 @@
-import type { XHRDetails } from "@common/utils/functions/script-injector";
+import type { XHRDetails } from "@common/utilities/dom/injecting/script-injector";
 
 declare global {
 	interface Window {

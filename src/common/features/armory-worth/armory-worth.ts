@@ -1,6 +1,9 @@
 import { isInternalFaction } from "@common/pages/factions-page";
-import { logger } from "@common/utilities/logging/logger";
+import { elementBuilder } from "@common/utilities/dom/dom";
 import "./armory-worth.css";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
+import { logger } from "@common/utilities/logging/logger";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { settings, torndata, userdata } from "@common/utils/data/database";
@@ -15,11 +18,8 @@ import type {
 	FactionV1TemporaryResponse,
 	FactionV1WeaponsResponse,
 } from "@common/utils/functions/api-v1.types";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";
 import type { FactionBalanceResponse, FactionBasicResponse } from "tornapi-typescript";

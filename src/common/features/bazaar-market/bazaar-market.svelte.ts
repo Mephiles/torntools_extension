@@ -1,8 +1,8 @@
+import { getHashParameters } from "@common/utilities/dom/dom";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { getHashParameters } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 import { mount, unmount } from "svelte";
 import BazaarMarketBox from "./bazaar-market-box.svelte";

@@ -1,6 +1,6 @@
+import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { textToTime } from "@common/utils/functions/formatting.ts";
-import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utils/functions/requires";
 import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
 import type { TravelCountry, TravelType } from "@common/utils/functions/torn";
 

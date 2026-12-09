@@ -1,13 +1,13 @@
 import "./crime-value.css";
 import { isAttemptCrime } from "@common/pages/crimes2-page";
 import type { TornInternalAttemptCrime } from "@common/pages/crimes2-page";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { findAllElements } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 
 function addListener() {

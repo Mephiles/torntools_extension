@@ -1,13 +1,13 @@
 import "./achievements.css";
+import { createContainer, removeContainer } from "@common/utilities/dom/containers";
+import { checkDevice, elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
+import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
+import { countTimers } from "@common/utilities/dom/timers";
 import { logger } from "@common/utilities/logging/logger";
 import { settings, torndata, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { createContainer, removeContainer } from "@common/utils/functions/containers";
-import { checkDevice, elementBuilder, mobile, tablet } from "@common/utils/functions/dom";
-import { findElement, findElementWithText } from "@common/utils/functions/find-elements";
 import { formatNumber, formatTime } from "@common/utils/functions/formatting";
-import { requireElement, requireSidebar } from "@common/utils/functions/requires";
-import { countTimers } from "@common/utils/functions/timers";
 import { getPage, isPageWithSidebar } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { ACHIEVEMENTS } from "@features/achievements/achievement-list";

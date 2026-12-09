@@ -1,4 +1,4 @@
-import { findElement } from "@common/utils/functions/find-elements.ts";
+import { findElement } from "@common/utilities/dom/find-elements";
 import "@svelte/app.css";
 import { mount } from "svelte";
 import Popup from "./Popup.svelte";

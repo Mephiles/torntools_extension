@@ -1,12 +1,12 @@
 import "./highlight-blood-bags.css";
 import { isInternalFaction } from "@common/pages/factions-page";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireContent, requireElement, requireItemsLoaded } from "@common/utilities/dom/requires";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
-import { requireContent, requireElement, requireItemsLoaded } from "@common/utils/functions/requires";
 import { ALLOWED_BLOOD, getBloodType, getPage, getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

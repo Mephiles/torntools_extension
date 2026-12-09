@@ -1,14 +1,14 @@
 import "./bazaar-worth.css";
+import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utils/data/cache";
 import { settings } from "@common/utils/data/database";
 import { fetchData } from "@common/utils/functions/api-fetcher";
 import type { UserV1BazaarItem, UserV1BazaarResponse } from "@common/utils/functions/api-v1.types";
-import { elementBuilder, getSearchParameters } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { requireElement } from "@common/utils/functions/requires";
 import { getUserDetails } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { DisabledUntilNoticeFeature, ExecutionTiming } from "@features/feature";

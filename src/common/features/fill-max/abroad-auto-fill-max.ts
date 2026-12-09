@@ -1,8 +1,8 @@
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber, dropDecimals } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { isAbroad, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

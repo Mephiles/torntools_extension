@@ -1,12 +1,6 @@
 import "./faction-member-filter.css";
 import { getFactionSubpage, isDestroyed, isInternalFaction, readFactionDetails } from "@common/pages/factions-page";
-import { ttStorage } from "@common/utils/context";
-import { ttCache } from "@common/utils/data/cache";
-import { filters, settings } from "@common/utils/data/database";
-import { hasAPIData } from "@common/utils/functions/api";
-import { fetchData } from "@common/utils/functions/api-fetcher";
-import { isHTMLElement } from "@common/utils/functions/dom";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
+import { isHTMLElement } from "@common/utilities/dom/dom";
 import {
 	checkboxesSection,
 	createFilter,
@@ -15,10 +9,16 @@ import {
 	presetSection,
 	selectSection,
 	sliderSection,
-} from "@common/utils/functions/filters";
-import type { DuoCheckboxState, FilterController, SliderRange } from "@common/utils/functions/filters";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
+} from "@common/utilities/dom/filters";
+import type { DuoCheckboxState, FilterController, SliderRange } from "@common/utilities/dom/filters";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
+import { ttStorage } from "@common/utils/context";
+import { ttCache } from "@common/utils/data/cache";
+import { filters, settings } from "@common/utils/data/database";
+import { hasAPIData } from "@common/utils/functions/api";
+import { fetchData } from "@common/utils/functions/api-fetcher";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { SPECIAL_FILTER_ICONS } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 import { Feature } from "@features/feature";

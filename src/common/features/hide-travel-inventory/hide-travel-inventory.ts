@@ -1,9 +1,9 @@
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireContent } from "@common/utilities/dom/requires";
 import { PHBoldEye, PHBoldEyeSlash } from "@common/utilities/icons/phosphor-icons";
 import { ttStorage } from "@common/utils/context";
 import { localdata, settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireContent } from "@common/utils/functions/requires";
 import { createTTTopLinks, isAbroad, isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import styles from "./hide-travel-inventory.module.css";

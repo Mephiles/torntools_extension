@@ -1,8 +1,8 @@
 import "./checkbox-list.css";
-import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
-import type { CheckboxObject } from "@common/utils/elements/checkbox/checkbox";
-import { createInfoIcon } from "@common/utils/elements/info-icon/info-icon.ts";
-import { elementBuilder } from "@common/utils/functions/dom";
+import { elementBuilder } from "@common/utilities/dom/dom";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
+import type { CheckboxObject } from "@common/utilities/dom/elements/checkbox/checkbox";
+import { createInfoIcon } from "@common/utilities/dom/elements/info-icon/info-icon";
 
 interface CheckboxListOptions {
 	items: { id: string | number; description: string; info?: string }[];

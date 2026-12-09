@@ -1,5 +1,5 @@
+import { elementBuilder } from "@common/utilities/dom/dom";
 import { PHBoldInfo } from "@common/utilities/icons/phosphor-icons";
-import { elementBuilder } from "@common/utils/functions/dom";
 import { getUUID } from "@common/utils/functions/utilities.ts";
 
 interface InfoIconOptions {

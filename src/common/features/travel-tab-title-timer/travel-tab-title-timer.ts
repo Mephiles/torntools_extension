@@ -1,5 +1,5 @@
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utils/data/database";
-import { requireElement } from "@common/utils/functions/requires";
 import { isFlying } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

@@ -1,5 +1,5 @@
+import { elementBuilder } from "@common/utilities/dom/dom";
 import { settings } from "@common/utils/data/database";
-import { elementBuilder } from "@common/utils/functions/dom";
 
 export class CSVExport {
 	private readonly title: string;

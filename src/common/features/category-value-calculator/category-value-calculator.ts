@@ -1,7 +1,7 @@
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireItemsLoaded } from "@common/utilities/dom/requires";
 import { filters, settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireItemsLoaded } from "@common/utils/functions/requires";
 import { getPageStatus, ITEM_TYPES } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import { mount, unmount } from "svelte";

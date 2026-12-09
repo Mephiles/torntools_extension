@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Container from "@common/utils/components/container/container.svelte";
-	import IconPicker from "@common/utils/components/icon-picker/icon-picker.svelte";
+	import Container from "@common/utilities/dom/components/container/container.svelte";
+	import IconPicker from "@common/utilities/dom/components/icon-picker/icon-picker.svelte";
 	import type { DatabaseApi, DatabaseSettings } from "@common/utils/data/database";
 	import { getPreferenceValue } from "@common/utils/data/preference-storage";
 	import type { PreferenceStoragePath } from "@common/utils/data/preference-storage";

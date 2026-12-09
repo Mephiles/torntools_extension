@@ -1,5 +1,5 @@
-import { executeScript } from "@common/utils/functions/dom";
-import type { InformationRetriever, StatusIcons } from "@common/utils/functions/torn-injected";
+import { executeScript } from "@common/utilities/dom/dom";
+import type { InformationRetriever, StatusIcons } from "@common/utilities/dom/injecting/torn-injected";
 import { contextSafeCustomEvent } from "@common/utils/functions/utilities";
 import { browser } from "wxt/browser";
 

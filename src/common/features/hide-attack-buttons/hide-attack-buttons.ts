@@ -1,8 +1,8 @@
+import { isElement } from "@common/utilities/dom/dom";
+import { findAllElements } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
-import { isElement } from "@common/utils/functions/dom";
-import { findAllElements } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 

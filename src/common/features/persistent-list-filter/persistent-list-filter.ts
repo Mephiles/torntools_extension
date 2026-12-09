@@ -1,7 +1,7 @@
+import { findAllElements } from "@common/utilities/dom/find-elements";
+import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context.ts";
 import { localdata, settings } from "@common/utils/data/database";
-import { findAllElements } from "@common/utils/functions/find-elements.ts";
-import { requireElementOptionally } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 import { isElement } from "@floating-ui/utils/dom";
 import { captureHash, getListFromHref, isOwnHash, LIST_TYPES } from "./list-hash";

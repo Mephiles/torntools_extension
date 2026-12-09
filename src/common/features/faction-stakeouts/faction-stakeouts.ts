@@ -1,14 +1,14 @@
 import "./faction-stakeouts.css";
 import { getFactionSubpage, isDestroyed, isInternalFaction, readFactionDetails } from "@common/pages/factions-page";
+import { createContainer } from "@common/utilities/dom/containers";
+import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
+import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { ttStorage } from "@common/utils/context";
 import { factionStakeouts, settings } from "@common/utils/data/database";
-import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
-import { createTextbox } from "@common/utils/elements/textbox/textbox";
-import { createContainer } from "@common/utils/functions/containers";
-import { elementBuilder, getSearchParameters } from "@common/utils/functions/dom";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 

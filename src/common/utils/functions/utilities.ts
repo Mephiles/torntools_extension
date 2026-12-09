@@ -1,5 +1,5 @@
 import { usingFirefox } from "@common/utilities/compatibility/browser";
-import { elementBuilder } from "@common/utils/functions/dom";
+import { elementBuilder } from "@common/utilities/dom/dom";
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
 

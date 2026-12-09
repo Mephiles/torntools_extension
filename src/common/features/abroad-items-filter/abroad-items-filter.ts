@@ -1,12 +1,12 @@
 import { markTravelTableColumns } from "@common/pages/travel-abroad-page";
+import { checkboxesSection, checkboxSection, createFilter, selectorExemption } from "@common/utilities/dom/filters";
+import type { FilterController } from "@common/utilities/dom/filters";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { FEATURE_MANAGER, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { checkboxesSection, checkboxSection, createFilter, selectorExemption } from "@common/utils/functions/filters";
-import type { FilterController } from "@common/utils/functions/filters";
-import { findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber } from "@common/utils/functions/formatting";
-import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus, isAbroad, TAX_RATES } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";
 import TravelItemProfitsFeature from "@features/travel-item-profits/travel-item-profits";

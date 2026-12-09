@@ -1,8 +1,8 @@
 import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
+import { findElement } from "@common/utilities/dom/find-elements";
+import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utils/data/database";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
-import { findElement } from "@common/utils/functions/find-elements";
-import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 import styles from "./highlight-own-faction-row.module.css";
 
