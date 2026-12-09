@@ -1,6 +1,6 @@
 import { createOverlay } from "@common/pages/global-page.ts";
 import { setupItemPage } from "@common/pages/item-page.ts";
-import { FEATURE_MANAGER } from "@common/utils/context.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import QuickItemsFeature from "@features/quick-items/quick-items.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";

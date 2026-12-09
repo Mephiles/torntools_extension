@@ -9,8 +9,8 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { getPageStatus } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 interface NNBMap {

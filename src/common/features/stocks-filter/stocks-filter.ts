@@ -1,12 +1,12 @@
 import "./stocks-filter.css";
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ttStorage } from "@common/utilities/context";
 import { createFilter, duoCheckboxesSection, textSection } from "@common/utilities/dom/filters";
 import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { filters, settings, stockdata, userdata } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

@@ -1,4 +1,4 @@
-import { FEATURE_MANAGER } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import HideTooManyItemsWarningFeature from "@features/hide-too-many-items-warning/hide-too-many-items-warning";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

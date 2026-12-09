@@ -7,8 +7,8 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { DRUG_INFORMATION, getPage, getPageStatus } from "@common/utils/functions/torn";
-import type { DrugDetail } from "@common/utils/functions/torn";
+import { DRUG_INFORMATION, getPage, getPageStatus } from "@common/utilities/torn";
+import type { DrugDetail } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./drug-details.module.css";
 

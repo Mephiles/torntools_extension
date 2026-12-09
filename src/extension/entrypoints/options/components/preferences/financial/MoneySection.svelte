@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { ttStorage } from "@common/utilities/context";
 	import { capitalizeText } from "@common/utilities/formatting";
-	import { ttStorage } from "@common/utils/context";
-	import { CASINO_GAMES } from "@common/utils/functions/torn";
+	import { CASINO_GAMES } from "@common/utilities/torn";
 	import * as Field from "@svelte/components/ui/field";
 	import { Switch } from "@svelte/components/ui/switch";
 	import ArrowSquareOutIcon from "phosphor-svelte/lib/ArrowSquareOutIcon";

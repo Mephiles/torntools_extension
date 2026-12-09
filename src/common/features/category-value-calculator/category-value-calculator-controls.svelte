@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { PHBoldInfo } from "@common/utilities/icons/phosphor-icons";
-	import { ITEM_TYPES } from "@common/utils/functions/torn";
+	import { ITEM_TYPES } from "@common/utilities/torn";
 	import type { PriceMode } from "@features/category-value-calculator/category-value-calculation";
 	import styles from "./category-value-calculator-controls.module.css";
 

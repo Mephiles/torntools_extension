@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { exposeDebugObjects } from "@common/utilities/pages-debug";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
 	import { initializeDatabaseStore, settingsStore } from "@extension/entrypoints/tos/stores/database-store.svelte";
 	import * as Table from "@svelte/components/ui/table";
 	import { ModeWatcher, setMode } from "mode-watcher";

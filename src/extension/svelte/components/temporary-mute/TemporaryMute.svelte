@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { ttStorage } from "@common/utilities/context";
 	import { formatDate, formatTime } from "@common/utilities/formatting";
 	import { formatMuteRemaining, isMuteActive } from "@common/utilities/notification-mute";
 	import type { DatabaseSettings } from "@common/utilities/storage/database";
-	import { ttStorage } from "@common/utils/context";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Popover from "@svelte/components/ui/popover";
 	import BellSimpleSlashIcon from "phosphor-svelte/lib/BellSimpleSlashIcon";

@@ -5,7 +5,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { PHFillTable } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utilities/storage/database";
-import { getUsername } from "@common/utils/functions/torn";
+import { getUsername } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./csv-chain-report.module.css";
 

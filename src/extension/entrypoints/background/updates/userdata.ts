@@ -1,14 +1,14 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import type { FetchOptions } from "@common/utilities/connections/api-fetcher";
+import { ttStorage } from "@common/utilities/context";
 import { setBadge } from "@common/utilities/extension";
 import { applyPlural, capitalizeText, formatTime } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { api, attackHistory, loadDatabase, notifications, settings, setUserdata, userdata } from "@common/utilities/storage/database";
 import type { DatabaseUserdata } from "@common/utilities/storage/database";
 import type { NotificationMap, StoredUserdata } from "@common/utilities/storage/default-database";
-import { ttStorage } from "@common/utils/context";
-import { getNextChainBonus, hasFinishedEducation, LINKS, MAX_MISSIONS } from "@common/utils/functions/torn";
-import { getUTCTodayAtTime, hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
+import { getNextChainBonus, hasFinishedEducation, LINKS, MAX_MISSIONS } from "@common/utilities/torn";
+import { getUTCTodayAtTime, hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
 import { showIconBars } from "@extension/entrypoints/background/updates/icon-bars";
 import type {
 	AttacksResponse,

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { capitalizeText, formatTime } from "@common/utilities/formatting";
 	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database";
-	import { ALL_ICONS } from "@common/utils/functions/torn";
+	import { ALL_ICONS } from "@common/utilities/torn";
 	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";
 	import * as Tooltip from "@svelte/components/ui/tooltip";

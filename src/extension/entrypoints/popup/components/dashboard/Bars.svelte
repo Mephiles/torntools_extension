@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formatTime, toSeconds } from "@common/utilities/formatting";
 	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database";
-	import { getNextChainBonus, LINKS } from "@common/utils/functions/torn";
+	import { getNextChainBonus, LINKS } from "@common/utilities/torn";
 	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import { Card, CardContent } from "@svelte/components/ui/card";
 	import type { FactionOngoingChain, UserBar } from "tornapi-typescript";

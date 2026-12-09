@@ -8,7 +8,7 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { capitalizeText, formatNumber } from "@common/utilities/formatting";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utils/functions/utilities.ts";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import styles from "./oc-weights.module.css";
 

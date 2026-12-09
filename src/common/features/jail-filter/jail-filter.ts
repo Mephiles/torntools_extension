@@ -1,5 +1,6 @@
 import "./jail-filter.css";
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ttStorage } from "@common/utilities/context";
 import { findContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
@@ -13,8 +14,7 @@ import { convertToNumber } from "@common/utilities/formatting";
 import { PHBoldArrowClockwise } from "@common/utilities/icons/phosphor-icons";
 import { filters, quick, settings, userdata } from "@common/utilities/storage/database";
 import type { QuickJail } from "@common/utilities/storage/default-database";
-import { ttStorage } from "@common/utils/context";
-import { extractFactionsFromPage, getPageStatus } from "@common/utils/functions/torn";
+import { extractFactionsFromPage, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

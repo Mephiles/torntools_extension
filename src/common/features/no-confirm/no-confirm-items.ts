@@ -1,6 +1,6 @@
+import { SCRIPT_INJECTOR } from "@common/utilities/context";
 import { executeScript } from "@common/utilities/dom/dom";
 import { settings } from "@common/utilities/storage/database";
-import { SCRIPT_INJECTOR } from "@common/utils/context";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function injectAdjustments() {

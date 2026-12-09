@@ -6,7 +6,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHX } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utilities/storage/database";
-import { getPage, isOwnProfile } from "@common/utils/functions/torn";
+import { getPage, isOwnProfile } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let currentPage: string;

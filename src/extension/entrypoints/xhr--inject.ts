@@ -1,6 +1,6 @@
+import { setRuntimeInformation } from "@common/utilities/context";
+import { DEFAULT_RUNTIME_INFORMATION } from "@common/utilities/context-interfaces";
 import { injectXhrListeners, RequestListenerInjector } from "@common/utilities/dom/injecting/script-injector";
-import { setRuntimeInformation } from "@common/utils/context";
-import { DEFAULT_RUNTIME_INFORMATION } from "@common/utils/functions/context-interfaces";
 
 // noinspection JSUnusedGlobalSymbols
 export default defineUnlistedScript(() => {

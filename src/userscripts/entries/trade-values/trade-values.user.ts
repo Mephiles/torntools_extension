@@ -1,5 +1,5 @@
 import { setupTradePage } from "@common/pages/trade-page";
-import { FEATURE_MANAGER } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import TradeValuesFeature from "@features/trade-values/trade-values";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

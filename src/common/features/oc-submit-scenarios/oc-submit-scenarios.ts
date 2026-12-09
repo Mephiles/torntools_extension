@@ -5,7 +5,7 @@ import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { noop } from "@common/utils/functions/utilities";
+import { noop } from "@common/utilities/utilities";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function initialiseListeners() {

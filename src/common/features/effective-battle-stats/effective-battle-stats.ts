@@ -5,7 +5,7 @@ import { findElement, findElementWithText } from "@common/utilities/dom/find-ele
 import { requireContent } from "@common/utilities/dom/requires";
 import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
+import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function showEffectiveBattleStats() {

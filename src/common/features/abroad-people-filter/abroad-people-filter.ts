@@ -1,4 +1,5 @@
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ttStorage } from "@common/utilities/context";
 import {
 	checkboxesSection,
 	createFilter,
@@ -14,8 +15,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { extractFactionsFromPage, isAbroad, SPECIAL_FILTER_ICONS } from "@common/utils/functions/torn";
+import { extractFactionsFromPage, isAbroad, SPECIAL_FILTER_ICONS } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

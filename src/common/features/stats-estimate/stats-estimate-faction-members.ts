@@ -4,7 +4,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utils/functions/torn";
+import { getPageStatus, getUsername } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { StatsEstimate } from "./stats-estimate";
 

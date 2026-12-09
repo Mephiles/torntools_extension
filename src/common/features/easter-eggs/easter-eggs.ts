@@ -3,7 +3,7 @@ import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { isEventActive, TORN_EVENTS } from "@common/utils/functions/torn";
+import { isEventActive, TORN_EVENTS } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 const EGG_SELECTOR = "#easter-egg-hunt-root [class*='eggContainer__']";

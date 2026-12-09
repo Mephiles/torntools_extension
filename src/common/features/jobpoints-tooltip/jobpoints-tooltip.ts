@@ -3,8 +3,8 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
-import { sleep } from "@common/utils/functions/utilities";
+import { isPageWithSidebar } from "@common/utilities/torn";
+import { sleep } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 async function addJobPointsTooltip() {

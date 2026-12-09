@@ -1,4 +1,4 @@
-import { FEATURE_MANAGER } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { registerExtensionContext } from "@/runtime/extension-context";
 import { scriptManager } from "@/runtime/script-manager";
 

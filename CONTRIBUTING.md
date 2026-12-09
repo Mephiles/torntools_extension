@@ -90,7 +90,7 @@ We have Oxfmt formatting and Oxlint linting to help you follow our coding conven
 - All code should work on as many browsers as possible.
 - Any changes should be added in the `src/extension/assets/changelog.json` file under the first unreleased version.
     - New entries should be added to the end of the correct section, so entries in each section are ordered from first implemented to last.
-    - First contributions should also credit you in `src/common/utils/team.ts`, see [Adding yourself as a contributor](#adding-yourself-as-a-contributor).
+    - First contributions should also credit you in `src/common/utilities/team.ts`, see [Adding yourself as a contributor](#adding-yourself-as-a-contributor).
     - Changes that don't impact the browser extension should not be included in the changelog.
 - Prefer using modular stylesheets for new features.
 - Wherever possible use nested selectors for an easier overview in the stylesheets.
@@ -103,7 +103,7 @@ We have Oxfmt formatting and Oxlint linting to help you follow our coding conven
 
 ## Adding yourself as a contributor
 
-When you make your first contribution, credit yourself in `src/common/utils/team.ts` by adding a single line to the
+When you make your first contribution, credit yourself in `src/common/utilities/team.ts` by adding a single line to the
 `CONTRIBUTORS` map:
 
 ```ts

@@ -1,8 +1,8 @@
 import { elementBuilder } from "@common/utilities/dom/dom";
 import type { BaseElement } from "@common/utilities/dom/elements/base-element";
 import { PHFillCaretDown, PHFillCaretUp } from "@common/utilities/icons/phosphor-icons";
-import { getTypedKeyOf, groupBy, noop } from "@common/utils/functions/utilities";
-import type { TypedKeyOf } from "@common/utils/functions/utilities";
+import { getTypedKeyOf, groupBy, noop } from "@common/utilities/utilities";
+import type { TypedKeyOf } from "@common/utilities/utilities";
 import styles from "@common/utilities/dom/components/table/table.module.css";
 
 const COLUMN_SORT_DIRECTION = {

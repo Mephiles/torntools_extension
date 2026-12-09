@@ -13,7 +13,7 @@ import {
 } from "@common/utilities/storage/idb-cache";
 import { bumpNotesVersion, FALLBACK_NOTES_KEY, getNotes, NOTES_VERSION_KEY, removeNotes, setNotes as idbSetNotes } from "@common/utilities/storage/idb-notes";
 import { TornToolsStorage } from "@common/utilities/storage/storage";
-import { SCRIPT_TYPE } from "@common/utils/functions/utilities";
+import { SCRIPT_TYPE } from "@common/utilities/utilities";
 import { browser } from "wxt/browser";
 import { getRemoteLoggingState } from "@/runtime/remote-logging-state";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";

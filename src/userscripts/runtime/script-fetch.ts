@@ -1,11 +1,11 @@
 import { checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
+import { ttStorage } from "@common/utilities/context";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { api } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context.ts";
-import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
-import { noop } from "@common/utils/functions/utilities.ts";
+import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
+import { noop } from "@common/utilities/utilities";
 import { isPDA } from "@userscripts/utils/script-utils";
 import styles from "./script-fetch.module.css";
 

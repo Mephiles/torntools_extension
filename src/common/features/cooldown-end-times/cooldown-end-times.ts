@@ -3,7 +3,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatDate, formatTime, textToTime } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 const REQUIRED_TOOLTIP_TITLES = [

@@ -5,8 +5,8 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { getUserDetails, isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
-import { getTimeUntilNextJobUpdate } from "@common/utils/functions/utilities";
+import { getUserDetails, isPageWithSidebar, LINKS } from "@common/utilities/torn";
+import { getTimeUntilNextJobUpdate } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { CompanyEmployeesResponse, UserCompany } from "tornapi-typescript";
 

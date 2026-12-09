@@ -7,8 +7,8 @@ import { capitalizeText } from "@common/utilities/formatting";
 import { PHFillStethoscope } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 let observer: MutationObserver;

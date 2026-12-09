@@ -6,8 +6,8 @@ import { countdownTimers } from "@common/utilities/dom/timers";
 import { formatTime } from "@common/utilities/formatting";
 import type { FormatTimeOptions } from "@common/utilities/formatting";
 import { factiondata, settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { isPageWithSidebar, LINKS } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 async function showTimer() {

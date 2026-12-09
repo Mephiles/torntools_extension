@@ -2,9 +2,9 @@ import type { TornInternalBazaarItems } from "@common/pages/bazaar-page.ts";
 import type { CRIMES2 } from "@common/pages/crimes2-page";
 import type { PropertiesRoute } from "@common/pages/properties-page";
 import type { AbroadItem } from "@common/pages/travel-abroad-page";
-import { EVENT_HANDLER } from "@common/utils/context";
-import type { TravelCountry, TravelType } from "@common/utils/functions/torn.ts";
-import { isTabFocused } from "@common/utils/functions/utilities";
+import { EVENT_HANDLER } from "@common/utilities/context";
+import type { TravelCountry, TravelType } from "@common/utilities/torn";
+import { isTabFocused } from "@common/utilities/utilities";
 import type { UserPersonalStatsFull } from "tornapi-typescript";
 
 export enum EVENT_CHANNELS {

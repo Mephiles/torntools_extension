@@ -1,6 +1,6 @@
 import "./textbox.css";
 import { elementBuilder } from "@common/utilities/dom/dom";
-import { getUUID } from "@common/utils/functions/utilities";
+import { getUUID } from "@common/utilities/utilities";
 
 interface TextboxOptions {
 	description: string | { before?: string; after?: string } | null;

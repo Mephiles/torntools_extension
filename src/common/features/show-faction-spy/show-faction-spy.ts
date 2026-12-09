@@ -10,7 +10,7 @@ import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 interface FactionSpyData {

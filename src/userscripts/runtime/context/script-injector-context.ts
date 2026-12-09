@@ -1,6 +1,6 @@
+import { setScriptInjector } from "@common/utilities/context";
 import { injectFetchListeners, injectXhrListeners, RequestListenerInjector } from "@common/utilities/dom/injecting/script-injector";
 import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
-import { setScriptInjector } from "@common/utils/context";
 import { injectCityItemsMapListeners } from "@features/city-items/city-items-map";
 import { injectEfficientRehabListeners } from "@features/efficient-rehab/efficient-rehab-listeners";
 

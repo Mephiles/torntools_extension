@@ -1,5 +1,5 @@
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { FEATURE_MANAGER } from "@common/utilities/context";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import CooldownEndTimesFeature from "@features/cooldown-end-times/cooldown-end-times.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

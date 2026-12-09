@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { ttStorage } from "@common/utilities/context";
 	import { applyPlural, dropDecimals, formatNumber } from "@common/utilities/formatting";
 	import type { DatabaseSettings, DatabaseStockdata, DatabaseUserdata } from "@common/utilities/storage/database";
-	import { ttStorage } from "@common/utils/context";
-	import { getCostToNextStockBlock, getStockBoughtPrice } from "@common/utils/functions/torn";
+	import { getCostToNextStockBlock, getStockBoughtPrice } from "@common/utilities/torn";
 	import BenefitInformation from "@extension/entrypoints/popup/components/stocks/BenefitInformation.svelte";
 	import StockSection from "@extension/entrypoints/popup/components/stocks/StockSection.svelte";
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";

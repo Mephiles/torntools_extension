@@ -11,6 +11,7 @@ import type {
 	FactionV1TemporaryResponse,
 	FactionV1WeaponsResponse,
 } from "@common/utilities/connections/torn-api/api-v1.types";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
@@ -19,8 +20,7 @@ import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings, torndata, userdata } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { FactionBalanceResponse, FactionBasicResponse } from "tornapi-typescript";
 

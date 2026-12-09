@@ -4,7 +4,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getPage, getPageStatus } from "@common/utils/functions/torn";
+import { getPage, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 const page = getPage();

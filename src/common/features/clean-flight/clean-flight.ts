@@ -1,6 +1,6 @@
 import { findElement } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isFlying } from "@common/utils/functions/torn";
+import { getPageStatus, isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./clean-flight.module.css";
 

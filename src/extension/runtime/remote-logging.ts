@@ -1,4 +1,5 @@
 import { getDeviceInfo } from "@common/utilities/compatibility/device";
+import { RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context";
 import { setLogSink } from "@common/utilities/logging/logger";
 import type { LogSinkEvent } from "@common/utilities/logging/logger";
 import { REMOTE_LOGGING_DSN, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging";
@@ -7,7 +8,6 @@ import type { SerializedLogEntry } from "@common/utilities/logging/remote-loggin
 import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "@common/utilities/logging/remote-logging-transport";
 import type { RemoteLogEnvironment } from "@common/utilities/logging/remote-logging-transport";
 import { api } from "@common/utilities/storage/database";
-import { RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 import { getRemoteLoggingState } from "./remote-logging-state";
 

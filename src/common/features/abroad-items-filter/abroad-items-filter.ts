@@ -1,4 +1,5 @@
 import { markTravelTableColumns } from "@common/pages/travel-abroad-page";
+import { FEATURE_MANAGER, RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context";
 import { checkboxesSection, checkboxSection, createFilter, selectorExemption } from "@common/utilities/dom/filters";
 import type { FilterController } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
@@ -6,8 +7,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
-import { getPageStatus, isAbroad, TAX_RATES } from "@common/utils/functions/torn";
+import { getPageStatus, isAbroad, TAX_RATES } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import TravelItemProfitsFeature from "@features/travel-item-profits/travel-item-profits";
 import travelItemProfitsStyles from "@features/travel-item-profits/travel-item-profits.module.css";

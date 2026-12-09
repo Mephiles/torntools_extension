@@ -1,7 +1,7 @@
 import { findElement } from "@common/utilities/dom/find-elements";
 import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { toRecord } from "@common/utils/functions/utilities";
+import { getPageStatus } from "@common/utilities/torn";
+import { toRecord } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import { mount, unmount } from "svelte";
 import BattleStatInfo from "./battle-stat-info.svelte";

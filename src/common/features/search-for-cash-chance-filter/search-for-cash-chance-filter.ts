@@ -1,11 +1,11 @@
 import { CRIMES2 } from "@common/pages/crimes2-page";
+import { ttStorage } from "@common/utilities/context";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers";
 import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
 import { Feature } from "@features/feature";
 import { parseChance, shouldDisable } from "./chance-rules";
 import styles from "./search-for-cash-chance-filter.module.css";

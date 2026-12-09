@@ -1,5 +1,5 @@
 import { settings } from "@common/utilities/storage/database";
-import { isAbroad } from "@common/utils/functions/torn";
+import { isAbroad } from "@common/utilities/torn";
 import { DisabledUntilNoticeFeature } from "@features/feature";
 
 export default class NoConfirmAbroadBuyFeature extends DisabledUntilNoticeFeature {

@@ -1,4 +1,5 @@
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ttStorage } from "@common/utilities/context";
 import { createFilter, presetSection, sliderSection } from "@common/utilities/dom/filters";
 import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
@@ -6,9 +7,8 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { objectsEquals } from "@common/utils/functions/utilities.ts";
+import { getPageStatus } from "@common/utilities/torn";
+import { objectsEquals } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

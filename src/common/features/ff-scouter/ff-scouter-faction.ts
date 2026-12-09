@@ -6,7 +6,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utils/functions/torn";
+import { getPageStatus, getUsername } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import type { ScouterResult, ScouterService } from "@features/ff-scouter/ff-scouter";
 import { contrastFFColor, ffColor, scouterService } from "@features/ff-scouter/ff-scouter";

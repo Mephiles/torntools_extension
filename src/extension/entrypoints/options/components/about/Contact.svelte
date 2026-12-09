@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TORNTOOLS_FORUM_POST, TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
+	import { TORNTOOLS_FORUM_POST, TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
 	import { Kbd, KbdGroup } from "@svelte/components/ui/kbd";
 	import { Separator } from "@svelte/components/ui/separator";
 	import { browser } from "wxt/browser";

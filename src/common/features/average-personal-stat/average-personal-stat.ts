@@ -3,7 +3,7 @@ import { findAllElements } from "@common/utilities/dom/find-elements";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 import styles from "./average-personal-stat.module.css";
 

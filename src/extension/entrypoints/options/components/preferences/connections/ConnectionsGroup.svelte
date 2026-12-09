@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ENABLE_PLAYGROUND_TORNTOOLS } from "@common/utils/feature-toggles";
+	import { ENABLE_PLAYGROUND_TORNTOOLS } from "@common/utilities/feature-toggles";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";
 	import ExternalServiceCard from "./ExternalServiceCard.svelte";

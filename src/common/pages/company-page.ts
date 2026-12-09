@@ -6,7 +6,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { ttCache } from "@common/utilities/storage/cache";
 import { userdata } from "@common/utilities/storage/database";
-import { isIntNumber, TO_MILLIS } from "@common/utils/functions/utilities";
+import { isIntNumber, TO_MILLIS } from "@common/utilities/utilities";
 
 export const isOwnCompany = location.pathname === "/companies.php";
 

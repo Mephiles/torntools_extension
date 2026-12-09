@@ -9,7 +9,7 @@ import {
 } from "@common/utilities/dom/selectors/chat-selectors";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utils/functions/torn";
+import { REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseAutocomplete() {

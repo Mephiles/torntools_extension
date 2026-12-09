@@ -1,7 +1,7 @@
 import { setupItemMarketPage } from "@common/pages/itemmarket-page.ts";
 import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page.ts";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { getPage, isAbroad } from "@common/utils/functions/torn.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context";
+import { getPage, isAbroad } from "@common/utilities/torn";
 import BazaarFillMaxFeature from "@features/fill-max/bazaar-fill-max.ts";
 import ItemMarketFillMaxFeature from "@features/fill-max/item-market-fill-max.ts";
 import ShopsFillMaxFeature from "@features/fill-max/shops-fill-max.ts";

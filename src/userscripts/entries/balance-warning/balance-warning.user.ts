@@ -1,5 +1,5 @@
 import { setupFactionsPage } from "@common/pages/factions-page";
-import { FEATURE_MANAGER } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import BalanceWarningFeature from "@features/balance-warning/balance-warning";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

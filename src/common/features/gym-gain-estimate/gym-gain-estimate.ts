@@ -4,7 +4,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings, torndata, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, getUserBar } from "@common/utils/functions/torn";
+import { getPageStatus, getUserBar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation";
 import styles from "./gym-gain-estimate.module.css";

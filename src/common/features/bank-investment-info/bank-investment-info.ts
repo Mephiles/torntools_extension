@@ -9,8 +9,8 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber, roundNearest } from "@common/utilities/formatting";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, millisToNewDay } from "@common/utils/functions/torn";
-import { noop } from "@common/utils/functions/utilities.ts";
+import { getPageStatus, millisToNewDay } from "@common/utilities/torn";
+import { noop } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { TornBank, TornBankResponse } from "tornapi-typescript";
 

@@ -6,7 +6,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatDate, formatTime } from "@common/utilities/formatting";
 import { factiondata, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {

@@ -1,11 +1,11 @@
 import { BACKUP_CALENDAR_2026 } from "@common/constants/fallback/backup-calendar.ts";
 import { setupItemPage } from "@common/pages/item-page";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { ttCache } from "@common/utilities/storage/cache";
 import { setTorndata, setUserdata, torndata, userdata } from "@common/utilities/storage/database";
 import type { DatabaseTorndata } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import AlcoholNerveFeature from "@features/alcohol-nerve/alcohol-nerve";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

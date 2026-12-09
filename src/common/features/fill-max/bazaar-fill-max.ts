@@ -2,7 +2,7 @@ import { elementBuilder, mobile, tabletVertical } from "@common/utilities/dom/do
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { getMoneyOnHand, getPageStatus } from "@common/utils/functions/torn";
+import { getMoneyOnHand, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./fill-max.module.css";
 

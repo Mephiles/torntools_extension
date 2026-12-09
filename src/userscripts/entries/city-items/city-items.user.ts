@@ -1,5 +1,5 @@
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { logger } from "@common/utilities/logging/logger";
-import { FEATURE_MANAGER } from "@common/utils/context";
 import CityItemsFeature from "@features/city-items/city-items";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

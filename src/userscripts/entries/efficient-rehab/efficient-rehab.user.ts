@@ -1,9 +1,9 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { FEATURE_MANAGER, ttStorage } from "@common/utilities/context";
 import { ttCache } from "@common/utilities/storage/cache";
 import { setUserdata, userdata } from "@common/utilities/storage/database";
 import type { DatabaseUserdata } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER, ttStorage } from "@common/utils/context";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import EfficientRehabFeature from "@features/efficient-rehab/efficient-rehab";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

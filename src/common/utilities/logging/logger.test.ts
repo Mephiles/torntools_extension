@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, mock, spyOn } from "bun:test";
-import { noop } from "@common/utils/functions/utilities.ts";
+import { noop } from "@common/utilities/utilities";
 import { getLogLevel, isLogLevel, logger, setLogLevel, setLogSink } from "./logger";
 import type { LogSinkEvent } from "./logger";
 

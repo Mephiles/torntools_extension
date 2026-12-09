@@ -18,7 +18,7 @@ import {
 	version,
 } from "@common/utilities/storage/database";
 import { CustomTornToolsError } from "@common/utilities/torntools-errors";
-import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utils/functions/utilities";
+import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utilities/utilities";
 import { SOURCE_SERVICE } from "@extension/services/proxy-services";
 import "./extension-feature-manager.css";
 import { ExecutionTiming } from "@features/feature";

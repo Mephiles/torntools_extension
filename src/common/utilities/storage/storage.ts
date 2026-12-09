@@ -1,7 +1,7 @@
 import type { CacheEntry } from "@common/utilities/storage/cache";
 import type { Database, DatabaseKey, RecursivePartial, Writable } from "@common/utilities/storage/database";
 import { DEFAULT_STORAGE } from "@common/utilities/storage/default-database";
-import { noop } from "@common/utils/functions/utilities";
+import { noop } from "@common/utilities/utilities";
 
 type ChangeFunction<K extends DatabaseKey> = (database: Database[K]) => void;
 

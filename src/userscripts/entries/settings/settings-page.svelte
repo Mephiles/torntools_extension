@@ -4,7 +4,7 @@
 	import type { DatabaseApi, DatabaseSettings } from "@common/utilities/storage/database";
 	import { getPreferenceValue } from "@common/utilities/storage/preference-storage";
 	import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
 	import type { RegisteredScript, SettingControlType, SettingsManifestEntry } from "@userscripts/settings/settings-manifest";
 	import { buildSettingsLayout } from "@userscripts/settings/settings-sections";
 	import {

@@ -3,8 +3,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import type { UserActivityStatus } from "@common/utils/functions/torn";
-import { getUserActivity } from "@common/utils/functions/torn";
+import type { UserActivityStatus } from "@common/utilities/torn";
+import { getUserActivity } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./faction-war-online-counts.module.css";
 

@@ -1,14 +1,14 @@
 import "./opened-supply-pack-value.css";
 import { isUseItem } from "@common/pages/item-page";
 import type { TornInternalUseItemSuccess } from "@common/pages/item-page";
+import { FEATURE_MANAGER, ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber, formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER, ITEM_RESOLVER } from "@common/utils/context";
-import { sleep, TO_MILLIS } from "@common/utils/functions/utilities";
+import { sleep, TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 const SUPPLY_PACK_ITEMS = [

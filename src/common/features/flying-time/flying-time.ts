@@ -5,7 +5,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatDate, formatTime } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
+import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function initialise() {

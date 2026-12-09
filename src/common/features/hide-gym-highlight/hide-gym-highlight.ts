@@ -1,6 +1,6 @@
 import "./hide-gym-highlight.css";
 import { settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function hideGymHighlight() {

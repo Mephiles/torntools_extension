@@ -1,5 +1,5 @@
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { checkDevice } from "@common/utilities/dom/dom";
-import { FEATURE_MANAGER } from "@common/utils/context";
 import BarLinksFeature from "@features/bar-links/bar-links.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

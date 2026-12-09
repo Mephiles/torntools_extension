@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { toClipboard } from "@common/utils/functions/utilities";
+	import { toClipboard } from "@common/utilities/utilities";
 	import { Textarea } from "@svelte/components/ui/textarea";
 	import { toast } from "svelte-sonner";
 	import { getExportData, importExportData, parseImportText } from "../export-data";

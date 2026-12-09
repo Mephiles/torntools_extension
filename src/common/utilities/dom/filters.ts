@@ -19,8 +19,8 @@ import { PHFillFunnel, PHFillFunnelX } from "@common/utilities/icons/phosphor-ic
 import { logger } from "@common/utilities/logging/logger";
 import { userdata } from "@common/utilities/storage/database";
 import type { WeaponBonusFilter } from "@common/utilities/storage/default-database";
-import { getUserActivity, RANK_TRIGGERS, WEAPON_BONUSES } from "@common/utils/functions/torn";
-import { getUUID } from "@common/utils/functions/utilities";
+import { getUserActivity, RANK_TRIGGERS, WEAPON_BONUSES } from "@common/utilities/torn";
+import { getUUID } from "@common/utilities/utilities";
 
 export type SpecialFilterValue = "both" | "yes" | "no" | "none";
 

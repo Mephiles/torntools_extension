@@ -1,11 +1,11 @@
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireItemsLoaded } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { getPageStatus, isInfiniteUsageItem } from "@common/utils/functions/torn";
+import { getPageStatus, isInfiniteUsageItem } from "@common/utilities/torn";
 
 interface ActionItem {
 	item: string;

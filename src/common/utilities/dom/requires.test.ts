@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { noop } from "@common/utils/functions/utilities";
+import { noop } from "@common/utilities/utilities";
 import { requireCondition } from "./requires";
 
 const FIREFOX_UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0";

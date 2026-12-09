@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
 	import { loadDatabase } from "@common/utilities/storage/database";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn.ts";
-	import { sleep, TO_MILLIS } from "@common/utils/functions/utilities";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
+	import { sleep, TO_MILLIS } from "@common/utilities/utilities";
 	import { Button } from "@svelte/components/ui/button";
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";
 	import { Input } from "@svelte/components/ui/input";

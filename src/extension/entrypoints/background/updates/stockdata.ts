@@ -1,8 +1,8 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { ttStorage } from "@common/utilities/context";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings, stockdata } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { LINKS } from "@common/utils/functions/torn";
+import { LINKS } from "@common/utilities/torn";
 import type { TornStocksResponse } from "tornapi-typescript";
 import { dispatchNotification } from "../notifications";
 

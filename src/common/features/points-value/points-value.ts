@@ -6,7 +6,7 @@ import { requireSidebar } from "@common/utilities/dom/requires";
 import { convertToNumber, formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings, torndata } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function setTitleAttributes() {

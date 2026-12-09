@@ -5,7 +5,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isOwnProfile } from "@common/utils/functions/torn";
+import { getPageStatus, isOwnProfile } from "@common/utilities/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 import styles from "./disable-ally-attacks.module.css";
 

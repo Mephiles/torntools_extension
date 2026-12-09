@@ -5,7 +5,7 @@ import { executePriorityServices, PriorityService } from "@common/utilities/prio
 import type { ServiceError } from "@common/utilities/priority-services";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 
 export interface SpyResult {
 	defense: number;

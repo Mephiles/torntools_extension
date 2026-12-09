@@ -1,5 +1,6 @@
 import "./enemy-filter.css";
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ttStorage } from "@common/utilities/context";
 import { isElement } from "@common/utilities/dom/dom";
 import { createFilter, presetSection, sliderSection } from "@common/utilities/dom/filters";
 import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
@@ -8,8 +9,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

@@ -9,8 +9,8 @@ import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { getUserDetails } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { getUserDetails } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { DisabledUntilNoticeFeature, ExecutionTiming } from "@features/feature";
 
 interface BazaarFetchItem {

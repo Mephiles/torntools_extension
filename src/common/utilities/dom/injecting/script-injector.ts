@@ -1,6 +1,6 @@
+import { RUNTIME_INFORMATION } from "@common/utilities/context";
 import { capitalizeText } from "@common/utilities/formatting";
-import { RUNTIME_INFORMATION } from "@common/utils/context";
-import { isIntNumber } from "@common/utils/functions/utilities";
+import { isIntNumber } from "@common/utilities/utilities";
 
 export interface ScriptInjector {
 	injectFetch(): void;

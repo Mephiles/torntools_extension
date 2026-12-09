@@ -4,7 +4,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { applyPlural, convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { calculateDatePeriod, TO_MILLIS } from "@common/utils/functions/utilities";
+import { calculateDatePeriod, TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 async function addWords() {

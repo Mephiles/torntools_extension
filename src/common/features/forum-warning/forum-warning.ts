@@ -2,7 +2,7 @@ import "./forum-warning.css";
 import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
-import { getPageStatus, TORNTOOLS_FORUM_POST } from "@common/utils/functions/torn";
+import { getPageStatus, TORNTOOLS_FORUM_POST } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let observer: MutationObserver | null = null;

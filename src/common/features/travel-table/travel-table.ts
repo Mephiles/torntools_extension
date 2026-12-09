@@ -1,5 +1,6 @@
 import { hasAPIData } from "@common/utilities/connections/api";
 import "./travel-table.css";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { createContainer, findContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, mobile, resortTable, sortTable } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
@@ -9,10 +10,9 @@ import { convertToNumber, dropDecimals, formatNumber, formatTime } from "@common
 import { PHFillAirplane, PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
 import { filters, settings, userdata } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { createTTTopLinks, getPage, isAbroad, isCaptcha, isFlying, TAX_RATES } from "@common/utils/functions/torn";
-import type { TravelCountry, TravelType } from "@common/utils/functions/torn";
-import { toCorrectType } from "@common/utils/functions/utilities";
+import { createTTTopLinks, getPage, isAbroad, isCaptcha, isFlying, TAX_RATES } from "@common/utilities/torn";
+import type { TravelCountry, TravelType } from "@common/utilities/torn";
+import { toCorrectType } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import { fetchTravelData } from "@features/travel-table/travel-data-fetcher";
 import type { TravelData } from "@features/travel-table/travel-data-fetcher";

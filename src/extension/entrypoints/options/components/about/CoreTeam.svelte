@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CORE_TEAM } from "@common/utils/team";
+	import { CORE_TEAM } from "@common/utilities/team";
 	import TeamList from "./TeamList.svelte";
 
 	const activeMembers = CORE_TEAM.filter((member) => !member.inactive);

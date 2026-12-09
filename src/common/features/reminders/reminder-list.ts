@@ -1,7 +1,7 @@
 import { hasCompanyAPIAccess } from "@common/utilities/connections/api";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { api, companydata, settings, userdata } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context.ts";
-import { hasFinishedEducation, LINKS } from "@common/utils/functions/torn";
+import { hasFinishedEducation, LINKS } from "@common/utilities/torn";
 
 export interface Reminder {
 	name: string;

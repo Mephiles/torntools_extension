@@ -1,3 +1,4 @@
+import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utilities/context";
 import { checkDevice, elementBuilder, getSearchParameters, isElement, isHTMLElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded, requireCondition, requireContent } from "@common/utilities/dom/requires";
@@ -13,9 +14,8 @@ import { updateTimers } from "@common/utilities/dom/timers";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { loadDatabase, settings, storageListeners } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utils/context";
-import { getPage } from "@common/utils/functions/torn";
-import { noop } from "@common/utils/functions/utilities.ts";
+import { getPage } from "@common/utilities/torn";
+import { noop } from "@common/utilities/utilities";
 
 export function handleDeviceSizeClasses() {
 	checkDevice().then(({ mobile, tablet }) => {

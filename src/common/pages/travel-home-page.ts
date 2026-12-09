@@ -1,8 +1,8 @@
 import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { textToTime } from "@common/utilities/formatting";
-import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
-import type { TravelCountry, TravelType } from "@common/utils/functions/torn";
+import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
+import type { TravelCountry, TravelType } from "@common/utilities/torn";
 
 export async function setupTravelHomePage() {
 	await requireDOMContentLoaded();

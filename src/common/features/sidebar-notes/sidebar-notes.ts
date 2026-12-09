@@ -1,11 +1,11 @@
 import "./sidebar-notes.css";
+import { ttStorage } from "@common/utilities/context";
 import { createContainer } from "@common/utilities/dom/containers";
 import { checkDevice, elementBuilder, findParent, isHTMLElement } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { notes, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function showNotes() {

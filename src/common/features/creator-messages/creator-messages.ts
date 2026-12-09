@@ -1,9 +1,9 @@
 import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { noop } from "@common/utils/functions/utilities.ts";
-import { CORE_TEAM } from "@common/utils/team";
+import { CORE_TEAM } from "@common/utilities/team";
+import { getPageStatus } from "@common/utilities/torn";
+import { noop } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import styles from "./creator-messages.module.css";
 

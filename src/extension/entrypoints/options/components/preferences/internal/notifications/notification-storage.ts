@@ -1,5 +1,5 @@
+import { ttStorage } from "@common/utilities/context";
 import type { DatabaseSettings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
 
 export type NotificationSettings = DatabaseSettings["notifications"];
 export type NotificationTypes = NotificationSettings["types"];

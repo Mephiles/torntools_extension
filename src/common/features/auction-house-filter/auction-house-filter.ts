@@ -1,3 +1,4 @@
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { createFilter, createWeaponBonusSection, selectSection, textSection } from "@common/utilities/dom/filters";
 import type { FilterController, FilterSectionDef } from "@common/utilities/dom/filters";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
@@ -6,8 +7,7 @@ import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@commo
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
 import type { WeaponBonusFilter } from "@common/utilities/storage/default-database";
-import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { ARMOR_SETS, ITEM_TYPES } from "@common/utils/functions/torn";
+import { ARMOR_SETS, ITEM_TYPES } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

@@ -8,7 +8,7 @@ import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events"
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utilities/storage/cache";
 import { userdata } from "@common/utilities/storage/database";
-import { isIntNumber, noop, TO_MILLIS } from "@common/utils/functions/utilities";
+import { isIntNumber, noop, TO_MILLIS } from "@common/utilities/utilities";
 import type { UserFactionResponse } from "tornapi-typescript";
 
 export const isInternalFaction = getSearchParameters().get("step") === "your";

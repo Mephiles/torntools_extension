@@ -2,9 +2,6 @@ import { usingFirefox } from "@common/utilities/compatibility/browser";
 import { hasAPIData } from "@common/utilities/connections/api";
 import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
 import type { FullItem, ItemResolver, StaticItem } from "@common/utilities/connections/torn-api/items.types";
-import { executeScript } from "@common/utilities/dom/dom";
-import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
-import { torndata } from "@common/utilities/storage/database";
 import {
 	setDataFetcher,
 	setEventHandler,
@@ -16,10 +13,13 @@ import {
 	setScriptInjector,
 	setStaticItemResolver,
 	setTTStorage,
-} from "@common/utils/context";
-import type { DataFetcher, FetchResponse, OffloadService } from "@common/utils/context";
-import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utils/functions/context-interfaces";
-import { SCRIPT_TYPE } from "@common/utils/functions/utilities";
+} from "@common/utilities/context";
+import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context";
+import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utilities/context-interfaces";
+import { executeScript } from "@common/utilities/dom/dom";
+import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
+import { torndata } from "@common/utilities/storage/database";
+import { SCRIPT_TYPE } from "@common/utilities/utilities";
 import { browser } from "wxt/browser";
 import { ExtensionEventHandler } from "@/runtime/extension-event-handler";
 import { ExtensionFeatureManager } from "@/runtime/extension-feature-manager";

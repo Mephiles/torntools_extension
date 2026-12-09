@@ -5,7 +5,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings, stockdata, userdata } from "@common/utilities/storage/database";
-import { getCostToNextStockBlock, getPageStatus } from "@common/utils/functions/torn";
+import { getCostToNextStockBlock, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function showCostToNext() {

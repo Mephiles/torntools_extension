@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatNumber } from "@common/utilities/formatting";
-	import { isDividendStock } from "@common/utils/functions/torn";
+	import { isDividendStock } from "@common/utilities/torn";
 	import RoiTable from "@extension/entrypoints/popup/components/stocks/RoiTable.svelte";
 	import type { TornStock, UserStock } from "tornapi-typescript";
 

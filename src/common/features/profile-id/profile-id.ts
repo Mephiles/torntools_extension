@@ -1,8 +1,8 @@
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { toClipboard } from "@common/utils/functions/utilities";
+import { getPageStatus } from "@common/utilities/torn";
+import { toClipboard } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 async function addID() {

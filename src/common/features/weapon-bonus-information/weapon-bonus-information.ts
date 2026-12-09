@@ -5,7 +5,7 @@ import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { PHFillInfo } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 interface Bonus {

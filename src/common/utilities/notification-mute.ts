@@ -1,5 +1,5 @@
 import { formatTime } from "@common/utilities/formatting";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 
 export type MuteUnit = "hours" | "minutes";
 

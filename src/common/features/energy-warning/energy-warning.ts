@@ -4,7 +4,7 @@ import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { getItemEnergy, getPage, getPageStatus, getUserBar } from "@common/utils/functions/torn";
+import { getItemEnergy, getPage, getPageStatus, getUserBar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseListener() {

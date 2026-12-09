@@ -5,7 +5,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber, dropDecimals } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utils/functions/torn";
+import { getPageStatus, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./company-stock-fill.module.css";
 

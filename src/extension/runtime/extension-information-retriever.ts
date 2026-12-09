@@ -1,6 +1,6 @@
 import { executeScript } from "@common/utilities/dom/dom";
 import type { InformationRetriever, StatusIcons } from "@common/utilities/dom/injecting/torn-injected";
-import { contextSafeCustomEvent } from "@common/utils/functions/utilities";
+import { contextSafeCustomEvent } from "@common/utilities/utilities";
 import { browser } from "wxt/browser";
 
 interface InformationRequest {

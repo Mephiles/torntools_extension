@@ -2,7 +2,7 @@ import "./highlight-energy-refill.css";
 import { hasAPIData } from "@common/utilities/connections/api";
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 function applyStyle() {

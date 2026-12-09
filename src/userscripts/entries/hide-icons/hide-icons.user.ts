@@ -1,6 +1,6 @@
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER } from "@common/utils/context";
 import HideIconsFeature from "@features/hide-icons/hide-icons.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

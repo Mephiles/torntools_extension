@@ -1,3 +1,4 @@
+import { setTTStorage } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElementOptionally } from "@common/utilities/dom/requires";
@@ -5,7 +6,6 @@ import { ttCache } from "@common/utilities/storage/cache";
 import { loadDatabase, setFilters } from "@common/utilities/storage/database";
 import type { DatabaseFilters } from "@common/utilities/storage/database";
 import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
-import { setTTStorage } from "@common/utils/context";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
 import { PDAScriptStorage, SharedSettingsScriptStorage, TTScriptStorage } from "@userscripts/runtime/script-storage";

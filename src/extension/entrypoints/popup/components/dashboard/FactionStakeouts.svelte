@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { ttStorage } from "@common/utilities/context";
 	import type { DatabaseFactionStakeouts, DatabaseSettings } from "@common/utilities/storage/database";
-	import { ttStorage } from "@common/utils/context";
 	import { factionStakeoutsStore, settingsStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import { Badge } from "@svelte/components/ui/badge";
 	import { Button } from "@svelte/components/ui/button";

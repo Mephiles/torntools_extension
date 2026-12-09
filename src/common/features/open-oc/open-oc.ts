@@ -2,7 +2,7 @@ import { isInternalFaction } from "@common/pages/factions-page";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {

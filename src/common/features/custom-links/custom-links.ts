@@ -3,7 +3,7 @@ import { elementBuilder, findParent, hasSidebar } from "@common/utilities/dom/do
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { ALL_AREAS, CUSTOM_LINKS_PRESET, getSidebarArea, isPageWithSidebar } from "@common/utils/functions/torn";
+import { ALL_AREAS, CUSTOM_LINKS_PRESET, getSidebarArea, isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import "./custom-links.css";
 

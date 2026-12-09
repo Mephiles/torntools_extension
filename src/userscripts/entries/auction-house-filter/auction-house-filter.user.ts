@@ -1,5 +1,5 @@
 import { setupAuctionHousePage } from "@common/pages/auction-house-page";
-import { FEATURE_MANAGER } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import AuctionHouseFilterFeature from "@features/auction-house-filter/auction-house-filter";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

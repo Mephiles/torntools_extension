@@ -1,10 +1,10 @@
 import { setupTravelHomePage } from "@common/pages/travel-home-page";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { ttCache } from "@common/utilities/storage/cache";
 import { setTorndata, setUserdata, torndata, userdata } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { isAbroad, isFlying } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { isAbroad, isFlying } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import TravelCooldownsFeature from "@features/travel-cooldowns/travel-cooldowns";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

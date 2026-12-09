@@ -4,8 +4,8 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
 import { PHX } from "@common/utilities/icons/phosphor-icons";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isOwnProfile } from "@common/utils/functions/torn";
-import { isIntNumber } from "@common/utils/functions/utilities";
+import { getPageStatus, isOwnProfile } from "@common/utilities/torn";
+import { isIntNumber } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import styles from "./disable-ally-attacks.module.css";
 

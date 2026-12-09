@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { CONTRIBUTORS, CORE_TEAM, getContributor } from "@common/utils/team";
+import { CONTRIBUTORS, CORE_TEAM, getContributor } from "@common/utilities/team";
 import changelog from "@/assets/changelog.json";
 
 describe("team", () => {

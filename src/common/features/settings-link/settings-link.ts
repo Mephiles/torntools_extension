@@ -5,7 +5,7 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHBoldArrowBendUpLeft } from "@common/utilities/icons/phosphor-icons";
 import { torntools } from "@common/utilities/icons/torntools";
 import { settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
+import { isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./settings-link.module.css";
 

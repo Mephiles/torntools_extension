@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utils/context";
+	import { ttStorage } from "@common/utilities/context";
 	import { stakeoutsStore } from "@extension/entrypoints/targets/stores/database-store.svelte";
 	import { columns } from "./columns";
 	import type { BooleanAlertKey, NumberAlertKey, StakeoutRow } from "./columns";

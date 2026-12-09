@@ -5,8 +5,8 @@ import { findAllElements } from "@common/utilities/dom/find-elements";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { RANK_TRIGGERS, RANKS } from "@common/utils/functions/torn";
-import { sleep, TO_MILLIS, noop } from "@common/utils/functions/utilities";
+import { RANK_TRIGGERS, RANKS } from "@common/utilities/torn";
+import { sleep, TO_MILLIS, noop } from "@common/utilities/utilities";
 import type { UserPersonalStatsPopular, UserProfileResponse } from "tornapi-typescript";
 
 const ESTIMATE_INSTANCES: { [name: string]: StatsEstimate } = {};

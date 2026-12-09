@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getMaxMuteAmount, parseMuteDuration } from "@common/utilities/notification-mute";
 	import type { MuteUnit } from "@common/utilities/notification-mute";
-	import { TO_MILLIS } from "@common/utils/functions/utilities";
+	import { TO_MILLIS } from "@common/utilities/utilities";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import * as Select from "@svelte/components/ui/select";

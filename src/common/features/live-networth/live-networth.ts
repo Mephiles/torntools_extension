@@ -6,7 +6,7 @@ import { findElement, findElementWithText } from "@common/utilities/dom/find-ele
 import { requireContent } from "@common/utilities/dom/requires";
 import { formatNumber, formatTime } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, isFlying } from "@common/utils/functions/torn";
+import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import type { UserNetworthResponse, UserPersonalStatsFull } from "tornapi-typescript";
 

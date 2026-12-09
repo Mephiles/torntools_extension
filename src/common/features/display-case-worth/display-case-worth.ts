@@ -8,7 +8,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { createMessageBox, getUserDetails } from "@common/utils/functions/torn";
+import { createMessageBox, getUserDetails } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./display-case-worth.module.css";
 

@@ -5,7 +5,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { PHFillTable } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utils/functions/torn";
+import { getPageStatus, getUsername } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./csv-ranked-war-report.module.css";
 

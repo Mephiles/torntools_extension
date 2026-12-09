@@ -1,3 +1,4 @@
+import { ttStorage } from "@common/utilities/context";
 import { checkboxSection, createFilter, defaultFactionsItems, presetSection, sliderSection } from "@common/utilities/dom/filters";
 import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
 import { findElement } from "@common/utilities/dom/find-elements";
@@ -5,8 +6,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { extractFactionsFromPage, getPageStatus } from "@common/utils/functions/torn";
+import { extractFactionsFromPage, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

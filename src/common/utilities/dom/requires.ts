@@ -2,7 +2,7 @@ import { usingFirefox } from "@common/utilities/compatibility/browser";
 import { getParentContext } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { CustomTornToolsError } from "@common/utilities/torntools-errors";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 
 type RequireConditionFn<T = any> = () => T | { value: NonNullable<T>; success: boolean };
 

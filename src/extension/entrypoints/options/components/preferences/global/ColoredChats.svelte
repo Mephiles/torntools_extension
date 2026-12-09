@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utils/context";
-	import { CHAT_TITLE_COLORS } from "@common/utils/functions/torn";
+	import { ttStorage } from "@common/utilities/context";
+	import { CHAT_TITLE_COLORS } from "@common/utilities/torn";
 	import type { ColoredChatOption } from "@features/colored-chat/colored-chat";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";

@@ -1,7 +1,7 @@
 import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page";
 import { setupTravelHomePage } from "@common/pages/travel-home-page";
-import { FEATURE_MANAGER, ttStorage } from "@common/utils/context";
-import { isAbroad, isFlying } from "@common/utils/functions/torn";
+import { FEATURE_MANAGER, ttStorage } from "@common/utilities/context";
+import { isAbroad, isFlying } from "@common/utilities/torn";
 import TravelTableFeature from "@features/travel-table/travel-table";
 import TravelSyncFeature from "@features/travel-table/travel-table-sync";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";

@@ -3,7 +3,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUserDetails } from "@common/utils/functions/torn.ts";
+import { getPageStatus, getUserDetails } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./bazaar-item-highlight.module.css";
 

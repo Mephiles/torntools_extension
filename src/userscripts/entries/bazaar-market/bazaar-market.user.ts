@@ -1,7 +1,7 @@
 import { setupBazaarPage } from "@common/pages/bazaar-page.ts";
 import { setupItemMarketPage } from "@common/pages/itemmarket-page";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { getPage } from "@common/utils/functions/torn.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context";
+import { getPage } from "@common/utilities/torn";
 import BazaarItemHighlightFeature from "@features/bazaar-item-highlight/bazaar-item-highlight.ts";
 import BazaarMarketFeature from "@features/bazaar-market/bazaar-market.svelte.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";

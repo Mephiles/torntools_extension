@@ -1,5 +1,5 @@
 import { findElement } from "@common/utilities/dom/find-elements";
-import { getSidebarData } from "@common/utils/functions/torn";
+import { getSidebarData } from "@common/utilities/torn";
 
 export interface InformationRetriever {
 	getStatusIcons(): Promise<StatusIcons | null>;

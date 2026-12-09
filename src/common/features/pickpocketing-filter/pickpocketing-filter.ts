@@ -1,4 +1,5 @@
 import { CRIMES2 } from "@common/pages/crimes2-page";
+import { ttStorage } from "@common/utilities/context";
 import { isElement } from "@common/utilities/dom/dom";
 import { checkboxesSection, createFilter } from "@common/utilities/dom/filters";
 import type { FilterController } from "@common/utilities/dom/filters";
@@ -7,8 +8,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { capitalizeText, convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { BUILD_LABELS, hidesMark, marksForTier, PICKPOCKETING_BUILDS, PICKPOCKETING_TIERS, TIER_LABELS } from "./filter-rules";
 import type { PickpocketingSelection, PickpocketingTier } from "./filter-rules";

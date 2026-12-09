@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { ttStorage } from "@common/utilities/context";
 	import IconPicker from "@common/utilities/dom/components/icon-picker/icon-picker.svelte";
-	import { ttStorage } from "@common/utils/context";
 	import { Badge } from "@svelte/components/ui/badge";
 	import Reminders from "@/entrypoints/options/components/preferences/global/Reminders.svelte";
 	import { settingsStore } from "../../../stores/database-store.svelte";

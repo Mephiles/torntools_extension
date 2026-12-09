@@ -2,7 +2,7 @@ import { findAllElements } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { buildGymTitleHTML, parseGymTitleLabel } from "@features/gym-titles/gym-title-label";
 import styles from "./gym-titles.module.css";

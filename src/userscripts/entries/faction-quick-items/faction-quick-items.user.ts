@@ -1,6 +1,6 @@
 import { setupFactionsPage } from "@common/pages/factions-page.ts";
 import { createOverlay } from "@common/pages/global-page.ts";
-import { FEATURE_MANAGER } from "@common/utils/context.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import FactionQuickItemsFeature from "@features/faction-quick-items/faction-quick-items.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";

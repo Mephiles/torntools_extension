@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { CONTRIBUTOR_COLORS } from "@common/utils/team";
+import { CONTRIBUTOR_COLORS } from "@common/utilities/team";
 import { buildContributors, toDisplayableChangelogEntry } from "@extension/utils/changelog";
 import type { ChangelogEntry } from "@extension/utils/changelog";
 

@@ -1,4 +1,4 @@
-import { toRecord } from "@common/utils/functions/utilities";
+import { toRecord } from "@common/utilities/utilities";
 import { BattleStat } from "./models/battle-stat";
 import { SpecialGym } from "./models/special-gym";
 

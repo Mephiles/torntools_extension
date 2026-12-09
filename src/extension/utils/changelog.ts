@@ -1,6 +1,6 @@
 import { daySuffix } from "@common/utilities/formatting";
-import { MONTHS } from "@common/utils/functions/utilities";
-import { CONTRIBUTOR_COLORS, getContributor } from "@common/utils/team";
+import { CONTRIBUTOR_COLORS, getContributor } from "@common/utilities/team";
+import { MONTHS } from "@common/utilities/utilities";
 import changelog from "@/assets/changelog.json";
 
 export type ChangelogEntry = {

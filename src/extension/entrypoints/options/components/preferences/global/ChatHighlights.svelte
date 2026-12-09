@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utils/context";
-	import { HIGHLIGHT_PLACEHOLDERS } from "@common/utils/functions/torn";
+	import { ttStorage } from "@common/utilities/context";
+	import { HIGHLIGHT_PLACEHOLDERS } from "@common/utilities/torn";
 	import type { SavedHighlight } from "@features/chat-highlight/chat-highlight";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";

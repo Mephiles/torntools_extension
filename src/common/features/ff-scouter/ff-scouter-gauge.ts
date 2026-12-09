@@ -11,8 +11,8 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { getPage } from "@common/utils/functions/torn";
-import { isTabFocused } from "@common/utils/functions/utilities";
+import { getPage } from "@common/utilities/torn";
+import { isTabFocused } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import { scouterService } from "@features/ff-scouter/ff-scouter";
 import type { ScouterService } from "@features/ff-scouter/ff-scouter";

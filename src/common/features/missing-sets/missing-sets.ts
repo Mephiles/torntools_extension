@@ -1,13 +1,13 @@
 import "./missing-sets.css";
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder, mobile } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { getPageStatus, SETS } from "@common/utils/functions/torn";
-import type { SetItem } from "@common/utils/functions/torn";
+import { getPageStatus, SETS } from "@common/utilities/torn";
+import type { SetItem } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseFlowers() {

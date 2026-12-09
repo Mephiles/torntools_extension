@@ -1,8 +1,8 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { ttCache } from "@common/utilities/storage/cache";
 import { setUserdata, userdata } from "@common/utilities/storage/database";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import WeaponExperienceFeature from "@features/weapon-experience/weapon-experience";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

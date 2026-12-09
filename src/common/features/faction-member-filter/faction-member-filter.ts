@@ -2,6 +2,7 @@ import "./faction-member-filter.css";
 import { getFactionSubpage, isDestroyed, isInternalFaction, readFactionDetails } from "@common/pages/factions-page";
 import { hasAPIData } from "@common/utilities/connections/api";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { ttStorage } from "@common/utilities/context";
 import { isHTMLElement } from "@common/utilities/dom/dom";
 import {
 	checkboxesSection,
@@ -18,9 +19,8 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { ttCache } from "@common/utilities/storage/cache";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { SPECIAL_FILTER_ICONS } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { SPECIAL_FILTER_ICONS } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { FactionMembersResponse } from "tornapi-typescript";
 

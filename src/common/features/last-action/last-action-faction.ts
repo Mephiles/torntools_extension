@@ -9,8 +9,8 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { dropDecimals } from "@common/utilities/formatting";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { getUsername } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { getUsername } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { FactionMember, FactionMembersResponse } from "tornapi-typescript";
 

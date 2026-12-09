@@ -1,4 +1,5 @@
 import "./trade-timer.css";
+import { ttStorage } from "@common/utilities/context";
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireChatsLoaded, requireElement } from "@common/utilities/dom/requires";
@@ -7,8 +8,7 @@ import { countdownTimers, removeCountdownTimer } from "@common/utilities/dom/tim
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { dropDecimals, formatTime } from "@common/utilities/formatting";
 import { localdata, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 function initialise() {

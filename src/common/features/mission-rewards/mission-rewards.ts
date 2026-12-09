@@ -1,13 +1,13 @@
 import "./mission-rewards.css";
 import { hasAPIData } from "@common/utilities/connections/api";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { getPageStatus, isFlying } from "@common/utils/functions/torn";
+import { getPageStatus, isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialise() {

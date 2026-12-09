@@ -10,7 +10,7 @@ import {
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { withoutEndPunctuation } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utils/functions/torn";
+import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 export interface SavedHighlight {

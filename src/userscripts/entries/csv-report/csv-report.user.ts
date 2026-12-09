@@ -1,8 +1,8 @@
 import { setupFactionsPage } from "@common/pages/factions-page";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import { getSearchParameters } from "@common/utilities/dom/dom";
 import { logger } from "@common/utilities/logging/logger";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { getPage } from "@common/utils/functions/torn";
+import { getPage } from "@common/utilities/torn";
 import CSVChainReportFeature from "@features/csv-chain-report/csv-chain-report";
 import { CSVChallengeContributionsFeature } from "@features/csv-challenge-contributions/csv-challenge-contributions";
 import CSVRaidReportFeature from "@features/csv-raid-report/csv-raid-report";

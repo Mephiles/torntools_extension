@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utils/context";
+	import { ttStorage } from "@common/utilities/context";
 	import { readableChangelog, toDisplayableChangelogEntry } from "@extension/utils/changelog";
 	import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@svelte/components/ui/accordion";
 	import { Badge } from "@svelte/components/ui/badge";

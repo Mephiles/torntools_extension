@@ -1,10 +1,10 @@
+import { DATA_FETCHER, OFFLOAD_SERVICE, RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context";
+import type { FetchResponse } from "@common/utilities/context";
 import { getBadgeText, setBadge } from "@common/utilities/extension";
 import { logger } from "@common/utilities/logging/logger";
 import { api, loadDatabase, settings } from "@common/utilities/storage/database";
-import { DATA_FETCHER, OFFLOAD_SERVICE, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
-import type { FetchResponse } from "@common/utils/context";
-import { getRFC } from "@common/utils/functions/torn";
-import { SCRIPT_TYPE, TO_MILLIS } from "@common/utils/functions/utilities";
+import { getRFC } from "@common/utilities/torn";
+import { SCRIPT_TYPE, TO_MILLIS } from "@common/utilities/utilities";
 
 export const CUSTOM_API_ERROR = {
 	NO_NETWORK: "tt-no_network",

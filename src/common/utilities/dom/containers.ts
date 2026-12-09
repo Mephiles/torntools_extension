@@ -1,9 +1,9 @@
+import { ttStorage } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { camelCase } from "@common/utilities/formatting";
 import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons";
 import { filters } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
 import styles from "@common/utilities/dom/components/container/container.module.css";
 
 export type ContainerPosition = { parentElement: Element } | { nextElement: Element } | { previousElement: Element } | { defaultPosition: true };

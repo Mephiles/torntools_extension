@@ -6,7 +6,7 @@ import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber, roundNearest } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { getPage } from "@common/utils/functions/torn";
+import { getPage } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 const page = getPage();

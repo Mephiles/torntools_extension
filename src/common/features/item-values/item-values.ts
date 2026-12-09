@@ -1,5 +1,6 @@
 import "./item-values.css";
 import { isInternalFaction } from "@common/pages/factions-page";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
@@ -9,9 +10,8 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { getPage, getPageStatus, getUserDetails } from "@common/utils/functions/torn";
-import { noop, sleep } from "@common/utils/functions/utilities";
+import { getPage, getPageStatus, getUserDetails } from "@common/utilities/torn";
+import { noop, sleep } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 const page = getPage();

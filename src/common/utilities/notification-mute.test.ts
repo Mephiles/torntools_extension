@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { formatMuteRemaining, getMaxMuteAmount, isMuteActive, MAX_MUTE_DURATION, parseMuteDuration } from "./notification-mute";
 
 describe("isMuteActive", () => {

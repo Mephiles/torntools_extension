@@ -1,11 +1,11 @@
+import { ttStorage } from "@common/utilities/context";
 import { logger } from "@common/utilities/logging/logger";
 import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context";
 import { exposeDebugObjects } from "@common/utilities/pages-debug";
 import { ttCache } from "@common/utilities/storage/cache";
 import { initializeDatabase, loadDatabase, migrateDatabase, storageListeners, version } from "@common/utilities/storage/database";
 import type { Database, RecursivePartial, Writable } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { noop } from "@common/utils/functions/utilities.ts";
+import { noop } from "@common/utilities/utilities";
 import { cleanupNotifications, initializeBackoff } from "@extension/entrypoints/background/notifications";
 import type { NotificationRelation } from "@extension/entrypoints/background/notifications";
 import { timedUpdates } from "@extension/entrypoints/background/updates/";

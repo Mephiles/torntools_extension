@@ -3,7 +3,7 @@
 	import { fetchTornW3B } from "@common/utilities/connections/external-fetcher";
 	import type { StaticItem } from "@common/utilities/connections/torn-api/items.types";
 	import { formatNumber } from "@common/utilities/formatting";
-	import { readableErrorMessage } from "@common/utils/functions/utilities.ts";
+	import { readableErrorMessage } from "@common/utilities/utilities";
 	import type { SortField, SortOrder } from "@features/bazaar-market/bazaar-listings.types.ts";
 	import BazaarListings from "@features/bazaar-market/BazaarListings.svelte";
 	import { Spinner } from "@svelte/components/ui/spinner";

@@ -158,7 +158,7 @@ const settingsManifest: SettingsManifest = {
 
 export default settingsManifest;
 `,
-			user: `import { FEATURE_MANAGER } from "@common/utils/context";
+			user: `import { FEATURE_MANAGER } from "@common/utilities/context";
 import ExampleThing from "@features/example-thing/example-thing";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

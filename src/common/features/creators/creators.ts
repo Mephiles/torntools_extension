@@ -3,8 +3,8 @@ import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { torntools } from "@common/utilities/icons/torntools";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { CORE_TEAM } from "@common/utils/team";
+import { CORE_TEAM } from "@common/utilities/team";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function showCreators() {

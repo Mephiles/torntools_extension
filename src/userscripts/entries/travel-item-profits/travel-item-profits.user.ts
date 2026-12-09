@@ -1,6 +1,6 @@
 import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page";
-import { FEATURE_MANAGER } from "@common/utils/context";
-import { isAbroad } from "@common/utils/functions/torn";
+import { FEATURE_MANAGER } from "@common/utilities/context";
+import { isAbroad } from "@common/utilities/torn";
 import TravelItemProfitsFeature from "@features/travel-item-profits/travel-item-profits";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

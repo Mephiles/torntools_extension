@@ -10,8 +10,8 @@ import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { getUsername } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { getUsername } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { FactionBalance, FactionBalanceResponse } from "tornapi-typescript";
 

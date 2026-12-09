@@ -1,11 +1,11 @@
 import "./highlight-cheap-items.css";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { getHashParameters } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
 import { Feature } from "@features/feature";
 

@@ -1,4 +1,5 @@
 import { isInternalFaction } from "@common/pages/factions-page";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { findContainer } from "@common/utilities/dom/containers";
 import { checkboxSection, createFilter, createWeaponBonusSection, selectSection, textSection } from "@common/utilities/dom/filters";
 import type { FilterController, FilterSectionDef } from "@common/utilities/dom/filters";
@@ -8,8 +9,7 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
 import type { WeaponBonusFilter } from "@common/utilities/storage/default-database";
-import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { ARMOR_SETS } from "@common/utils/functions/torn";
+import { ARMOR_SETS } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 let filter: FilterController | undefined;

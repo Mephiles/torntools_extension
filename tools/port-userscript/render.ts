@@ -69,7 +69,7 @@ function settingsOverride(override: SettingsOverride): string {
 function renderEntry(analysis: PortAnalysis): string {
 	return joinLines([
 		...todoBlock(analysis.todos, "user"),
-		'import { FEATURE_MANAGER } from "@common/utils/context";',
+		'import { FEATURE_MANAGER } from "@common/utilities/context";',
 		...analysis.classes.map((klass) => `import ${entryImportBinding(klass)} from ${literal(entryImportPath(klass))};`),
 		'import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";',
 		'import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";',

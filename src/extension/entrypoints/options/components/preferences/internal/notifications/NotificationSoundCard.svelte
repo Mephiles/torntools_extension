@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isSpeechSynthesisAvailable } from "@common/utils/functions/utilities";
+	import { isSpeechSynthesisAvailable } from "@common/utilities/utilities";
 	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
 	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
 	import * as AlertDialog from "@svelte/components/ui/alert-dialog";

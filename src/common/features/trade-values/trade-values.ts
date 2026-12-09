@@ -1,4 +1,5 @@
 import "./trade-values.css";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
@@ -6,8 +7,7 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {

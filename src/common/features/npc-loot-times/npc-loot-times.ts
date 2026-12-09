@@ -1,4 +1,5 @@
 import "./npc-loot-times.css";
+import { ttStorage } from "@common/utilities/context";
 import { createContainer } from "@common/utilities/dom/containers";
 import { checkDevice, elementBuilder, findParent, isElement } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
@@ -8,9 +9,8 @@ import { dropDecimals, formatTime } from "@common/utilities/formatting";
 import type { FormatTimeOptions } from "@common/utilities/formatting";
 import { PHFillBell, PHFillBellSlash } from "@common/utilities/icons/phosphor-icons";
 import { npcs, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { isPageWithSidebar } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { isPageWithSidebar } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 async function showNPCs() {

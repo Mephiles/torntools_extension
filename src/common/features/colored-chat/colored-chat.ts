@@ -4,7 +4,7 @@ import { requireChatsLoaded } from "@common/utilities/dom/requires";
 import { SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { CHAT_TITLE_COLORS, is2FACheckPage } from "@common/utils/functions/torn";
+import { CHAT_TITLE_COLORS, is2FACheckPage } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function initialiseColoredChats() {

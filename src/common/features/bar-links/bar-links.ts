@@ -3,7 +3,7 @@ import { checkDevice } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { isInCountry, isPageWithSidebar } from "@common/utils/functions/torn";
+import { isInCountry, isPageWithSidebar } from "@common/utilities/torn";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 const BAR_LINKS: Record<string, () => string> = {

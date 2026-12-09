@@ -1,5 +1,6 @@
 import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
 import { hasOC1Data } from "@common/utilities/connections/api";
+import { ttStorage } from "@common/utilities/context";
 import { checkboxesSection, createFilter } from "@common/utilities/dom/filters";
 import type { FilterController } from "@common/utilities/dom/filters";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
@@ -7,7 +8,6 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
 import { Feature } from "@features/feature";
 import { uniquifyRowSvgIds } from "./svg-ids";
 

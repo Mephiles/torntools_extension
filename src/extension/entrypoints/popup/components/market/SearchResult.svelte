@@ -4,8 +4,8 @@
 	import { fetchTornW3B } from "@common/utilities/connections/external-fetcher";
 	import { formatNumber } from "@common/utilities/formatting";
 	import { ttCache } from "@common/utilities/storage/cache";
-	import { isSellable } from "@common/utils/functions/torn";
-	import { readableErrorMessage, TO_MILLIS } from "@common/utils/functions/utilities";
+	import { isSellable } from "@common/utilities/torn";
+	import { readableErrorMessage, TO_MILLIS } from "@common/utilities/utilities";
 	import MarketPrice from "@extension/entrypoints/popup/components/market/MarketPrice.svelte";
 	import { Alert, AlertDescription, AlertTitle } from "@svelte/components/ui/alert";
 	import { Badge } from "@svelte/components/ui/badge";

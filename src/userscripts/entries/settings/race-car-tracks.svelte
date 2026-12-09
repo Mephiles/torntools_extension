@@ -2,7 +2,7 @@
 	import { TRACKS } from "@common/pages/racing-page.ts";
 	import { fetchData } from "@common/utilities/connections/api-fetcher";
 	import { ttCache } from "@common/utilities/storage/cache";
-	import { TO_MILLIS } from "@common/utils/functions/utilities";
+	import { TO_MILLIS } from "@common/utilities/utilities";
 	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
 	import { getRecommendation } from "@features/race-car-selector/racing-recommendations";
 	import { PDA_KEY } from "@userscripts/runtime/script-fetch";

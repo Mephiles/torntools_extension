@@ -1,11 +1,11 @@
+import { setRuntimeStorage, setTTStorage, ttStorage } from "@common/utilities/context";
+import type { RuntimeStorage, StorageChangeCallback } from "@common/utilities/context-interfaces";
 import { ttCache } from "@common/utilities/storage/cache";
 import type { DatabaseCache } from "@common/utilities/storage/cache";
 import { initializeDatabaseListener, migrateDatabase, setFilters, setLocaldata } from "@common/utilities/storage/database";
 import type { DatabaseFilters, DatabaseLocaldata } from "@common/utilities/storage/database";
 import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
-import { setRuntimeStorage, setTTStorage, ttStorage } from "@common/utils/context";
-import type { RuntimeStorage, StorageChangeCallback } from "@common/utils/functions/context-interfaces";
-import { noop } from "@common/utils/functions/utilities";
+import { noop } from "@common/utilities/utilities";
 import { PDAScriptStorage, SharedSettingsScriptStorage, TTScriptStorage } from "@userscripts/runtime/script-storage";
 import type { SettingsManifest } from "@userscripts/settings/settings-manifest";
 import { registerScript } from "@userscripts/settings/shared-settings";

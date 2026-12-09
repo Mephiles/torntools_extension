@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utils/context";
-	import { ALL_AREAS, CUSTOM_LINKS_PRESET } from "@common/utils/functions/torn";
+	import { ttStorage } from "@common/utilities/context";
+	import { ALL_AREAS, CUSTOM_LINKS_PRESET } from "@common/utilities/torn";
 	import type { SavedCustomLink } from "@features/custom-links/custom-links";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";

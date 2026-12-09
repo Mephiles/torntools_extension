@@ -7,7 +7,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { getUserDetails } from "@common/utils/functions/torn";
+import { getUserDetails } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 const scenarioInformation: { [scenario: string]: { [slot: string]: { hasItem: boolean | null; successChance: number } } } = {};

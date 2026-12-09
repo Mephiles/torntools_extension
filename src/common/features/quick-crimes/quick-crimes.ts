@@ -1,5 +1,6 @@
 import "./quick-crimes.css";
 import { usingFirefox } from "@common/utilities/compatibility/browser";
+import { ttStorage } from "@common/utilities/context";
 import { createContainer, findContainer } from "@common/utilities/dom/containers";
 import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
@@ -7,8 +8,7 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHFillPlus, PHX } from "@common/utilities/icons/phosphor-icons";
 import { quick, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 interface QuickCrime {

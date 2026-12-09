@@ -1,7 +1,7 @@
 import { FETCH_PLATFORMS } from "@common/utilities/connections/api-fetcher";
-import { setDataFetcher, setOffloadService, setStaticItemResolver } from "@common/utils/context";
-import type { DataFetcher, FetchResponse, OffloadService } from "@common/utils/context";
-import { getUUID } from "@common/utils/functions/utilities";
+import { setDataFetcher, setOffloadService, setStaticItemResolver } from "@common/utilities/context";
+import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context";
+import { getUUID } from "@common/utilities/utilities";
 import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
 
 export function registerNetworkUserscriptContext() {

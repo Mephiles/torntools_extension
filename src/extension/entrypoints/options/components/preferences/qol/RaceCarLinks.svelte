@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { TRACKS } from "@common/pages/racing-page.ts";
-	import { ttStorage } from "@common/utils/context";
+	import { ttStorage } from "@common/utilities/context";
 	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
 	import { formatGearbox, formatSurface, getGuideSetup, getRecommendation } from "@features/race-car-selector/racing-recommendations";
 	import ReferenceSourceLink from "@/entrypoints/options/components/preferences/ReferenceSourceLink.svelte";

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utils/context";
+	import { ttStorage } from "@common/utilities/context";
 	import type { StakeoutRow } from "@extension/entrypoints/popup/components/dashboard/dashboard.svelte";
 	import { Button } from "@svelte/components/ui/button";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";

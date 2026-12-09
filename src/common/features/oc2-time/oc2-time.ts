@@ -6,8 +6,8 @@ import { countdownTimers } from "@common/utilities/dom/timers";
 import { formatDate, formatTime } from "@common/utilities/formatting";
 import type { FormatTimeOptions } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utilities/storage/database";
-import { isPageWithSidebar, LINKS } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { isPageWithSidebar, LINKS } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import type { FactionCrime } from "tornapi-typescript";
 

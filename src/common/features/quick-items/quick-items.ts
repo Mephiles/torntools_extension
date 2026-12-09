@@ -2,13 +2,13 @@ import "./quick-items.css";
 import { isUseItem } from "@common/pages/item-page";
 import type { TornInternalGetCategoryList } from "@common/pages/item-page";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder, findParent, mobile, tablet } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireContent, requireItemsLoaded } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { quick, settings } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER } from "@common/utils/context";
-import { getEquipPosition, getPageStatus, isEquipable } from "@common/utils/functions/torn";
+import { getEquipPosition, getPageStatus, isEquipable } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { calculateAndShowTotalValueInQuickItems, shouldDisplayOpenedValue } from "@features/opened-supply-pack-value/opened-supply-pack-value";
 import {

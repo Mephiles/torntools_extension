@@ -1,4 +1,5 @@
 import "./bounty-filter.css";
+import { ttStorage } from "@common/utilities/context";
 import { createContainer, findContainer } from "@common/utilities/dom/containers";
 import { checkDevice, elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
 import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
@@ -8,7 +9,6 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
 import { Feature } from "@features/feature";
 
 function initialiseListener() {

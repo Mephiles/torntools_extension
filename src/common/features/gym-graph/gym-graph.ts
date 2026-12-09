@@ -9,8 +9,8 @@ import { formatDate, formatNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, hasDarkMode } from "@common/utils/functions/torn";
-import { TO_MILLIS, readableErrorMessage } from "@common/utils/functions/utilities";
+import { getPageStatus, hasDarkMode } from "@common/utilities/torn";
+import { TO_MILLIS, readableErrorMessage } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import { Chart, registerables } from "chart.js";
 

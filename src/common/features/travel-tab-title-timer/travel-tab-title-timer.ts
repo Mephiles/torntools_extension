@@ -1,6 +1,6 @@
 import { requireElement } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
-import { isFlying } from "@common/utils/functions/torn";
+import { isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function showTabTimer() {

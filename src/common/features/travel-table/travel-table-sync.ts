@@ -1,10 +1,10 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
+import { RUNTIME_INFORMATION } from "@common/utilities/context";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { RUNTIME_INFORMATION } from "@common/utils/context";
-import { getPageStatus, isAbroad } from "@common/utils/functions/torn";
-import { TO_MILLIS } from "@common/utils/functions/utilities";
+import { getPageStatus, isAbroad } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
 import { ExecutionTiming, Feature } from "@features/feature";
 
 export interface SyncItem {

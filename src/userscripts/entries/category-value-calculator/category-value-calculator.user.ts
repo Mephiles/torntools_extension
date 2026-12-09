@@ -1,5 +1,5 @@
 import { setupItemPage } from "@common/pages/item-page";
-import { FEATURE_MANAGER } from "@common/utils/context";
+import { FEATURE_MANAGER } from "@common/utilities/context";
 import CategoryValueCalculatorFeature from "@features/category-value-calculator/category-value-calculator";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";

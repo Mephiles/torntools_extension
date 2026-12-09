@@ -1,12 +1,12 @@
 import "./shop-filters.css";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
 import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list/checkbox-list";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 type ShopFilterId = "hideLoss" | "hideUnder100";

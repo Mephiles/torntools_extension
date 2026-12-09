@@ -4,7 +4,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { getMoneyOnHand, getPageStatus, updateReactInput } from "@common/utils/functions/torn";
+import { getMoneyOnHand, getPageStatus, updateReactInput } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function addListener() {

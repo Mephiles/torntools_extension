@@ -5,7 +5,7 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername, updateReactInput } from "@common/utils/functions/torn";
+import { getPageStatus, getUsername, updateReactInput } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import styles from "./clickable-balances.module.css";
 

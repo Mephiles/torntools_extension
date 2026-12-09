@@ -1,12 +1,12 @@
 import "./gym-disable-stats.css";
+import { ttStorage } from "@common/utilities/context";
 import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { filters, settings } from "@common/utilities/storage/database";
-import { ttStorage } from "@common/utils/context";
-import { getPageStatus } from "@common/utils/functions/torn";
-import { sleep } from "@common/utils/functions/utilities";
+import { getPageStatus } from "@common/utilities/torn";
+import { sleep } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
 const GYM_STATS = ["strength", "speed", "dexterity", "defense"] as const;

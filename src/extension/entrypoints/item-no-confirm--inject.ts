@@ -1,5 +1,5 @@
-import { RUNTIME_INFORMATION, setRuntimeInformation } from "@common/utils/context";
-import { DEFAULT_RUNTIME_INFORMATION } from "@common/utils/functions/context-interfaces";
+import { RUNTIME_INFORMATION, setRuntimeInformation } from "@common/utilities/context";
+import { DEFAULT_RUNTIME_INFORMATION } from "@common/utilities/context-interfaces";
 
 // noinspection JSUnusedGlobalSymbols
 export default defineUnlistedScript(() => {

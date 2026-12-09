@@ -1,6 +1,6 @@
 import { isHTMLElement } from "@common/utilities/dom/dom";
 import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utils/functions/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function hideMessage() {
