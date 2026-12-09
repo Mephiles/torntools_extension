@@ -9,6 +9,7 @@ export interface SerializedLogEntry {
 	data?: string;
 	url?: string;
 	stack?: string;
+	error?: { name: string; message: string };
 	extraData: Record<string, unknown>;
 }
 
@@ -19,6 +20,7 @@ export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[
 	const messageParts: string[] = [];
 	const dataArgs: unknown[] = [];
 	let stack: string | undefined;
+	let error: { name: string; message: string } | undefined;
 	const extraData: Record<string, unknown> = {};
 
 	for (const arg of entry.args) {
@@ -27,6 +29,7 @@ export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[
 		} else if (arg instanceof Error) {
 			messageParts.push(`${arg.name}: ${arg.message}`);
 			extraData.name = arg.name;
+			error ??= { name: arg.name, message: arg.message };
 			if (arg.stack) stack ??= arg.stack;
 
 			if (arg instanceof ElementNotFoundError) {
@@ -50,6 +53,7 @@ export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[
 			...(data && { data }),
 			...(url && { url }),
 			...(stack && { stack }),
+			...(error && { error }),
 			extraData,
 		},
 		secrets,
@@ -97,6 +101,7 @@ export function redactRemoteLogEntry(entry: SerializedLogEntry, secrets: readonl
 		message: redactText(entry.message),
 		...(entry.data && { data: redactText(entry.data) }),
 		...(entry.stack && { stack: redactText(entry.stack) }),
+		...(entry.error && { error: { name: entry.error.name, message: redactText(entry.error.message) } }),
 		...(entry.url && { url: sanitizePageUrl(redactUrl(entry.url)) }),
 		extraData: Object.fromEntries(
 			Object.entries(entry.extraData ?? {}).map(([key, value]) => [key, typeof value === "string" ? redactText(value) : value]),

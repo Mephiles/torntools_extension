@@ -16,6 +16,7 @@ describe("remote logging entries", () => {
 		);
 
 		expect(entry.message).toBe("Failed Error: boom");
+		expect(entry.error).toEqual({ name: "Error", message: "boom" });
 		expect(entry.data).toContain('"foo": "bar"');
 		expect(entry.stack).toContain("Error: boom");
 		expect(entry.url).toBe("https://www.torn.com/profiles.php?XID=1&key=[redacted]");
@@ -39,7 +40,7 @@ describe("remote logging entries", () => {
 		});
 	});
 
-	it("should cap the element parent context", () => {
+	it("should keep the element parent context in full", () => {
 		const entry = serializeLogEntry(
 			{
 				level: "error",
@@ -50,7 +51,7 @@ describe("remote logging entries", () => {
 			[],
 		);
 
-		expect(entry.extraData.parent).toHaveLength(2_000);
+		expect(entry.extraData.parent).toHaveLength(5_000);
 	});
 
 	it("should redact a secret that would straddle a truncation limit", () => {
@@ -59,6 +60,12 @@ describe("remote logging entries", () => {
 
 		expect(entry.message).toBe(`${`x`.repeat(3_980)}[redacted]`);
 		expect(entry.message).not.toContain(secret.slice(0, 5));
+	});
+
+	it("should redact the error message sent as the exception value", () => {
+		const entry = serializeLogEntry({ level: "error", section: null, timestamp: 1, args: [new Error("failed with key abc123")] }, ["abc123"]);
+
+		expect(entry.error?.message).toBe("failed with key [redacted]");
 	});
 
 	it("should map the stack while keeping the rest of the entry", () => {

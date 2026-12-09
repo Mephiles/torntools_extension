@@ -9,6 +9,17 @@ export interface RemoteLogEnvironment {
 	device: DeviceInfo;
 }
 
+interface StackFrame {
+	filename: string;
+	function?: string;
+	lineno: number;
+	colno: number;
+	in_app: boolean;
+}
+
+/** GlitchTip keeps every frame it is sent, so cap recursive stacks before they bloat the event. */
+const MAX_STACK_FRAMES = 100;
+
 export function getRemoteLoggingEnvelopeUrl(dsn: string): string {
 	const url = new URL(dsn);
 	const publicKey = url.username;
@@ -20,6 +31,7 @@ export function getRemoteLoggingEnvelopeUrl(dsn: string): string {
 export function createRemoteLoggingEvent(entry: SerializedLogEntry, state: RemoteLoggingState, environment: RemoteLogEnvironment, eventId = createEventId()) {
 	const page = entry.url ? getUrlPath(entry.url) : undefined;
 	const { browser, os, device } = environment.device;
+	const frames = entry.stack ? parseStackFrames(entry.stack) : [];
 
 	return {
 		event_id: eventId,
@@ -42,9 +54,14 @@ export function createRemoteLoggingEvent(entry: SerializedLogEntry, state: Remot
 			...(page && { page }),
 		},
 		...(state.installId && { user: { id: state.installId } }),
+		...(frames.length && {
+			exception: {
+				values: [{ type: entry.error?.name ?? "Error", value: entry.error?.message ?? entry.message, stacktrace: { frames } }],
+			},
+		}),
 		extra: {
 			...(entry.data && { data: entry.data }),
-			...(entry.stack && { stack: entry.stack }),
+			...(!frames.length && entry.stack && { stack: entry.stack }),
 			...(entry.url && { url: entry.url }),
 			...entry.extraData,
 		},
@@ -56,6 +73,41 @@ export function createRemoteLoggingEvent(entry: SerializedLogEntry, state: Remot
 		sdk: { name: "torntools.remote-logging", version: "1" },
 		...(entry.stack ? {} : { fingerprint: ["{{ default }}", entry.section ?? "torntools", entry.message] }),
 	};
+}
+
+/** Turns a V8 (`at fn (url:1:2)`) or Gecko (`fn@url:1:2`) stack into Sentry frames, oldest call first. */
+function parseStackFrames(stack: string): StackFrame[] {
+	return stack
+		.split("\n")
+		.map(parseStackFrame)
+		.filter((frame): frame is StackFrame => frame !== null)
+		.reverse()
+		.slice(-MAX_STACK_FRAMES);
+}
+
+function parseStackFrame(rawLine: string): StackFrame | null {
+	const line = rawLine.trim().replace(/^at /, "");
+
+	let fn: string | undefined;
+	let location = line;
+
+	const call = line.match(/^(.+) \((.+)\)$/);
+	if (call) {
+		fn = call[1];
+		location = call[2];
+	} else {
+		const at = line.indexOf("@");
+		if (at >= 0) {
+			fn = line.slice(0, at) || undefined;
+			location = line.slice(at + 1);
+		}
+	}
+
+	const position = location.match(/^(.+):(\d+):(\d+)$/);
+	if (!position) return null;
+
+	const [, filename, lineno, colno] = position;
+	return { filename, ...(fn && { function: fn }), lineno: Number(lineno), colno: Number(colno), in_app: filename.startsWith("/") };
 }
 
 export function createRemoteLoggingEnvelope(events: readonly object[], dsn: string, sentAt = new Date().toISOString()): string {

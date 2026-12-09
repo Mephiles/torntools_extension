@@ -75,6 +75,67 @@ describe("remote logging transport", () => {
 		expect("fingerprint" in event).toBe(false);
 	});
 
+	it("should send a parsed stack as an exception instead of extra text", () => {
+		const state = { enabled: true, installId: "install", sessionId: "session", sessionExpiresAt: 100_000 };
+		const event = createRemoteLoggingEvent(
+			{
+				level: "error",
+				section: "Feature",
+				timestamp: 12_345,
+				message: "Uncaught promise rejection: Error: boom",
+				stack: [
+					"Error: boom",
+					"    at inner (/src/common/b.ts:2:3)",
+					"    at outer (/src/common/a.ts:1:2)",
+					"@moz-extension://id/content-scripts/extension.js:10:5",
+				].join("\n"),
+				error: { name: "Error", message: "boom" },
+				extraData: { name: "Error" },
+			},
+			state,
+			environment,
+			"event-id",
+		);
+
+		expect(event.exception).toEqual({
+			values: [
+				{
+					type: "Error",
+					value: "boom",
+					stacktrace: {
+						frames: [
+							{ filename: "moz-extension://id/content-scripts/extension.js", lineno: 10, colno: 5, in_app: false },
+							{ filename: "/src/common/a.ts", function: "outer", lineno: 1, colno: 2, in_app: true },
+							{ filename: "/src/common/b.ts", function: "inner", lineno: 2, colno: 3, in_app: true },
+						],
+					},
+				},
+			],
+		});
+		expect(event.extra).not.toHaveProperty("stack");
+		expect("fingerprint" in event).toBe(false);
+	});
+
+	it("should keep a stack it cannot parse in extra", () => {
+		const state = { enabled: true, installId: "install", sessionId: "session", sessionExpiresAt: 100_000 };
+		const event = createRemoteLoggingEvent(
+			{
+				level: "error",
+				section: "Feature",
+				timestamp: 12_345,
+				message: "Failed",
+				stack: "Error: boom",
+				extraData: {},
+			},
+			state,
+			environment,
+			"event-id",
+		);
+
+		expect("exception" in event).toBe(false);
+		expect(event.extra.stack).toBe("Error: boom");
+	});
+
 	it("should build an envelope with byte lengths", () => {
 		const event = {
 			event_id: "event-id",
