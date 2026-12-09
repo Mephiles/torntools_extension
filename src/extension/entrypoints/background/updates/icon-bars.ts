@@ -22,7 +22,7 @@ export async function showIconBars() {
 	let canvasContext: OffscreenCanvasRenderingContext2D;
 	if (!context) {
 		canvas = new OffscreenCanvas(128, 128);
-		canvasContext = canvas.getContext("2d")!;
+		canvasContext = canvas.getContext("2d", { willReadFrequently: true })!;
 
 		context = { canvas, canvasContext };
 	} else {

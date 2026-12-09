@@ -50,6 +50,10 @@
 				{
 					"message": "Don't serialize the whole page for every element wait, which caused lag on large pages like the ranked war report.",
 					"contributor": "DeKleineKobini"
+				},
+				{
+					"message": "Draw the toolbar icon bars on a software-backed canvas, avoiding Chrome's repeated readback warning.",
+					"contributor": "DeKleineKobini"
 				}
 			],
 			"changes": [
