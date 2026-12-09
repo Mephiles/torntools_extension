@@ -70,7 +70,8 @@ export class ExtensionFeatureManager implements FeatureManager {
 			} else {
 				if (
 					e.message === "ResizeObserver loop completed with undelivered notifications." &&
-					e.filename === "" // Firefox has no filename for some reason.
+					(e.filename === "" || // Firefox has no filename for some reason.
+						e.filename.includes("torn.com/"))
 				)
 					return;
 
