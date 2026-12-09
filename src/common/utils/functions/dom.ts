@@ -1,6 +1,6 @@
 import "./dom.css";
+import { logger } from "@common/utilities/logging/logger";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements.ts";
-import { logger } from "@common/utils/functions/logger";
 import { requireCondition, requireDOMInteractive, requireElement } from "@common/utils/functions/requires";
 import { PHFillCaretDown, PHFillCaretUp } from "@common/utils/icons/phosphor-icons";
 

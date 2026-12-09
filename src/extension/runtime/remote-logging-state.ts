@@ -1,5 +1,3 @@
-import { ttStorage } from "@common/utils/context";
-import { updatePreferenceValue } from "@common/utils/data/preference-storage";
 import {
 	REMOTE_LOGGING_ORIGIN,
 	ensureRemoteLoggingInstallId as ensureInstallId,
@@ -7,8 +5,10 @@ import {
 	normalizeRemoteLoggingState,
 	revokeRemoteLoggingSession as revokeSession,
 	startRemoteLoggingSession as startSession,
-} from "@common/utils/functions/remote-logging";
-import type { RemoteLoggingState } from "@common/utils/functions/remote-logging";
+} from "@common/utilities/logging/remote-logging";
+import type { RemoteLoggingState } from "@common/utilities/logging/remote-logging";
+import { ttStorage } from "@common/utils/context";
+import { updatePreferenceValue } from "@common/utils/data/preference-storage";
 import { browser } from "wxt/browser";
 
 interface DataCollectionPermissions {

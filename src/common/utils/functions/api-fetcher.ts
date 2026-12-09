@@ -1,8 +1,8 @@
+import { logger } from "@common/utilities/logging/logger";
 import { DATA_FETCHER, OFFLOAD_SERVICE, RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import type { FetchResponse } from "@common/utils/context";
 import { api, loadDatabase, settings } from "@common/utils/data/database";
 import { getBadgeText, setBadge } from "@common/utils/functions/extension";
-import { logger } from "@common/utils/functions/logger";
 import { getRFC } from "@common/utils/functions/torn";
 import { SCRIPT_TYPE, TO_MILLIS } from "@common/utils/functions/utilities";
 

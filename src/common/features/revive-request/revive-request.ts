@@ -1,10 +1,10 @@
 import "./revive-request.css";
+import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { calculateRevivePrice, doRequestRevive } from "@common/utils/functions/api-external-revives";
 import { checkDevice, elementBuilder, isElement } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { capitalizeText } from "@common/utils/functions/formatting";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";

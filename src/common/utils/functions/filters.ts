@@ -1,4 +1,5 @@
 import "./filters.css";
+import { logger } from "@common/utilities/logging/logger";
 import { userdata } from "@common/utils/data/database";
 import type { WeaponBonusFilter } from "@common/utils/data/default-database";
 import { createCheckboxDuo } from "@common/utils/elements/checkbox-duo/checkbox-duo";
@@ -16,7 +17,6 @@ import { elementBuilder } from "@common/utils/functions/dom";
 import { createFilterPresets } from "@common/utils/functions/filter-presets";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { camelCase } from "@common/utils/functions/formatting";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { getUserActivity, RANK_TRIGGERS, WEAPON_BONUSES } from "@common/utils/functions/torn";
 import { getUUID } from "@common/utils/functions/utilities";

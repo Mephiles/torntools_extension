@@ -1,5 +1,6 @@
 import "./item-values.css";
 import { isInternalFaction } from "@common/pages/factions-page";
+import { logger } from "@common/utilities/logging/logger";
 import { ITEM_RESOLVER } from "@common/utils/context";
 import { settings } from "@common/utils/data/database";
 import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utils/functions/dom";
@@ -7,7 +8,6 @@ import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/event
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
 import { addXHRListener } from "@common/utils/functions/listeners";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement, requireItemsLoaded } from "@common/utils/functions/requires";
 import type { XHRDetails } from "@common/utils/functions/script-injector";
 import { getPage, getPageStatus, getUserDetails } from "@common/utils/functions/torn";

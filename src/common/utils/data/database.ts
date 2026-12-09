@@ -1,10 +1,10 @@
+import { logger, setLogLevel } from "@common/utilities/logging/logger";
 import { RUNTIME_INFORMATION, RUNTIME_STORAGE, ttStorage } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import type { DatabaseCache } from "@common/utils/data/cache";
 import { DEFAULT_STORAGE, DefaultSetting, getDefaultStorage } from "@common/utils/data/default-database";
 import type { DefaultStorageType } from "@common/utils/data/default-database";
 import { executeMigrationScripts } from "@common/utils/data/migrations";
-import { logger, setLogLevel } from "@common/utils/functions/logger";
 
 export type RecursivePartial<T> = T extends (infer U)[] ? RecursivePartial<U>[] : T extends object ? { [P in keyof T]?: RecursivePartial<T[P]> } : T;
 export type Writable<T> = T extends object ? { -readonly [K in keyof T]: Writable<T[K]> } : T;

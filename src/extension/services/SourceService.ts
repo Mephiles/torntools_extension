@@ -1,4 +1,4 @@
-import { logger } from "@common/utils/functions/logger";
+import { logger } from "@common/utilities/logging/logger";
 import { SourceMapConsumer } from "source-map";
 import type { BasicSourceMapConsumer, NullableMappedPosition, RawSourceMap } from "source-map";
 

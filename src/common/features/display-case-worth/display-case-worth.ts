@@ -1,3 +1,4 @@
+import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { fetchData } from "@common/utils/functions/api-fetcher";
@@ -6,7 +7,6 @@ import { elementBuilder } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
 import { formatNumber } from "@common/utils/functions/formatting";
 import { addXHRListener } from "@common/utils/functions/listeners";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { createMessageBox, getUserDetails } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

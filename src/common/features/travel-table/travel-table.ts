@@ -1,5 +1,6 @@
-import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
+import { logger } from "@common/utilities/logging/logger";
 import "./travel-table.css";
+import { ITEM_RESOLVER, ttStorage } from "@common/utils/context";
 import { filters, settings, userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { createContainer, findContainer } from "@common/utils/functions/containers";
@@ -7,7 +8,6 @@ import { elementBuilder, mobile, resortTable, sortTable } from "@common/utils/fu
 import { addCustomListener, EVENT_CHANNELS } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber, dropDecimals, formatNumber, formatTime } from "@common/utils/functions/formatting";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { createTTTopLinks, getPage, isAbroad, isCaptcha, isFlying, TAX_RATES } from "@common/utils/functions/torn";
 import type { TravelCountry, TravelType } from "@common/utils/functions/torn";

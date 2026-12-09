@@ -1,5 +1,5 @@
+import { logger } from "@common/utilities/logging/logger";
 import { elementBuilder, isSVGElement } from "@common/utils/functions/dom";
-import { logger } from "@common/utils/functions/logger";
 
 export interface SvgAttributes {
 	[key: string]: string | number | boolean;

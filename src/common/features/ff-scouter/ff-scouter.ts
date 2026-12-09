@@ -1,10 +1,10 @@
 import "./ff-scouter.css";
+import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utils/data/cache";
 import { settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { fetchData } from "@common/utils/functions/api-fetcher";
 import type { FFScouterResult } from "@common/utils/functions/api.types";
-import { logger } from "@common/utils/functions/logger";
 import { ATTACKABLE_NPCS, NON_ATTACKABLE_ACCOUNT_IDS } from "@common/utils/functions/torn";
 import { TO_MILLIS } from "@common/utils/functions/utilities";
 

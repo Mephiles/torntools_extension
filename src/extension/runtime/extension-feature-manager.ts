@@ -1,9 +1,9 @@
+import { logger as _logger } from "@common/utilities/logging/logger";
 import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context.ts";
 import { companydata, factiondata, filters, loadDatabase, localdata, npcs, settings, storageListeners, userdata, version } from "@common/utils/data/database";
 import { checkDevice, elementBuilder } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { logger as _logger } from "@common/utils/functions/logger";
 import { requireCondition, requireDOMContentLoaded, requireDOMInteractive, requireElement } from "@common/utils/functions/requires";
 import { CustomTornToolsError } from "@common/utils/functions/torntools-errors.ts";
 import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utils/functions/utilities";

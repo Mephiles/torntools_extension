@@ -1,3 +1,4 @@
+import { logger } from "@common/utilities/logging/logger";
 import type { CacheEntry, DatabaseCache } from "@common/utils/data/cache";
 import { api } from "@common/utils/data/database";
 import type { Database, DatabaseKey, DatabaseNotes } from "@common/utils/data/database";
@@ -12,7 +13,6 @@ import {
 } from "@common/utils/data/idb-cache";
 import { bumpNotesVersion, FALLBACK_NOTES_KEY, getNotes, NOTES_VERSION_KEY, removeNotes, setNotes as idbSetNotes } from "@common/utils/data/idb-notes";
 import { TornToolsStorage } from "@common/utils/data/storage";
-import { logger } from "@common/utils/functions/logger";
 import { SCRIPT_TYPE } from "@common/utils/functions/utilities";
 import { browser } from "wxt/browser";
 import { getRemoteLoggingState } from "@/runtime/remote-logging-state";

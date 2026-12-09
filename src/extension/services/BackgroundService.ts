@@ -1,3 +1,4 @@
+import type { SerializedLogEntry } from "@common/utilities/logging/remote-logging-entry";
 import { ttStorage } from "@common/utils/context.ts";
 import { ttCache } from "@common/utils/data/cache";
 import type { CacheEntry, DatabaseCache } from "@common/utils/data/cache";
@@ -6,7 +7,6 @@ import { bumpCacheVersion, getCache, removeCacheEntries, setCacheEntries } from 
 import { bumpNotesVersion, getNotes, removeNotes, setNotes } from "@common/utils/data/idb-notes";
 import { fetchData } from "@common/utils/functions/api-fetcher";
 import type { FetchLocation, FetchOptions } from "@common/utils/functions/api-fetcher";
-import type { SerializedLogEntry } from "@common/utils/functions/remote-logging-entry";
 import { resetAlarms } from "@extension/entrypoints/background";
 import { dispatchNotification, getNotificationSound, notificationTestPlayer } from "@extension/entrypoints/background/notifications";
 import { timedUpdates } from "@extension/entrypoints/background/updates";

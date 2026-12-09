@@ -1,9 +1,9 @@
+import { logger } from "@common/utilities/logging/logger";
 import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context.ts";
 import { ttStorage } from "@common/utils/context";
 import { ttCache } from "@common/utils/data/cache";
 import { initializeDatabase, loadDatabase, migrateDatabase, storageListeners, version } from "@common/utils/data/database";
 import type { Database, RecursivePartial, Writable } from "@common/utils/data/database";
-import { logger } from "@common/utils/functions/logger";
 import { exposeDebugObjects } from "@common/utils/functions/pages-debug";
 import { noop } from "@common/utils/functions/utilities.ts";
 import { cleanupNotifications, initializeBackoff } from "@extension/entrypoints/background/notifications";

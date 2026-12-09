@@ -1,7 +1,7 @@
+import { logger } from "@common/utilities/logging/logger";
 import type { DatabaseApi, DatabaseSettings, RecursivePartial } from "@common/utils/data/database";
 import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utils/data/default-database";
 import type { PreferenceStoragePath } from "@common/utils/data/preference-storage";
-import { logger } from "@common/utils/functions/logger.ts";
 import type { RegisteredScript, SettingsManifest, SettingsManifestOverride } from "@userscripts/settings/settings-manifest";
 
 const SHARED_SETTINGS_KEY = "tt_shared_settings";

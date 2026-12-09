@@ -58,7 +58,8 @@
 				{ "message": "Allow the Torn API to use proper HTTP status codes in its response.", "contributor": "DeKleineKobini" },
 				{ "message": "Refactor the way we decide what logs go where.", "contributor": "DeKleineKobini" },
 				{ "message": "Tweak what logs we send remotely when opted in.", "contributor": "DeKleineKobini" },
-				{ "message": "Extract common function for getting your money on hand.", "contributor": "DeKleineKobini" }
+				{ "message": "Extract common function for getting your money on hand.", "contributor": "DeKleineKobini" },
+				{ "message": "Refactor some utils to their new utilities folder.", "contributor": "DeKleineKobini" }
 			]
 		}
 	},

@@ -1,13 +1,13 @@
+import { setLogSink } from "@common/utilities/logging/logger";
+import type { LogSinkEvent } from "@common/utilities/logging/logger";
+import { REMOTE_LOGGING_DSN, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging";
+import { mapStackInLogEntry, sanitizePageUrl, serializeLogEntry } from "@common/utilities/logging/remote-logging-entry";
+import type { SerializedLogEntry } from "@common/utilities/logging/remote-logging-entry";
+import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "@common/utilities/logging/remote-logging-transport";
+import type { RemoteLogEnvironment } from "@common/utilities/logging/remote-logging-transport";
 import { RUNTIME_INFORMATION, ttStorage } from "@common/utils/context";
 import { api } from "@common/utils/data/database";
 import { getDeviceInfo } from "@common/utils/functions/device";
-import { setLogSink } from "@common/utils/functions/logger";
-import type { LogSinkEvent } from "@common/utils/functions/logger";
-import { REMOTE_LOGGING_DSN, isRemoteLoggingSessionActive } from "@common/utils/functions/remote-logging";
-import { mapStackInLogEntry, sanitizePageUrl, serializeLogEntry } from "@common/utils/functions/remote-logging-entry";
-import type { SerializedLogEntry } from "@common/utils/functions/remote-logging-entry";
-import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "@common/utils/functions/remote-logging-transport";
-import type { RemoteLogEnvironment } from "@common/utils/functions/remote-logging-transport";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 import { getRemoteLoggingState } from "./remote-logging-state";
 

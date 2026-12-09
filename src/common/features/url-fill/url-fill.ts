@@ -1,9 +1,9 @@
+import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { displayAlert } from "@common/utils/functions/alerts";
 import { getHashParameters, getSearchParameters } from "@common/utils/functions/dom";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { convertToNumber, formatNumber } from "@common/utils/functions/formatting";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { getMoneyOnHand, getPage, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

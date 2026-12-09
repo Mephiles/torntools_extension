@@ -1,6 +1,7 @@
 import "./city-items.css";
 import { isMapData } from "@common/pages/city-page";
 import type { DecodedCityItem, InternalCityItem } from "@common/pages/city-page";
+import { logger } from "@common/utilities/logging/logger";
 import { EVENT_HANDLER, ITEM_RESOLVER, RUNTIME_INFORMATION, SCRIPT_INJECTOR, ttStorage } from "@common/utils/context";
 import { filters, settings } from "@common/utils/data/database";
 import { createCheckbox } from "@common/utils/elements/checkbox/checkbox";
@@ -13,7 +14,6 @@ import { EVENT_CHANNELS } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { formatDate, formatNumber } from "@common/utils/functions/formatting";
 import { addXHRListener } from "@common/utils/functions/listeners";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { MONTHS } from "@common/utils/functions/utilities";

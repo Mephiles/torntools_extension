@@ -1,8 +1,8 @@
+import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { addFetchListener } from "@common/utils/functions/listeners";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { Feature } from "@features/feature";
 import { buildScoutInformation, scouterService } from "@features/ff-scouter/ff-scouter";

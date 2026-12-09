@@ -1,7 +1,7 @@
+import { logger } from "@common/utilities/logging/logger";
 import { settings } from "@common/utils/data/database";
 import { isElement } from "@common/utils/functions/dom";
 import { findAllElements } from "@common/utils/functions/find-elements";
-import { logger } from "@common/utils/functions/logger";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { ExecutionTiming, Feature } from "@features/feature";

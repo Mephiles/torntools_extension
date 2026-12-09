@@ -1,10 +1,10 @@
 import "./profile-notes.css";
+import { logger } from "@common/utilities/logging/logger";
 import { ttStorage } from "@common/utils/context";
 import { notes, settings } from "@common/utils/data/database";
 import { createContainer } from "@common/utils/functions/containers";
 import { elementBuilder } from "@common/utils/functions/dom";
 import { findElement } from "@common/utils/functions/find-elements";
-import { logger } from "@common/utils/functions/logger.ts";
 import { requireElement } from "@common/utils/functions/requires";
 import { getPageStatus } from "@common/utils/functions/torn";
 import { Feature } from "@features/feature";

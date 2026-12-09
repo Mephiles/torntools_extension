@@ -1,9 +1,9 @@
+import { logger } from "@common/utilities/logging/logger";
 import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utils/context";
 import { loadDatabase, settings, storageListeners } from "@common/utils/data/database";
 import { checkDevice, elementBuilder, getSearchParameters, isElement, isHTMLElement } from "@common/utils/functions/dom";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
-import { logger } from "@common/utils/functions/logger";
 import { requireChatsLoaded, requireCondition, requireContent } from "@common/utils/functions/requires";
 import { updateTimers } from "@common/utils/functions/timers";
 import { getPage } from "@common/utils/functions/torn";

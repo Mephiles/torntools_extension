@@ -1,7 +1,7 @@
 import { setupFactionsPage } from "@common/pages/factions-page";
+import { logger } from "@common/utilities/logging/logger.ts";
 import { FEATURE_MANAGER } from "@common/utils/context";
 import { getSearchParameters } from "@common/utils/functions/dom";
-import { logger } from "@common/utils/functions/logger.ts";
 import { getPage } from "@common/utils/functions/torn";
 import CSVChainReportFeature from "@features/csv-chain-report/csv-chain-report";
 import { CSVChallengeContributionsFeature } from "@features/csv-challenge-contributions/csv-challenge-contributions";

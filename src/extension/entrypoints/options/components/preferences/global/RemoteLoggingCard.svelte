@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DEFAULT_REMOTE_LOGGING_STATE } from "@common/utils/functions/remote-logging";
+	import { DEFAULT_REMOTE_LOGGING_STATE } from "@common/utilities/logging/remote-logging";
 	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utils/functions/torn";
 	import ArrowSquareOutIcon from "phosphor-svelte/lib/ArrowSquareOutIcon";
 	import { toast } from "svelte-sonner";

@@ -1,5 +1,5 @@
+import { logger } from "@common/utilities/logging/logger";
 import { ttStorage } from "@common/utils/context";
-import { logger } from "@common/utils/functions/logger";
 
 export type DatabaseCache = { [key: string]: any };
 

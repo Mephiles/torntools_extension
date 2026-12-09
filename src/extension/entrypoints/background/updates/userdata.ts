@@ -1,3 +1,4 @@
+import { logger } from "@common/utilities/logging/logger";
 import { ttStorage } from "@common/utils/context";
 import { api, attackHistory, loadDatabase, notifications, settings, setUserdata, userdata } from "@common/utils/data/database";
 import type { DatabaseUserdata } from "@common/utils/data/database";
@@ -6,7 +7,6 @@ import { fetchData } from "@common/utils/functions/api-fetcher";
 import type { FetchOptions } from "@common/utils/functions/api-fetcher";
 import { setBadge } from "@common/utils/functions/extension";
 import { applyPlural, capitalizeText, formatTime } from "@common/utils/functions/formatting";
-import { logger } from "@common/utils/functions/logger";
 import { getNextChainBonus, hasFinishedEducation, LINKS, MAX_MISSIONS } from "@common/utils/functions/torn";
 import { getUTCTodayAtTime, hasTimePassed, TO_MILLIS } from "@common/utils/functions/utilities";
 import { showIconBars } from "@extension/entrypoints/background/updates/icon-bars";

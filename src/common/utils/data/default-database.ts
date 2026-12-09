@@ -1,9 +1,9 @@
+import type { LogLevel } from "@common/utilities/logging/logger";
 import { RUNTIME_INFORMATION } from "@common/utils/context";
 import type { DatabaseCache } from "@common/utils/data/cache";
 import type { StoredMigration } from "@common/utils/data/migrations";
 import type { FilterPresetsMap } from "@common/utils/functions/filter-presets.ts";
 import type { SpecialFilterValue } from "@common/utils/functions/filters";
-import type { LogLevel } from "@common/utils/functions/logger";
 import type { FetchedCompanydataBasic, FetchedCompanydataWithAccess } from "@extension/entrypoints/background/updates/companydata";
 import type { FetchedFactiondataBasic, FetchedFactiondataWithAccess } from "@extension/entrypoints/background/updates/factiondata";
 import type { FetchedTorndata } from "@extension/entrypoints/background/updates/torndata";

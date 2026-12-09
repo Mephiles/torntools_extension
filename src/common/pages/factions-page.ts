@@ -1,3 +1,4 @@
+import { logger } from "@common/utilities/logging/logger";
 import { ttCache } from "@common/utils/data/cache";
 import { userdata } from "@common/utils/data/database";
 import { hasAPIData } from "@common/utils/functions/api";
@@ -6,7 +7,6 @@ import { getHashParameters, getSearchParameters, isElement } from "@common/utils
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utils/functions/events";
 import { findAllElements, findElement } from "@common/utils/functions/find-elements";
 import { addFetchListener, addXHRListener } from "@common/utils/functions/listeners";
-import { logger } from "@common/utils/functions/logger";
 import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utils/functions/requires";
 import { isIntNumber, noop, TO_MILLIS } from "@common/utils/functions/utilities";
 import type { UserFactionResponse } from "tornapi-typescript";

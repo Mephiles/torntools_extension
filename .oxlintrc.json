@@ -124,7 +124,7 @@
 			}
 		},
 		{
-			"files": ["src/common/utils/functions/logger.ts", "tools/**"],
+			"files": ["src/common/utilities/logging/logger.ts", "tools/**"],
 			"rules": {
 				"eslint/no-console": "off"
 			}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { ElementNotFoundError } from "./find-elements";
+import { ElementNotFoundError } from "@common/utils/functions/find-elements.ts";
 import { mapStackInLogEntry, redactRemoteLogEntry, sanitizePageUrl, serializeLogEntry } from "./remote-logging-entry";
 
 describe("remote logging entries", () => {
