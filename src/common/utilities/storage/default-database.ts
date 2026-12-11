@@ -383,6 +383,7 @@ export const DEFAULT_STORAGE = {
 				fillMax: new DefaultSetting("boolean", true),
 				maxBuyIgnoreCash: new DefaultSetting("boolean", false),
 				highlightSubVendorItems: new DefaultSetting("boolean", false),
+				hideBanner: new DefaultSetting("boolean", false),
 			},
 			trade: {
 				itemValues: new DefaultSetting("boolean", true),

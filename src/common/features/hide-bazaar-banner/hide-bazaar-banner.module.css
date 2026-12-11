@@ -1,0 +1,9 @@
+.hide-banner {
+	[data-testid="bazaar-description"] {
+		display: none !important;
+	}
+
+	[class*="editor-content"]:has([data-testid="bazaar-description"]) + [data-testid="divider"] {
+		display: none !important;
+	}
+}

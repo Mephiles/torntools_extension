@@ -248,6 +248,7 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		section: "markets",
 		keywords: ["bazaar"],
 	},
+	{ path: "settings.pages.bazaar.hideBanner", label: "Hide bazaar banner (except your own)", group: "financial", section: "markets", keywords: ["bazaar"] },
 	{ path: "settings.pages.shops.fillMax", label: "Shop Fill Max", group: "financial", section: "markets", keywords: ["shops"] },
 	{ path: "settings.pages.shops.maxBuyIgnoreCash", label: "Shop Fill Max ignore cash on hand", group: "financial", section: "markets" },
 	{ path: "settings.pages.shops.profit", label: "Shop item profits", group: "financial", section: "markets", keywords: ["shops"] },

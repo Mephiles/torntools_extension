@@ -127,6 +127,7 @@ import GymProgressFeature from "@features/gym-progress/gym-progress";
 import GymSteadfastFeature from "@features/gym-steadfast/gym-steadfast";
 import GymTitlesFeature from "@features/gym-titles/gym-titles";
 import HideAttackButtonsFeature from "@features/hide-attack-buttons/hide-attack-buttons";
+import HideBazaarBannerFeature from "@features/hide-bazaar-banner/hide-bazaar-banner";
 import HideCasinoGamesFeature from "@features/hide-casino-games/hide-casino-games";
 import HideChatFeature from "@features/hide-chat/hide-chat";
 import HideCrimeFlavourTextFeature from "@features/hide-crime-flavour-text/hide-crime-flavour-text";
@@ -393,6 +394,7 @@ export function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new BazaarWorthFeature());
 		FEATURE_MANAGER.registerFeature(new TotalItemCostFeature());
 		FEATURE_MANAGER.registerFeature(new BazaarItemHighlightFeature());
+		FEATURE_MANAGER.registerFeature(new HideBazaarBannerFeature());
 	} else if (page === "bounties") {
 		setupBountiesPage().catch(logger.debug);
 		FEATURE_MANAGER.registerFeature(new StatsEstimateBountiesFeature());

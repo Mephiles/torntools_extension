@@ -26,6 +26,7 @@
 				<StorageSwitch path="settings.pages.bazaar.maxBuyIgnoreCash" label="Ignore cash on hand" />
 			</StorageSwitch>
 			<StorageSwitch path="settings.pages.bazaar.highlightSubVendorItems" label="Highlight items less than the vendor sell price" />
+			<StorageSwitch path="settings.pages.bazaar.hideBanner" label="Hide bazaar banner (except your own)" />
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 
