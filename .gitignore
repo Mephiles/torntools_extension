@@ -44,11 +44,11 @@ wip/
 .scratch/
 docs/.astro
 
-# AI Tools
+# AI tools: everything local-only except AGENTS.md
 .agents/*
 .codex/*
 .cursor/*
-AGENTS.md
+AGENTS.local.md
 CLAUDE.md
 GEMINI.md
 opencode.jsonc
