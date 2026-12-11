@@ -1,3 +1,4 @@
+import { logger } from "@common/utilities/logging/logger";
 import type { DatabaseNotes } from "@common/utilities/storage/database";
 import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
 import { createIndexedDBStore } from "@common/utilities/storage/idb";
@@ -19,6 +20,9 @@ interface StoredNoteEntry {
 }
 
 let notesVersionCounter = 0;
+
+/** Note records that were dropped because they could not be read. */
+let unreadableNotes: string[] = [];
 
 export async function bumpNotesVersion(): Promise<void> {
 	await browser.storage.local.set({ [NOTES_VERSION_KEY]: `${Date.now()}-${++notesVersionCounter}` });
@@ -64,11 +68,56 @@ export async function getNotes(): Promise<DatabaseNotes | undefined> {
 	try {
 		const entries = await store.run("readonly", (notesStore) => notesStore.getAll() as IDBRequest<StoredNoteEntry[]>);
 		if (entries.length) return toNotes(entries);
-	} catch (error) {
-		if (store.isAvailable) throw error;
+	} catch {
+		return await recoverNotes();
 	}
 
+	return await fallbackNotes();
+}
+
+async function fallbackNotes(): Promise<DatabaseNotes | undefined> {
 	return (await browser.storage.local.get(FALLBACK_NOTES_KEY))[FALLBACK_NOTES_KEY] as DatabaseNotes | undefined;
+}
+
+/**
+ * A single corrupt record fails the whole read, so the records are read one by one and the database is rebuilt without the dead ones.
+ */
+async function recoverNotes(): Promise<DatabaseNotes | undefined> {
+	if (!store.isAvailable) return await fallbackNotes();
+
+	unreadableNotes = [];
+
+	let entries: StoredNoteEntry[];
+	try {
+		const keys = await store.run("readonly", (notesStore) => notesStore.getAllKeys() as IDBRequest<IDBValidKey[]>);
+
+		entries = [];
+		for (const key of keys) {
+			try {
+				const record = await store.run("readonly", (notesStore) => notesStore.get(key) as IDBRequest<StoredNoteEntry | undefined>);
+				if (record) entries.push(record);
+				else unreadableNotes.push(String(key));
+			} catch {
+				unreadableNotes.push(String(key));
+			}
+		}
+	} catch {
+		await store.destroy();
+		return await fallbackNotes();
+	}
+
+	if (unreadableNotes.length) {
+		logger.warn(`Discarded unreadable notes: ${unreadableNotes.join(", ")}`);
+
+		try {
+			await store.destroy();
+			await setNotes(toNotes(entries));
+		} catch {
+			// The readable notes are still returned; the dead records stay on disk until the next successful write.
+		}
+	}
+
+	return entries.length ? toNotes(entries) : await fallbackNotes();
 }
 
 export async function setNotes(notes: DatabaseNotes): Promise<void> {

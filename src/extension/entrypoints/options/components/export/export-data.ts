@@ -1,5 +1,6 @@
 import { hasAPIData } from "@common/utilities/connections/api";
 import { ttStorage } from "@common/utilities/context";
+import { elementBuilder } from "@common/utilities/dom/dom";
 import { loadDatabase, userdata } from "@common/utilities/storage/database";
 import type { Database } from "@common/utilities/storage/database";
 import { getStorageValues } from "@common/utilities/storage/storage";
@@ -64,6 +65,24 @@ export async function getExportData(includeApi: boolean, isFileExport = false): 
 		database,
 		...(corrupted.length > 0 && { corrupted }),
 	};
+}
+
+/**
+ * Downloads everything that is still readable, so a destructive repair never throws away data the user could have kept.
+ */
+export async function downloadExport(includeApi = true): Promise<void> {
+	const exportData = await getExportData(includeApi, true);
+	const data = JSON.stringify(exportData, null, 4);
+	const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+
+	const filename = exportData.corrupted?.length ? "torntools-corrupted.json" : "torntools.json";
+	elementBuilder({
+		type: "a",
+		href: url,
+		attributes: { download: filename },
+	}).click();
+
+	URL.revokeObjectURL(url);
 }
 
 function sanitizeExport(database: ExportDatabasePayload) {

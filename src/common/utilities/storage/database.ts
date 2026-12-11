@@ -4,7 +4,9 @@ import { ttCache } from "@common/utilities/storage/cache";
 import type { DatabaseCache } from "@common/utilities/storage/cache";
 import { DEFAULT_STORAGE, DefaultSetting, getDefaultStorage } from "@common/utilities/storage/default-database";
 import type { DefaultStorageType } from "@common/utilities/storage/default-database";
-import { executeMigrationScripts } from "@common/utilities/storage/migrations";
+import { executeMigrationScripts, MIGRATIONS } from "@common/utilities/storage/migrations";
+import { filterAppliedMigrations, isPreciousKey, readStorage, recoverStorage } from "@common/utilities/storage/recovery";
+import type { StorageProblem } from "@common/utilities/storage/recovery";
 
 export type RecursivePartial<T> = T extends (infer U)[] ? RecursivePartial<U>[] : T extends object ? { [P in keyof T]?: RecursivePartial<T[P]> } : T;
 export type Writable<T> = T extends object ? { -readonly [K in keyof T]: Writable<T[K]> } : T;
@@ -116,6 +118,24 @@ export const storageListeners: StorageListeners = {
 let databaseLoaded = false;
 let databaseLoadPromise: Promise<Omit<Database, "time">> | null = null;
 
+/** Sections that could not be repaired and need a decision from the user. */
+let storageProblems: StorageProblem[] = [];
+let storageRepairs: StorageProblem[] = [];
+
+export function getStorageProblems(): StorageProblem[] {
+	return storageProblems;
+}
+
+/** Sections that were dropped and reset while loading, so the UI can tell the user what it lost. */
+export function getStorageRepairs(): StorageProblem[] {
+	return storageRepairs;
+}
+
+function getRecoveredValue(key: DatabaseKey): unknown {
+	if (key === "migrations") return filterAppliedMigrations(MIGRATIONS, RUNTIME_INFORMATION.getVersion());
+	return getDefaultStorage(DEFAULT_STORAGE)[key];
+}
+
 export async function loadDatabase(force = false): Promise<Omit<Database, "time">> {
 	if (databaseLoaded && !force) {
 		return {
@@ -146,10 +166,13 @@ export async function loadDatabase(force = false): Promise<Omit<Database, "time"
 	if (databaseLoadPromise) return await databaseLoadPromise;
 
 	databaseLoadPromise = (async () => {
-		const database = await ttStorage.get();
-		populateDatabaseVariables(database);
+		const { database, problems } = await readStorage(ttStorage);
+		const remainingProblems = await recoverStorage(ttStorage, database, problems, getRecoveredValue);
+		storageProblems = remainingProblems;
+		storageRepairs = problems.filter((problem) => !remainingProblems.includes(problem));
+		populateDatabaseVariables(database as Database);
 		logger.debug("Database loaded.");
-		return database;
+		return database as Omit<Database, "time">;
 	})();
 
 	try {
@@ -166,7 +189,7 @@ export async function loadDatabase(force = false): Promise<Omit<Database, "time"
 // oxlint-disable-next-line no-unused-vars — might only be temporary unused
 export async function migrateDatabase(force = false, options: { skipSharedSettings?: boolean } = {}): Promise<void> {
 	try {
-		const loadedStorage = await ttStorage.get();
+		const { database: loadedStorage, problems } = await readStorage(ttStorage);
 
 		if (!loadedStorage || !Object.keys(loadedStorage).length) {
 			logger.info("Fresh installation detected, setting up default storage.");
@@ -177,6 +200,13 @@ export async function migrateDatabase(force = false, options: { skipSharedSettin
 
 		const storedVersion = loadedStorage?.version?.current || "5.0.0";
 		const currentVersion = RUNTIME_INFORMATION.getVersion();
+
+		if (problems.some((problem) => problem.key === "migrations")) {
+			loadedStorage.migrations = filterAppliedMigrations(MIGRATIONS, currentVersion);
+		}
+
+		// A corrupt precious section is only ever replaced with the user's consent, so it is left untouched here.
+		const unreadablePreciousKeys = problems.filter((problem) => problem.class === "unreadable" && isPreciousKey(problem.key)).map((problem) => problem.key);
 
 		logger.info(`Migration check: ${storedVersion} -> ${currentVersion}`);
 
@@ -192,6 +222,7 @@ export async function migrateDatabase(force = false, options: { skipSharedSettin
 		migratedStorage.version.current = currentVersion;
 
 		const toWrite: Partial<Database> = { ...migratedStorage };
+		unreadablePreciousKeys.forEach((key) => delete toWrite[key]);
 		if (options.skipSharedSettings) {
 			delete toWrite.settings;
 			delete toWrite.api;
@@ -272,7 +303,7 @@ function populateDatabaseVariables(database: Database) {
 	notifications = database.notifications;
 	migrations = database.migrations;
 
-	ttCache.cache = database.cache;
+	ttCache.cache = database.cache ?? {};
 }
 
 export async function initializeDatabase() {
@@ -399,4 +430,13 @@ export function setLocaldata(data: DatabaseLocaldata) {
 
 export function setFilters(data: DatabaseFilters) {
 	filters = data;
+}
+
+/** Drops a section the user explicitly agreed to lose. */
+export async function discardStorageSection(key: DatabaseKey): Promise<void> {
+	if (!isPreciousKey(key)) throw new Error(`'${key}' is repaired automatically and cannot be discarded.`);
+
+	await ttStorage.remove(key);
+	await ttStorage.set({ [key]: getDefaultStorage(DEFAULT_STORAGE)[key] });
+	await loadDatabase(true);
 }

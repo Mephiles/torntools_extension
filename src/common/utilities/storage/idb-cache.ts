@@ -65,8 +65,9 @@ export async function getCacheEntries(): Promise<CacheEntry[]> {
 	try {
 		const records = await store.run("readonly", (cacheStore) => cacheStore.getAll() as IDBRequest<StoredCacheEntry[]>);
 		return records.map(toCacheEntry);
-	} catch (error) {
-		if (store.isAvailable) throw error;
+	} catch {
+		// The cache is regenerable, so a corrupt database is simply dropped instead of failing the read.
+		await store.destroy();
 		return (await fallbackGetEntries()).map(toCacheEntry);
 	}
 }
@@ -100,8 +101,9 @@ export async function setCacheEntries(entries: CacheEntry[]): Promise<void> {
 				}
 			}
 		});
-	} catch (error) {
-		if (store.isAvailable) throw error;
+	} catch {
+		// The cache is regenerable, so a corrupt database is simply dropped instead of failing the read.
+		await store.destroy();
 		await fallbackApply(entries);
 	}
 }
@@ -114,8 +116,9 @@ export async function removeCacheEntries(section?: string): Promise<void> {
 			await store.run("readwrite", (cacheStore) => cacheStore.delete(IDBKeyRange.bound([section], [section, []])));
 		}
 		await fallbackClear(section);
-	} catch (error) {
-		if (store.isAvailable) throw error;
+	} catch {
+		// The cache is regenerable, so a corrupt database is simply dropped instead of failing the read.
+		await store.destroy();
 		await fallbackClear(section);
 	}
 }

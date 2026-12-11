@@ -1,25 +1,13 @@
 <script lang="ts">
-	import { elementBuilder } from "@common/utilities/dom/dom";
 	import { toast } from "svelte-sonner";
-	import { getExportData, importExportData, parseImportText } from "../export-data";
+	import { downloadExport, importExportData, parseImportText } from "../export-data";
 	import type { ExportData } from "../export-data";
 	import ExportMethod from "../ExportMethod.svelte";
 
 	let fileInput: HTMLInputElement | null = null;
 
 	async function exportData(includeApi: boolean) {
-		const exportData = await getExportData(includeApi, true);
-		const data = JSON.stringify(exportData, null, 4);
-		const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-
-		const filename = exportData.corrupted?.length ? "torntools-corrupted.json" : "torntools.json";
-		elementBuilder({
-			type: "a",
-			href: url,
-			attributes: { download: filename },
-		}).click();
-
-		URL.revokeObjectURL(url);
+		await downloadExport(includeApi);
 	}
 
 	async function importData() {

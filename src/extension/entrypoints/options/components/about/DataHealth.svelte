@@ -1,8 +1,16 @@
 <script lang="ts">
+	import {
+		isUserdataHealthy,
+		isCompanydataHealthy,
+		isFactiondataHealthy,
+		isStockdataHealthy,
+		isTorndataHealthy,
+	} from "@common/utilities/storage/recovery.ts";
 	import { apiStore, companydataStore, factiondataStore, stockdataStore, torndataStore, userdataStore } from "../../stores/database-store.svelte";
-	import { getHealthStatus, isCompanydataHealthy, isFactiondataHealthy, isStockdataHealthy, isTorndataHealthy, isUserdataHealthy } from "./data-health";
+	import { getHealthStatus } from "./data-health";
 	import type { HealthStatus } from "./data-health";
 	import DataHealthCheck from "./DataHealthCheck.svelte";
+	import StorageRepair from "./StorageRepair.svelte";
 
 	type HealthCheck = {
 		label: string;
@@ -47,4 +55,6 @@
 	{:else}
 		<p class="text-muted-foreground mt-2 text-sm">Data health checks are not relevant without an API key configured.</p>
 	{/if}
+
+	<StorageRepair />
 </section>

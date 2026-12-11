@@ -9,7 +9,8 @@
 				{ "message": "Download a data dump from the About page instead of through console code execution.", "contributor": "DeKleineKobini" },
 				{ "message": "Fill in property vault deposits and withdrawals from a URL.", "contributor": "DeKleineKobini" },
 				{ "message": "Temporarily mute notifications from the popup or settings.", "contributor": "DeKleineKobini" },
-				{ "message": "Hide the description banner on bazaars other than your own.", "contributor": "DeKleineKobini" }
+				{ "message": "Hide the description banner on bazaars other than your own.", "contributor": "DeKleineKobini" },
+				{ "message": "Recover from corrupted extension storage from the About page instead of reinstalling.", "contributor": "DeKleineKobini" }
 			],
 			"fixes": [
 				{ "message": "Don't break when trying to map sourcemaps with an invalid line.", "contributor": "DeKleineKobini" },

@@ -13,3 +13,6 @@ export function executeMigrationScripts(_storage: Database, _oldStorage: unknown
 export interface StoredMigration {
 	id: string;
 }
+
+/** Storage recovery derives the applied history from this list, so it has to exist even when no scripts are bundled. */
+export const MIGRATIONS: StoredMigration[] = [];

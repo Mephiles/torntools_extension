@@ -37,6 +37,10 @@ export default defineConfig({
 					label: "Settings",
 					items: [{ autogenerate: { directory: "settings" } }],
 				},
+				{
+					label: "Troubleshooting",
+					items: [{ slug: "troubleshooting/storage-recovery" }],
+				},
 			],
 		}),
 		mdx(),

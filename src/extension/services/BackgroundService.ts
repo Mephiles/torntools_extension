@@ -4,9 +4,11 @@ import { ttStorage } from "@common/utilities/context";
 import type { SerializedLogEntry } from "@common/utilities/logging/remote-logging-entry";
 import { ttCache } from "@common/utilities/storage/cache";
 import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache";
-import type { DatabaseNotes } from "@common/utilities/storage/database";
+import { discardStorageSection as discardDatabaseSection, getStorageProblems, getStorageRepairs, loadDatabase } from "@common/utilities/storage/database";
+import type { DatabaseKey, DatabaseNotes } from "@common/utilities/storage/database";
 import { bumpCacheVersion, getCache, removeCacheEntries, setCacheEntries } from "@common/utilities/storage/idb-cache";
 import { bumpNotesVersion, getNotes, removeNotes, setNotes } from "@common/utilities/storage/idb-notes";
+import type { StorageProblem } from "@common/utilities/storage/recovery";
 import { resetAlarms } from "@extension/entrypoints/background";
 import { dispatchNotification, getNotificationSound, notificationTestPlayer } from "@extension/entrypoints/background/notifications";
 import { timedUpdates } from "@extension/entrypoints/background/updates";
@@ -21,6 +23,13 @@ import { enqueueRemoteLog } from "@/runtime/remote-logging";
 type Alarm = Browser.alarms.Alarm;
 
 type ActionResponse = { success: true } | { success: false; error: any } | { success: false; message: string };
+
+export interface StorageRecoveryResult {
+	/** Sections that were dropped and reset to their defaults while checking. */
+	repaired: StorageProblem[];
+	/** Sections that cannot be repaired without losing data the user may still want. */
+	remaining: StorageProblem[];
+}
 
 export class BackgroundService {
 	async initialize(): Promise<ActionResponse> {
@@ -83,6 +92,35 @@ export class BackgroundService {
 	async removeDatabaseSection(section: string): Promise<ActionResponse> {
 		await ttStorage.remove(section);
 		return { success: true };
+	}
+
+	/**
+	 * Re-reads the storage and repairs everything that can be repaired without losing user data.
+	 */
+	async checkStorage(): Promise<StorageRecoveryResult> {
+		await loadDatabase(true);
+		return { repaired: getStorageRepairs(), remaining: getStorageProblems() };
+	}
+
+	/** Drops a section the user explicitly agreed to lose. */
+	async discardStorageSection(key: DatabaseKey): Promise<ActionResponse> {
+		try {
+			await discardDatabaseSection(key);
+			return { success: true };
+		} catch (error) {
+			return { success: false, error };
+		}
+	}
+
+	/** Last resort: clears everything except the API key and the install id. */
+	async resetStorage(): Promise<ActionResponse> {
+		try {
+			await ttStorage.reset();
+			await loadDatabase(true);
+			return { success: true };
+		} catch (error) {
+			return { success: false, error };
+		}
 	}
 
 	async reinitializeTimers(): Promise<Alarm[]> {

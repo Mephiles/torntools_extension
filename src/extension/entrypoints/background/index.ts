@@ -3,7 +3,7 @@ import { logger } from "@common/utilities/logging/logger";
 import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context";
 import { exposeDebugObjects } from "@common/utilities/pages-debug";
 import { ttCache } from "@common/utilities/storage/cache";
-import { initializeDatabase, loadDatabase, migrateDatabase, storageListeners, version } from "@common/utilities/storage/database";
+import { getStorageProblems, initializeDatabase, loadDatabase, migrateDatabase, storageListeners, version } from "@common/utilities/storage/database";
 import type { Database, RecursivePartial, Writable } from "@common/utilities/storage/database";
 import { noop } from "@common/utilities/utilities";
 import { cleanupNotifications, initializeBackoff } from "@extension/entrypoints/background/notifications";
@@ -39,9 +39,35 @@ function registerShowIconBarsListener() {
 	storageListeners.settings.push(showIconBars);
 }
 
+let storageProblemNotified = false;
+
+/**
+ * Warns about storage that could not be read. Only once per browser session: the corruption stays until the user repairs it,
+ * and the background context is started repeatedly.
+ */
+async function noticeStorageProblems() {
+	if (storageProblemNotified) return;
+
+	await loadDatabase().catch(noop);
+
+	const problems = getStorageProblems();
+	if (!problems.length) return;
+
+	storageProblemNotified = true;
+	logger.warn(`Unreadable storage sections: ${problems.map(({ key }) => key).join(", ")}`);
+
+	await browser.notifications.create("torntools-storage-problems", {
+		type: "basic",
+		iconUrl: browser.runtime.getURL("/images/icon_128.png"),
+		title: "TornTools couldn't read your saved data",
+		message: "Some settings or data may be missing. Open Settings, then About, to repair it.",
+	});
+}
+
 async function onInstall() {
 	await migrateDatabase(true);
 	void initializeDatabase();
+	void noticeStorageProblems().catch(noop);
 	void checkUpdate();
 	void ensureRemoteLoggingInstallId().catch(() => {});
 
@@ -74,6 +100,7 @@ async function checkUpdate() {
 async function onStartup() {
 	await migrateDatabase(false);
 	void initializeDatabase();
+	void noticeStorageProblems().catch(noop);
 	void checkUpdate();
 	void ensureRemoteLoggingInstallId().catch(() => {});
 
