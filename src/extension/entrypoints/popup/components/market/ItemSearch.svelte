@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as Command from "@svelte/components/ui/command";
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils";
 	import type { TornItem } from "tornapi-typescript";
 	import { torndataStore } from "../../stores/database-store.svelte";
 

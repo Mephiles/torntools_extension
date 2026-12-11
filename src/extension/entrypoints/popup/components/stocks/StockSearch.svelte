@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { StocksSortMode } from "@extension/entrypoints/popup/components/stocks/StocksTable.svelte";
-	import * as InputGroup from "@svelte/components/ui/input-group/index.js";
+	import * as InputGroup from "@svelte/components/ui/input-group";
 	import * as Select from "@svelte/components/ui/select";
 	import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlassIcon";
 

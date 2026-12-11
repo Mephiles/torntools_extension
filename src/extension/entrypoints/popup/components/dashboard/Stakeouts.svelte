@@ -7,7 +7,7 @@
 	import CaretRightIcon from "phosphor-svelte/lib/CaretRightIcon";
 	import { browser } from "wxt/browser";
 	import ErrorMessage from "@/entrypoints/popup/components/ErrorMessage.svelte";
-	import type { StakeoutRow as StakeoutRowType } from "./dashboard.svelte.js";
+	import type { StakeoutRow as StakeoutRowType } from "./dashboard.svelte.ts";
 	import StakeoutRow from "./StakeoutRow.svelte";
 
 	let stakeoutsOpen = $state(true);
