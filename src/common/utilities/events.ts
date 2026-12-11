@@ -3,6 +3,7 @@ import type { CRIMES2 } from "@common/pages/crimes2-page";
 import type { PropertiesRoute } from "@common/pages/properties-page";
 import type { AbroadItem } from "@common/pages/travel-abroad-page";
 import { EVENT_HANDLER } from "@common/utilities/context";
+import type { FactionInformation } from "@common/utilities/information/faction-mapping-information.ts";
 import type { TravelCountry, TravelType } from "@common/utilities/torn";
 import { isTabFocused } from "@common/utilities/utilities";
 import type { UserPersonalStatsFull } from "tornapi-typescript";
@@ -87,6 +88,7 @@ export enum EVENT_CHANNELS {
 	ELIMINATION__TEAM_TABLE_CHANGE = "ELIMINATION__TEAM_TABLE_CHANGE",
 	BAZAAR__LOAD_ITEMS = "BAZAAR__LOAD_ITEMS",
 	BAZAAR__INFINITE_SCROLL = "BAZAAR__INFINITE_SCROLL",
+	GLOBAL__FACTION_MAPPING = "GLOBAL__FACTION_MAPPING",
 }
 
 export interface EventPayloads {
@@ -175,6 +177,7 @@ export interface EventPayloads {
 	[EVENT_CHANNELS.ELIMINATION__TEAM_TABLE_CHANGE]: never;
 	[EVENT_CHANNELS.BAZAAR__LOAD_ITEMS]: { data: TornInternalBazaarItems };
 	[EVENT_CHANNELS.BAZAAR__INFINITE_SCROLL]: never;
+	[EVENT_CHANNELS.GLOBAL__FACTION_MAPPING]: { userId: number; information: FactionInformation };
 }
 
 export type CustomEventListener<T extends keyof EventPayloads> = (payload: EventPayloads[T]) => void;

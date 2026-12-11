@@ -1,6 +1,7 @@
 import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utilities/context";
 import { checkDevice, elementBuilder, getSearchParameters, isElement, isHTMLElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
 import { requireChatsLoaded, requireCondition, requireContent } from "@common/utilities/dom/requires";
 import {
 	SELECTOR_CHAT_ROOT,
@@ -12,6 +13,7 @@ import {
 } from "@common/utilities/dom/selectors/chat-selectors";
 import { updateTimers } from "@common/utilities/dom/timers";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { saveFactionMapping } from "@common/utilities/information/faction-mapping-information.ts";
 import { logger } from "@common/utilities/logging/logger";
 import { loadDatabase, settings, storageListeners } from "@common/utilities/storage/database";
 import { getPage } from "@common/utilities/torn";
@@ -156,4 +158,45 @@ export function runGlobalPageScripts() {
 		handleFocus();
 	});
 	requireContent().then(() => FEATURE_MANAGER.createPopup());
+	addFetchListener(({ detail: { page, json, fetch } }) => {
+		if (page !== "page") return;
+
+		const params = new URL(fetch.url).searchParams;
+		const sid = params.get("sid");
+		if (isUserMiniProfile(sid, json) && json.user.faction !== null) {
+			saveFactionMapping(json.user.userID, { id: json.user.faction.id });
+		}
+	});
+}
+
+export interface TornInternalUserMiniProfile {
+	currentUser: { playerName: string; userID: number; money: number; canSendAnonymously: true; loggedIn: true };
+	user: {
+		userID: number;
+		faction: { id: number; tag: string; tagImage: string; rank: string } | null;
+		playerName: string;
+		profileImage: string;
+		honorID: number;
+		honorStyle: string;
+		level: number;
+		rank: { userRank: string; userTitle: string };
+		age: string;
+		role: string;
+		isFriend: boolean;
+		isEnemy: boolean;
+		isTarget: boolean;
+		signUp: number;
+		lastAction: { seconds: number };
+		sendMoneyWarning: unknown;
+	};
+	icons: { id: number; type: string; title: string; description?: string; url?: string }[];
+	profileButtons: {
+		buttons: Record<string, { state: string; message: string; link: string; actionDescription: string }>;
+	};
+	userStatus: { status: { type: string }; trait: { loot: unknown } };
+	settings: { showImages: boolean };
+}
+
+export function isUserMiniProfile(sid: string | null, _json: any): _json is TornInternalUserMiniProfile {
+	return sid === "UserMiniProfile";
 }

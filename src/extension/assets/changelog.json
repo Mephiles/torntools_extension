@@ -75,7 +75,8 @@
 				{ "message": "Show a warning text if you selected a custom sound but have non uploaded yet.", "contributor": "DeKleineKobini" },
 				{ "message": "Log a warning with more details when the userdata was rejected because it's deemed invalid.", "contributor": "DeKleineKobini" },
 				{ "message": "Link the source of the car recommendations for 'Race Car Selector'.", "contributor": "DeKleineKobini" },
-				{ "message": "Allow presets to be used for 'Properties Filter'.", "contributor": "DeKleineKobini" }
+				{ "message": "Allow presets to be used for 'Properties Filter'.", "contributor": "DeKleineKobini" },
+				{ "message": "Start collecting user and faction mapping (locally) for a future feature to work smoother.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
 			"technical": [

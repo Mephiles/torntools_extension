@@ -1,3 +1,30 @@
+import { getSearchParameters } from "@common/utilities/dom/dom";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
+import { saveFactionMapping } from "@common/utilities/information/faction-mapping-information.ts";
+
+export let userId: number | undefined;
+
+export function setupAttackLoaderPage() {
+	userId = parseInt(getSearchParameters().get("user2ID")!);
+	addFetchListener(({ detail: { page, json, fetch } }) => {
+		if (page !== "page") return;
+
+		const params = new URL(fetch.url).searchParams;
+		const sid = params.get("sid")!;
+
+		if (isAttackData(sid, json)) {
+			saveFactionMapping(
+				json.DB.defenderUser.userID,
+				json.DB.defenderUser.factionID !== 0 ? { id: json.DB.defenderUser.factionID } : { factionless: true },
+			);
+			saveFactionMapping(
+				json.DB.attackerUser.userID,
+				json.DB.attackerUser.factionID !== 0 ? { id: json.DB.attackerUser.factionID } : { factionless: true },
+			);
+		}
+	});
+}
+
 export interface TornInternalAttackData {
 	DB: {
 		currentClips: unknown[];

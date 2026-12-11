@@ -1,3 +1,4 @@
+import { setupAttackLoaderPage } from "@common/pages/attack-loader-page.ts";
 import { setupAuctionHousePage } from "@common/pages/auction-house-page";
 import { setupBazaarPage } from "@common/pages/bazaar-page.ts";
 import { setupBountiesPage } from "@common/pages/bounties-page";
@@ -33,9 +34,9 @@ import AlcoholNerveFeature from "@features/alcohol-nerve/alcohol-nerve";
 import AlignLeftFeature from "@features/align-left/align-left";
 import ArmoryFilterFeature from "@features/armory-filter/armory-filter";
 import ArmoryWorthFeature from "@features/armory-worth/armory-worth";
-import AttackTimeoutWarningFeature from "@features/attack-timeout-warning/attack-timeout-warning";
 import "@common/utils/global/globalStyle.css";
 import "@common/utils/global/globalVariables.css";
+import AttackTimeoutWarningFeature from "@features/attack-timeout-warning/attack-timeout-warning";
 import AuctionHouseFilterFeature from "@features/auction-house-filter/auction-house-filter";
 import AuctionHouseMovePaginationFeature from "@features/auction-house-move-pagination/auction-house-move-pagination";
 import AveragePersonalStatFeature from "@features/average-personal-stat/average-personal-stat";
@@ -529,6 +530,7 @@ export function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new StatusIndicatorFeature());
 		FEATURE_MANAGER.registerFeature(new UserAliasProfileFeature());
 	} else if (page === "attack") {
+		setupAttackLoaderPage();
 		FEATURE_MANAGER.registerFeature(new StatsEstimateAttacksFeature());
 		FEATURE_MANAGER.registerFeature(new HideAttackButtonsFeature());
 		FEATURE_MANAGER.registerFeature(new AttackTimeoutWarningFeature());
