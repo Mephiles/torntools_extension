@@ -13,6 +13,8 @@ import type { SpecialGymsCalcResult } from "./stats-calculations";
 import { calculateSpecialGymsData } from "./stats-calculations";
 import type { StatsWatcher } from "./stats-watcher";
 import { createStatsWatcher } from "./stats-watcher";
+import type { TrainLimitGuard } from "./train-limit";
+import { createTrainLimitGuard } from "./train-limit";
 
 function createGymContentManager(gymsDataFn: () => SpecialGymsCalcResult) {
 	const propertiesContainer = findElement('[class*="gymContent___"] > [class*="properties___"]');
@@ -56,6 +58,7 @@ type GymContentManager = ReturnType<typeof createGymContentManager>;
 let specialGymsInfo: unknown;
 let statsWatcher: StatsWatcher;
 let gymContentManager: GymContentManager | undefined;
+let trainLimitGuard: TrainLimitGuard | undefined;
 
 async function startFeature() {
 	let selectedSpecialGym1 = $state(filters.gym.specialist1 as SpecialGym | "none");
@@ -68,6 +71,13 @@ async function startFeature() {
 	statsWatcher.onChange((statsExist) => {
 		if (statsExist) {
 			stats = statsWatcher.readStats();
+
+			trainLimitGuard =
+				trainLimitGuard ??
+				createTrainLimitGuard(
+					() => stats!,
+					() => gymsData!,
+				);
 
 			if (!specialGymsInfo && stats) {
 				const root = findElement("#gymroot");
@@ -82,12 +92,14 @@ async function startFeature() {
 						},
 						set selectedSpecialGym1(value) {
 							selectedSpecialGym1 = value;
+							setTimeout(() => trainLimitGuard?.refresh(), 0);
 						},
 						get selectedSpecialGym2() {
 							return selectedSpecialGym2;
 						},
 						set selectedSpecialGym2(value) {
 							selectedSpecialGym2 = value;
+							setTimeout(() => trainLimitGuard?.refresh(), 0);
 						},
 						get gymsData() {
 							return gymsData!;
@@ -97,11 +109,14 @@ async function startFeature() {
 			}
 
 			gymContentManager = gymContentManager ?? createGymContentManager(() => gymsData!);
+			trainLimitGuard.refresh();
 		} else {
 			unmount(specialGymsInfo as Parameters<typeof unmount>[0]);
 			gymContentManager?.dispose();
+			trainLimitGuard?.dispose();
 			specialGymsInfo = undefined;
 			gymContentManager = undefined;
+			trainLimitGuard = undefined;
 		}
 	});
 }

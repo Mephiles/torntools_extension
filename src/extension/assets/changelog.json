@@ -4,7 +4,13 @@
 		"title": "Beta",
 		"date": false,
 		"logs": {
-			"features": [{ "message": "Show directors a reminder when company funds are outside a set range.", "contributor": "Silverdark" }],
+			"features": [
+				{ "message": "Show directors a reminder when company funds are outside a set range.", "contributor": "Silverdark" },
+				{
+					"message": "Disable the gym train button for a stat when the estimated gain would break the selected specialist gym requirements (opt-in).",
+					"contributor": "DeKleineKobini"
+				}
+			],
 			"fixes": [],
 			"changes": [],
 			"removed": [],

@@ -1,0 +1,135 @@
+import { findElement } from "@common/utilities/dom/find-elements";
+import { formatNumber } from "@common/utilities/formatting";
+import { settings, torndata, userdata } from "@common/utilities/storage/database";
+import { getUserBar } from "@common/utilities/torn";
+import { estimateGymGains, gymPerkMultiplier } from "@features/gym-gain-estimate/gym-gain-calculation";
+import { battleStats } from "./models/battle-stat";
+import type { BattleStat } from "./models/battle-stat";
+import type { SpecialGymsCalcResult } from "./stats-calculations";
+
+type StatKey = "strength" | "defense" | "speed" | "dexterity";
+
+interface TrainButtonGuard {
+	/** Whether the current `disabled` attribute was set by us, instead of by the game. */
+	applied: boolean;
+	originalTitle: string;
+	observer: MutationObserver;
+}
+
+/** Disables the train button of a stat when the estimated gain would exceed the amount the selected specialist gyms allow. */
+export function createTrainLimitGuard(getStats: () => Record<BattleStat, number>, getGymsData: () => SpecialGymsCalcResult) {
+	const guards = new WeakMap<HTMLButtonElement, TrainButtonGuard>();
+	const buttons = new Set<HTMLButtonElement>();
+	let properties: Element | undefined;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	function scheduleRefresh() {
+		clearTimeout(timer);
+		timer = setTimeout(refresh, 0);
+	}
+
+	function stopListening() {
+		properties?.removeEventListener("input", scheduleRefresh);
+		properties?.removeEventListener("click", scheduleRefresh);
+		properties = undefined;
+	}
+
+	function startListening(element: Element) {
+		if (properties === element) return;
+
+		stopListening();
+		properties = element;
+		element.addEventListener("input", scheduleRefresh);
+		element.addEventListener("click", scheduleRefresh);
+	}
+
+	function apply(button: HTMLButtonElement, shouldDisable: boolean, message: string) {
+		let guard = guards.get(button);
+
+		if (!guard) {
+			const created: TrainButtonGuard = { applied: false, originalTitle: button.title, observer: undefined! };
+			created.observer = new MutationObserver(() => {
+				// The game changed the attribute itself, so the button is no longer ours to enable.
+				if (button.disabled !== created.applied) created.applied = false;
+			});
+			created.observer.observe(button, { attributes: true, attributeFilter: ["disabled"] });
+			guards.set(button, created);
+			buttons.add(button);
+			guard = created;
+		}
+
+		if (shouldDisable) {
+			if (!button.disabled) {
+				button.disabled = true;
+				guard.applied = true;
+			}
+
+			button.title = message;
+		} else {
+			if (guard.applied) {
+				button.disabled = false;
+				guard.applied = false;
+			}
+
+			button.title = guard.originalTitle;
+		}
+	}
+
+	function refresh() {
+		timer = undefined;
+
+		const list = findElement('[class*="gymContent___"] > [class*="properties___"]', document, true);
+		if (!list) return;
+
+		startListening(list);
+
+		const enabled = settings.pages.gym.specialistDisableTrain;
+		const gymsData = getGymsData();
+		const stats = getStats();
+		const logo = findElement<HTMLImageElement>("#gymroot img[class*='logo_']", document, true);
+		const gym = logo ? torndata.gyms?.find((item) => item.name === logo.alt) : undefined;
+		const happy = enabled && gym ? getUserBar("happy")[0] : 0;
+		const perksAvailable = enabled && settings.apiUsage.user.perks && userdata.perks;
+
+		for (const battleStat of battleStats) {
+			const row = findElement(`[class*="${battleStat.toLowerCase()}___"]`, list, true);
+			const button = row ? findElement<HTMLButtonElement>("button[class*='torn-btn']", row, true) : null;
+			const input = row ? findElement<HTMLInputElement>("input[type='text']", row, true) : null;
+			if (!button || !input) continue;
+
+			const headroom = gymsData.type === "success" ? gymsData.missing[battleStat] + gymsData.available[battleStat] : Infinity;
+			const trains = Number.parseInt(input.value, 10) || 0;
+
+			if (!enabled || !gym || !Number.isFinite(headroom) || trains <= 0) {
+				apply(button, false, "");
+				continue;
+			}
+
+			const statKey = battleStat.toLowerCase() as StatKey;
+			const multiplier = perksAvailable ? gymPerkMultiplier(Object.values(userdata.perks).flat(), statKey) : 1;
+			const gain = estimateGymGains(stats[battleStat], happy, gym.modifiers[statKey], gym.energy_cost, trains, multiplier, statKey).total;
+
+			apply(button, gain > headroom, `Training this would break your specialist gym requirement (allowed gain: ${formatNumber(headroom)}).`);
+		}
+	}
+
+	function dispose() {
+		clearTimeout(timer);
+		timer = undefined;
+		stopListening();
+
+		for (const button of buttons) {
+			const guard = guards.get(button);
+			guard?.observer.disconnect();
+
+			if (guard?.applied) button.disabled = false;
+			button.title = guard?.originalTitle ?? "";
+		}
+
+		buttons.clear();
+	}
+
+	return { refresh, dispose };
+}
+
+export type TrainLimitGuard = ReturnType<typeof createTrainLimitGuard>;

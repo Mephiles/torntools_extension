@@ -560,6 +560,12 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 
 	// Section: gym
 	{ path: "settings.pages.gym.specialist", label: "Show specialist gym requirements", group: "qol", section: "gym" },
+	{
+		path: "settings.pages.gym.specialistDisableTrain",
+		label: "Disable training stats that would break specialist gym requirements",
+		group: "qol",
+		section: "gym",
+	},
 	{ path: "settings.pages.gym.disableStats", label: "Allow stats to be disabled in gym", group: "qol", section: "gym" },
 	{ path: "settings.pages.gym.gainEstimate", label: "Show estimated gym gains", group: "qol", section: "gym" },
 	{ path: "settings.pages.gym.steadfast", label: "Show current steadfast bonus for each stat", group: "qol", section: "gym" },

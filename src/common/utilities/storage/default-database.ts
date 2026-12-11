@@ -461,6 +461,7 @@ export const DEFAULT_STORAGE = {
 			},
 			gym: {
 				specialist: new DefaultSetting("boolean", true),
+				specialistDisableTrain: new DefaultSetting("boolean", false),
 				disableStats: new DefaultSetting("boolean", true),
 				graph: new DefaultSetting("boolean", true),
 				steadfast: new DefaultSetting("boolean", true),
