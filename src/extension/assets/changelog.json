@@ -69,7 +69,8 @@
 				{ "message": "Don't cut off as much context for the remote logging.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run features when not logged in.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run features when we detect the Cloudflare challenge.", "contributor": "DeKleineKobini" },
-				{ "message": "Send the stack trace of remotely logged errors as a proper stack trace instead of plain text.", "contributor": "DeKleineKobini" }
+				{ "message": "Send the stack trace of remotely logged errors as a proper stack trace instead of plain text.", "contributor": "DeKleineKobini" },
+				{ "message": "Avoid an error on an empty or closed bazaar.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "There is now a way to delete your custom sound.", "contributor": "DeKleineKobini" },

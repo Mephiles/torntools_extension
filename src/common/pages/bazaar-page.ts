@@ -1,6 +1,6 @@
 import { isHTMLElement } from "@common/utilities/dom/dom";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
+import { requireDOMContentLoaded, requireElementOptionally } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
 export async function setupBazaarPage() {
@@ -18,7 +18,9 @@ export async function setupBazaarPage() {
 }
 
 async function registerScrollContainer() {
-	const scrollContainer = await requireElement("[class*='itemsContainner___'] > div:not([class]) > div");
+	const scrollContainer = await requireElementOptionally("[class*='itemsContainner___'] > div:not([class]) > div");
+	// A closed or empty bazaar has no item list, so there is nothing to scroll.
+	if (!scrollContainer) return;
 
 	new MutationObserver((mutations) => {
 		const nodes = mutations

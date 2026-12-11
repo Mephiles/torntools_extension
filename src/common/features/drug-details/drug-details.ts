@@ -2,7 +2,7 @@ import { extractArmorySubcategory, isInternalFaction } from "@common/pages/facti
 import { elementBuilder, isElement, isHTMLElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { convertToNumber } from "@common/utilities/formatting";
 import { logger } from "@common/utilities/logging/logger";
@@ -61,7 +61,10 @@ function setupXHR(options = {}) {
 }
 
 function addMutationObserver(selector: string) {
-	requireElement(selector).then(() => {
+	requireElementOptionally(selector).then((container) => {
+		// A closed or empty bazaar has no item list, so there is nothing to watch.
+		if (!container) return;
+
 		new MutationObserver(async (mutations) => {
 			const viewMutations = mutations.filter((mutation) =>
 				Array.from(mutation.addedNodes).some((node) => isElement(node) && Array.from(node.classList).some((c) => c.startsWith("view_"))),
@@ -96,7 +99,7 @@ function addMutationObserver(selector: string) {
 			}
 
 			showDetails(id, { target }).catch((error) => logger.error("Couldn't show drug details.", error));
-		}).observe(findElement(selector), { subtree: true, childList: true });
+		}).observe(container, { subtree: true, childList: true });
 	});
 }
 
