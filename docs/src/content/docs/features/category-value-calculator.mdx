@@ -5,18 +5,16 @@ description: Shows the total value of the items you own in a category on the ite
 
 import { Aside } from "@astrojs/starlight/components";
 
-The Category Value Calculator adds a container to your items page that totals the value of the items you own in one
-category, using either their market value, their sell value, or whichever of the two is higher.
+The Category Value Calculator adds a container to your items page that totals the value of the items you own in one category, using either their market value,
+their sell value, or whichever of the two is higher.
 
 ## How It Works
 
 1. Pick a category and a price mode, then press **Calculate**.
-2. The extension fetches that category from Torn's `user/inventory` API. Torn caches this selection for 15 minutes from
-   the timestamp it returns, and the extension caches it for exactly that long, so quantities are exact, including
-   equipped items.
+2. The extension fetches that category from Torn's `user/inventory` API. Torn caches this selection for 15 minutes from the timestamp it returns, and the
+   extension caches it for exactly that long, so quantities are exact, including equipped items.
 3. Each item is priced with Torn's item data: the market value (`market_price`) or the sell value (`sell_price`).
-4. The table lists every owned item in the category with its quantity, the applied price and its total. The totals row
-   on top sums the quantities and the value.
+4. The table lists every owned item in the category with its quantity, the applied price and its total. The totals row on top sums the quantities and the value.
 5. Items without a usable price are counted as zero and listed below the table so the totals never silently lie.
 6. The line above the table shows how long ago Torn generated the data.
 

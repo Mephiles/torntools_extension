@@ -15,8 +15,8 @@ hero:
           variant: minimal
 ---
 
-TornTools enhances the Torn.com experience with a wide range of quality-of-life improvements, including API
-integrations, notifications, advanced filters, UI enhancements, and automation helpers.
+TornTools enhances the Torn.com experience with a wide range of quality-of-life improvements, including API integrations, notifications, advanced filters, UI
+enhancements, and automation helpers.
 
 Available on [Chrome](https://chrome.google.com/webstore/detail/torn-tools/hjpaapdjcgbmeikfnahipphknonhlhib),
 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/torn-tools/), and

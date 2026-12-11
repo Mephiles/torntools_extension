@@ -2,10 +2,11 @@
 	"useTabs": true,
 	"tabWidth": 4,
 	"printWidth": 160,
+	"proseWrap": "always",
 	"sortImports": {
 		"newlinesBetween": false
 	},
 	"sortTailwindcss": true,
 	"svelte": true,
-	"ignorePatterns": [".github/**", "bun.lock"]
+	"ignorePatterns": [".github/**", "bun.lock", "LICENSE.md"]
 }
