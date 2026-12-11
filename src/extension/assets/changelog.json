@@ -1,8 +1,13 @@
 [
 	{
-		"version": { "major": 9, "minor": 5, "build": 0 },
+		"version": { "major": 9, "minor": 5, "build": 1 },
 		"title": "Beta",
 		"date": false,
+		"logs": { "features": [], "fixes": [], "changes": [], "removed": [], "technical": [] }
+	},
+	{
+		"version": { "major": 9, "minor": 5, "build": 0 },
+		"date": "2026/12/11",
 		"logs": {
 			"features": [
 				{ "message": "Optionally send logs to our logging server for debugging purposes, with 72-hour sessions.", "contributor": "DeKleineKobini" },
@@ -15,10 +20,7 @@
 			"fixes": [
 				{ "message": "Don't break when trying to map sourcemaps with an invalid line.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run any content scripts on editor.torn.com (the image host).", "contributor": "DeKleineKobini" },
-				{
-					"message": "Resolve the built-in notification sounds not playing in some browsers.",
-					"contributor": "DeKleineKobini"
-				},
+				{ "message": "Resolve the built-in notification sounds not playing in some browsers.", "contributor": "DeKleineKobini" },
 				{ "message": "Correct the 'Blackjack Strategy' suggestion for splitting eights against an 8 and 9.", "contributor": "DeKleineKobini" },
 				{ "message": "Show the gym gain estimate as soon as the gym page has loaded.", "contributor": "DeKleineKobini" },
 				{ "message": "Keep the export working when Firefox's extension storage is corrupted.", "contributor": "DeKleineKobini" },
@@ -37,18 +39,9 @@
 				},
 				{ "message": "Highlight the temporary weapon that 'Quick Items' equipped.", "contributor": "mavri" },
 				{ "message": "Avoid an error on the racing page when in a race.", "contributor": "DeKleineKobini" },
-				{
-					"message": "Properly show the crime reward icons on Firefox when the OC filter hides a row.",
-					"contributor": "DeKleineKobini"
-				},
-				{
-					"message": "Don't show raw HTML tags like <b> in the popup status icon tooltips.",
-					"contributor": "DeKleineKobini"
-				},
-				{
-					"message": "Prevent tracking the same user or faction twice, which broke the stakeouts in the popup.",
-					"contributor": "DeKleineKobini"
-				},
+				{ "message": "Properly show the crime reward icons on Firefox when the OC filter hides a row.", "contributor": "DeKleineKobini" },
+				{ "message": "Don't show raw HTML tags like <b> in the popup status icon tooltips.", "contributor": "DeKleineKobini" },
+				{ "message": "Prevent tracking the same user or faction twice, which broke the stakeouts in the popup.", "contributor": "DeKleineKobini" },
 				{
 					"message": "Don't serialize the whole page for every element wait, which caused lag on large pages like the ranked war report.",
 					"contributor": "DeKleineKobini"
@@ -81,7 +74,6 @@
 				{ "message": "Allow presets to be used for 'Properties Filter'.", "contributor": "DeKleineKobini" },
 				{ "message": "Start collecting user and faction mapping (locally) for a future feature to work smoother.", "contributor": "DeKleineKobini" }
 			],
-			"removed": [],
 			"technical": [
 				{ "message": "Cleanup old database keys that are no longer used.", "contributor": "DeKleineKobini" },
 				{ "message": "Minor change in 'Company Addiction' to make it easier to read.", "contributor": "DeKleineKobini" },
