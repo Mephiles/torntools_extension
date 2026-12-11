@@ -34,7 +34,6 @@ on:
 
 concurrency:
     group: release-${{ github.repository }}
-    cancel-in-progress: true
 
 jobs:
     publish:
