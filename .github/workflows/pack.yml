@@ -117,8 +117,13 @@ jobs:
             - name: Run tests
               run: bun test
 
-            - name: Build extension
-              run: bun run zip
+            - name: Build Chrome extension
+              run: bun run zip:chrome
+              if: ${{ inputs.release_github || inputs.publish_cws || inputs.publish_mea }}
+
+            - name: Build Firefox extension
+              run: bun run zip:firefox
+              if: ${{ inputs.release_github || inputs.publish_amo }}
 
             - name: Github Release
               uses: ncipollo/release-action@v1
