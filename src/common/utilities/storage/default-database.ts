@@ -468,6 +468,7 @@ export const DEFAULT_STORAGE = {
 				gainEstimate: new DefaultSetting("boolean", true),
 				progress: new DefaultSetting("boolean", true),
 				titles: new DefaultSetting("boolean", true),
+				switchGym: new DefaultSetting("boolean", false),
 			},
 			lottery: {
 				chance: new DefaultSetting("boolean", true),

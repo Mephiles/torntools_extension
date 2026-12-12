@@ -9,6 +9,10 @@
 				{
 					"message": "Disable the gym train button for a stat when the estimated gain would break the selected specialist gym requirements (opt-in).",
 					"contributor": "DeKleineKobini"
+				},
+				{
+					"message": "Turn the gym train button into a switch button when another gym you own trains that stat better.",
+					"contributor": "DeKleineKobini"
 				}
 			],
 			"fixes": [],

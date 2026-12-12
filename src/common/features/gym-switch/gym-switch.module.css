@@ -1,0 +1,11 @@
+.switch-button {
+	/* Torn and gym-disable-stats paint a full-row overlay over locked stats, which would swallow the click. */
+	position: relative;
+	z-index: 2;
+	pointer-events: auto;
+	width: 100%;
+}
+
+.hidden {
+	display: none !important;
+}
