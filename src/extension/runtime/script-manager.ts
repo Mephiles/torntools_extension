@@ -177,6 +177,7 @@ import NoConfirmAbroadBuyFeature from "@features/no-confirm/no-confirm-abroad-bu
 import NoConfirmItemsFeature from "@features/no-confirm/no-confirm-items";
 import NoConfirmPointsMarketFeature from "@features/no-confirm/no-confirm-points-market";
 import NoConfirmPropertiesFeature from "@features/no-confirm/no-confirm-properties";
+import StockDividendNoConfirmFeature from "@features/no-confirm/no-confirm-stock-dividend";
 import NoConfirmTradeFeature from "@features/no-confirm/no-confirm-trade";
 import NoOutsideLinkAlertFeature from "@features/no-outside-link-alert/no-outside-link-alert";
 import NPCLootTimesFeature from "@features/npc-loot-times/npc-loot-times";
@@ -555,6 +556,7 @@ export function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new TotalPortfolioValueFeature());
 		FEATURE_MANAGER.registerFeature(new StocksMoneyInputFeature());
 		FEATURE_MANAGER.registerFeature(new CostToNextStockFeature());
+		FEATURE_MANAGER.registerFeature(new StockDividendNoConfirmFeature());
 	} else if (page === "personalstats") {
 		FEATURE_MANAGER.registerFeature(new AveragePersonalStatFeature());
 	} else if (page === "racing") {

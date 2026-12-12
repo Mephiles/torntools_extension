@@ -18,6 +18,7 @@
 			<StorageSwitch path="settings.scripts.noConfirm.pointsMarketRemove" label="Removing points from the market" />
 			<StorageSwitch path="settings.scripts.noConfirm.abroadItemBuy" label="Buying items abroad" disabled description="Disabled until further notice." />
 			<StorageSwitch path="settings.scripts.noConfirm.propertiesSell" label="Selling your properties" />
+			<StorageSwitch path="settings.scripts.noConfirm.stockDividend" label="Collecting stock dividends" />
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 </div>

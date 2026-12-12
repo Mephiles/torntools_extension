@@ -13,7 +13,8 @@
 				{
 					"message": "Turn the gym train button into a switch button when another gym you own trains that stat better.",
 					"contributor": "DeKleineKobini"
-				}
+				},
+				{ "message": "Collect stock dividends by clicking the dividend tab, without opening the panel.", "contributor": "DeKleineKobini" }
 			],
 			"fixes": [],
 			"changes": [],

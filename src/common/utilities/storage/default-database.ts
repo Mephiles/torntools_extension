@@ -549,6 +549,7 @@ export const DEFAULT_STORAGE = {
 				pointsMarketBuy: new DefaultSetting("boolean", false),
 				abroadItemBuy: new DefaultSetting("boolean", true),
 				propertiesSell: new DefaultSetting("boolean", false),
+				stockDividend: new DefaultSetting("boolean", false),
 			},
 			achievements: {
 				show: new DefaultSetting("boolean", true),

@@ -583,6 +583,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	{ path: "settings.scripts.noConfirm.pointsMarketRemove", label: "No confirm: Removing points from the market", group: "qol", section: "speed" },
 	{ path: "settings.scripts.noConfirm.abroadItemBuy", label: "No confirm: Buying items abroad", group: "qol", section: "speed" },
 	{ path: "settings.scripts.noConfirm.propertiesSell", label: "No confirm: Selling your properties", group: "qol", section: "speed", keywords: ["property"] },
+	{
+		path: "settings.scripts.noConfirm.stockDividend",
+		label: "No confirm: Collecting stock dividends",
+		group: "qol",
+		section: "speed",
+		keywords: ["stock", "dividend"],
+	},
 
 	// Section: racing
 	{ path: "settings.pages.racing.winPercentage", label: "Show win percentage of each car", group: "qol", section: "racing", keywords: ["racing"] },

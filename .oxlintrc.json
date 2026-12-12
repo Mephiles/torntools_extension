@@ -78,6 +78,7 @@
 			}
 		],
 		"typescript/consistent-return": "off",
+		"typescript/consistent-type-definitions": "warn",
 		"typescript/consistent-type-imports": "warn",
 		"typescript/no-base-to-string": "off",
 		"typescript/no-deprecated": "warn",
