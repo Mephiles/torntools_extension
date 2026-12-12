@@ -571,6 +571,8 @@ export const DEFAULT_STORAGE = {
 					race: new DefaultSetting("boolean", true),
 					education: new DefaultSetting("boolean", true),
 					trainsAvailable: new DefaultSetting<number | null>("number", 20),
+					companyFundsMin: new DefaultSetting<number | null>("number", null),
+					companyFundsMax: new DefaultSetting<number | null>("number", null),
 				},
 			},
 			lastAction: {
