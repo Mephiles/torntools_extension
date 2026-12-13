@@ -8,6 +8,7 @@ import { TO_MILLIS } from "@common/utilities/utilities";
 import SpecialistGymsFeature from "@features/specialist-gyms/specialist-gyms.svelte";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context.ts";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
 import { optionalAPIKey } from "@userscripts/runtime/script-fetch.ts";
 import type { TornGymsResponse } from "tornapi-typescript";
@@ -17,6 +18,7 @@ import settingsManifest from "./settings-manifest.ts";
 	registerCoreUserscriptContext();
 	await registerDatabaseUserscriptContext("tt_sg", settingsManifest);
 	registerNetworkUserscriptContext();
+	registerInjectorUserscriptContext();
 
 	optionalAPIKey();
 
