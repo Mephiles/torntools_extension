@@ -25,7 +25,7 @@ function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.FF_SCOUTER_GAUGE, () => filter?.runScoped({ sections: ["ffScore"] }));
 }
 
-type AbroadPeopleFilterState = {
+interface AbroadPeopleFilterState {
 	enabled: boolean;
 	activity: string[];
 	faction: string;
@@ -34,7 +34,7 @@ type AbroadPeopleFilterState = {
 	level: { start: number; end: number };
 	statsEstimates: string[] | undefined;
 	ffScore: { min: number; max: number } | undefined;
-};
+}
 
 async function addFilterContainer() {
 	await requireElement(".users-list");

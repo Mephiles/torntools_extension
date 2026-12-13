@@ -14,10 +14,10 @@ if (!process.cwd().endsWith(WORKING_DIRECTORY)) {
 	process.chdir(WORKING_DIRECTORY);
 }
 
-type ApiErrorResponse = {
+interface ApiErrorResponse {
 	code: number;
 	error: string;
-};
+}
 
 type ApiResult = TornItemsResponse | ApiErrorResponse;
 

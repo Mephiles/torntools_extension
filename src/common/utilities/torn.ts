@@ -1838,11 +1838,11 @@ export function getStockIncrement(required: number, stocks: number) {
 	return Math.log2(Math.floor(stocks / required) + 1);
 }
 
-export type CostToNextStockBlock = {
+export interface CostToNextStockBlock {
 	cost: number;
 	sharesNeeded: number;
 	nextLevel: number;
-};
+}
 
 /**
  * Money and shares still needed to reach the next stock benefit block.

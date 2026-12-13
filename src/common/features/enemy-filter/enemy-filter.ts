@@ -17,13 +17,13 @@ let filterSetupComplete = false;
 let listObserver: MutationObserver;
 let tableObserver: MutationObserver;
 
-type EnemyFilterState = {
+interface EnemyFilterState {
 	enabled: boolean;
 	activity: string[];
 	level: SliderRange;
 	estimates: string[];
 	ffScore: { min: number; max: number } | undefined;
-};
+}
 
 async function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.STATS_ESTIMATED, ({ row }) => filter?.runScoped({ rows: [row], sections: ["statsEstimates"] }));

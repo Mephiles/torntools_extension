@@ -4,13 +4,13 @@
 	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
 	import { cn } from "@svelte/utils";
 
-	type Cooldown = {
+	interface Cooldown {
 		id: string;
 		label: string;
 		value: string;
 		href: string;
 		color: string;
-	};
+	}
 
 	const { now }: { now: number } = $props();
 

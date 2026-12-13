@@ -14,7 +14,9 @@ import "./quick-items-common.css";
 
 const IRRADIATED_BLOOD_BAG = 1012;
 
-export type QuickItem = { id: QuickItemId };
+export interface QuickItem {
+	id: QuickItemId;
+}
 export type QuickItemId = number | string;
 
 export function parseQuickItemId(value: string): QuickItemId {

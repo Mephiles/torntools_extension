@@ -101,7 +101,7 @@ export function requireCondition<T = any>(condition: RequireConditionFn<T>, part
 	});
 }
 
-type RequireElementOptions = {
+interface RequireElementOptions {
 	invert: boolean;
 	parent: Element | Document;
 	timeout: number;
@@ -109,7 +109,7 @@ type RequireElementOptions = {
 		childList: boolean;
 		subtree: boolean;
 	};
-};
+}
 
 function checkListener(listener: PendingListener, entry: ObserverEntry): boolean {
 	const element = findElement(listener.selector, listener.parent, true);

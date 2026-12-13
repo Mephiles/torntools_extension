@@ -1,1 +1,4 @@
-export type CalculatorItem = { id: string; amount: number };
+export interface CalculatorItem {
+	id: string;
+	amount: number;
+}

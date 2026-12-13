@@ -9,7 +9,10 @@
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";
 
-	type PendingAlly = { rowId: number; value: string };
+	interface PendingAlly {
+		rowId: number;
+		value: string;
+	}
 
 	let pendingAllies = $state<PendingAlly[]>([]);
 	let nextPendingAllyId = 0;

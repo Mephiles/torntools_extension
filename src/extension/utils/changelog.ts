@@ -3,14 +3,14 @@ import { CONTRIBUTOR_COLORS, getContributor } from "@common/utilities/team";
 import { MONTHS } from "@common/utilities/utilities";
 import changelog from "@/assets/changelog.json";
 
-export type ChangelogEntry = {
+export interface ChangelogEntry {
 	version: { major: number; minor: number; build: number };
 	title?: string;
 	date: false | Date;
 	logs: {
 		[section: string]: { message: string | string[]; contributor?: string }[];
 	};
-};
+}
 
 export function readableChangelog() {
 	return changelog.map((entry) => {

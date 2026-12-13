@@ -34,7 +34,7 @@ function initialiseListeners() {
 	});
 }
 
-type RacingFilterState = {
+interface RacingFilterState {
 	enabled: boolean;
 	name: string;
 	hideRaces: string[];
@@ -43,7 +43,7 @@ type RacingFilterState = {
 	laps: SliderRange;
 	drivers: SliderRange;
 	exemptions: string[];
-};
+}
 
 async function addFilterContainer() {
 	await requireElement(".custom-events-wrap");

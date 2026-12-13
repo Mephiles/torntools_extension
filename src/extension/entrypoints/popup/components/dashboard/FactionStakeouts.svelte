@@ -8,14 +8,14 @@
 	import CaretRightIcon from "phosphor-svelte/lib/CaretRightIcon";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
 
-	type FactionStakeoutRow = {
+	interface FactionStakeoutRow {
 		id: number;
 		name: string;
 		chain: number | string;
 		respect: number;
 		members: number | string;
 		maxMembers: number | string;
-	};
+	}
 
 	let factionStakeoutsOpen = $state(true);
 	const factionStakeoutRows = $derived(getFactionStakeoutRows($factionStakeoutsStore, $settingsStore));

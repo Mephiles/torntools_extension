@@ -13,7 +13,7 @@ type COLUMN_SORT_DIRECTION = (typeof COLUMN_SORT_DIRECTION)[keyof typeof COLUMN_
 
 type TableCellRenderer<TData> = (data: TData) => BaseElement<Node>;
 
-type ColumnDef<T, P extends keyof T = keyof T> = {
+interface ColumnDef<T, P extends keyof T = keyof T> {
 	id: P;
 	title: string;
 	class?: string;
@@ -25,16 +25,16 @@ type ColumnDef<T, P extends keyof T = keyof T> = {
 	 * When provided {@link TableColumnDef.cellRenderer} is ignored
 	 */
 	cellRendererSelector?: (rowData: T) => TableCellRenderer<T[P]>;
-};
+}
 
 export type TableColumnDef<T, K extends keyof T = keyof T> = {
 	[P in K]: ColumnDef<T, P>;
 }[K];
 
-export type TableRowGroupInfo<T> = {
+export interface TableRowGroupInfo<T> {
 	groupBy: TypedKeyOf<T, string>;
 	cellRenderer: TableCellRenderer<string>;
-};
+}
 
 export function stringCellRenderer(value: string | number): BaseElement<Node> {
 	const element = document.createTextNode(value.toString());

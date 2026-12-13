@@ -3,7 +3,11 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 
-export type TornInternalSellPropertySuccess = { link: string; success: boolean; text: string };
+export interface TornInternalSellPropertySuccess {
+	link: string;
+	success: boolean;
+	text: string;
+}
 export type TornInternalSellProperty = { success: false; text: string } | TornInternalSellPropertySuccess;
 
 export function setupPropertiesPage() {

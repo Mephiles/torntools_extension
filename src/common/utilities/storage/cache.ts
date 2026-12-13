@@ -1,7 +1,9 @@
 import { ttStorage } from "@common/utilities/context";
 import { logger } from "@common/utilities/logging/logger";
 
-export type DatabaseCache = { [key: string]: any };
+export interface DatabaseCache {
+	[key: string]: any;
+}
 
 type CacheKey = string | number;
 

@@ -1,9 +1,11 @@
 import type { TornItemArmorCoveragePartEnum, TornItemTypeEnum, TornItemWeaponCategoryEnum } from "tornapi-typescript";
 
 export type StaticItems = StaticItem[];
-export type StaticItemMap = { [id: string]: StaticItem };
+export interface StaticItemMap {
+	[id: string]: StaticItem;
+}
 
-export type WeaponDetails = {
+export interface WeaponDetails {
 	category: TornItemWeaponCategoryEnum;
 	stealth_level: number;
 	base_stats: {
@@ -21,16 +23,16 @@ export type WeaponDetails = {
 		};
 	};
 	mods: number[];
-};
+}
 
-export type ArmorDetails = {
+export interface ArmorDetails {
 	coverage: null | { name: TornItemArmorCoveragePartEnum; value: number }[];
 	base_stats: {
 		damage: 0;
 		accuracy: 0;
 		armor: number;
 	};
-};
+}
 
 export type AmmoName =
 	| "9mm Parabellum Round"
@@ -55,7 +57,10 @@ export type AmmoName =
 	| "Liter of Fuel"
 	| ".45 ACP Round";
 
-export type Vendor = { country: string; name: string };
+export interface Vendor {
+	country: string;
+	name: string;
+}
 
 export interface StaticItem {
 	id: number;

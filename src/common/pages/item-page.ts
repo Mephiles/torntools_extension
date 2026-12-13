@@ -135,7 +135,7 @@ function getCurrentTab() {
 	return findElement("ul.items-cont.tab-menu-cont[style='display: block;'], ul.items-cont.tab-menu-cont:not([style])", true);
 }
 
-export type TornInternalUseItemSuccess = {
+export interface TornInternalUseItemSuccess {
 	action?: "useItem";
 	inputs?: [];
 	links: { title: string; url: string; class: string; attr: string }[];
@@ -148,7 +148,7 @@ export type TornInternalUseItemSuccess = {
 		itemAppear: ({ ID: string; qty: string; type: string } | { moneyGain: string; isMoney: true })[];
 		itemDisappear: { ID: string; qty: string; type: string }[];
 	};
-};
+}
 export type TornInternalUseItem =
 	| {
 			success: false;

@@ -28,12 +28,12 @@ function initialiseListeners() {
 	});
 }
 
-type PropertiesFilterState = {
+interface PropertiesFilterState {
 	enabled: boolean;
 	daysOnLease: SliderRange;
 	status: string;
 	types: string[];
-};
+}
 
 const REGEX_LEASED = /Leased to (?<name>.*) \((?<left>\d+) \/ (?<total>\d+) days\)/;
 

@@ -11,14 +11,14 @@
 	import AlertCheckbox from "./AlertCheckbox.svelte";
 	import type { BooleanAlertKey, NumberAlertKey, StakeoutInfo, StakeoutRow } from "./columns";
 
-	type DataTableProps = {
+	interface DataTableProps {
 		data: StakeoutRow[];
 		columns: ColumnDef<DataTableFeatures, StakeoutRow>[];
 		onRemove: (id: number) => void;
 		onLabelChange: (id: number, label: string) => void;
 		onBooleanAlertChange: (id: number, key: BooleanAlertKey, value: boolean) => void;
 		onNumberAlertChange: (id: number, key: NumberAlertKey, value: string) => void;
-	};
+	}
 
 	let { data, columns, onRemove, onLabelChange, onBooleanAlertChange, onNumberAlertChange }: DataTableProps = $props();
 

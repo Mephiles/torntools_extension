@@ -1,13 +1,13 @@
 import type { DataTableFeatures } from "@svelte/components/ui/data-table";
 import { createColumnHelper } from "@tanstack/svelte-table";
 
-export type FactionStakeoutAlerts = {
+export interface FactionStakeoutAlerts {
 	chainReaches: number | false;
 	memberCountDrops: number | false;
 	rankedWarStarts: boolean;
 	inRaid: boolean;
 	inTerritoryWar: boolean;
-};
+}
 
 export type FactionStakeoutInfo = {
 	name: string;
@@ -25,11 +25,11 @@ export type FactionStakeoutInfo = {
 export type BooleanAlertKey = "rankedWarStarts" | "inRaid" | "inTerritoryWar";
 export type NumberAlertKey = "chainReaches" | "memberCountDrops";
 
-export type FactionStakeoutRow = {
+export interface FactionStakeoutRow {
 	id: number;
 	info: FactionStakeoutInfo;
 	alerts: FactionStakeoutAlerts;
-};
+}
 
 const columnHelper = createColumnHelper<DataTableFeatures, FactionStakeoutRow>();
 

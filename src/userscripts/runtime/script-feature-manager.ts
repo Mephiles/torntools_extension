@@ -11,9 +11,9 @@ declare global {
 	}
 }
 
-type ScriptState = {
+interface ScriptState {
 	enabled: Record<string, boolean>;
-};
+}
 
 export class ScriptFeatureManager implements FeatureManager {
 	constructor() {

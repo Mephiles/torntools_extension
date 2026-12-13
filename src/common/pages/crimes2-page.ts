@@ -120,9 +120,9 @@ export type TornInternalAttemptCrimeDB = {
 	| { infoByTypeGroup: string; typeGroupSubs: boolean; isInfoByTypeArray: boolean } // Burglary
 );
 
-export type TornInternalAttemptCrime = {
+export interface TornInternalAttemptCrime {
 	DB: TornInternalAttemptCrimeDB;
-};
+}
 
 export function isAttemptCrime(sid: string, step: string, _json: any): _json is TornInternalAttemptCrime {
 	return sid === "crimesData" && step === "attempt";

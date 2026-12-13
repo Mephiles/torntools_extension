@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { Separator } from "@svelte/components/ui/separator";
 
-	type TeamMember = {
+	interface TeamMember {
 		name: string;
 		title: string | string[];
 		torn: number | null;
 		donations?: { name: string; link: string }[];
-	};
+	}
 
 	let { members }: { members: TeamMember[] } = $props();
 

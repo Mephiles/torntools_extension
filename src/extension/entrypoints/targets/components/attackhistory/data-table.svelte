@@ -9,10 +9,10 @@
 	import CaretUpIcon from "phosphor-svelte/lib/CaretUpIcon";
 	import type { HistoryRow } from "./columns";
 
-	type DataTableProps = {
+	interface DataTableProps {
 		data: HistoryRow[];
 		columns: ColumnDef<DataTableFeatures, HistoryRow>[];
-	};
+	}
 
 	let { data, columns }: DataTableProps = $props();
 

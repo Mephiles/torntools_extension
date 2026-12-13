@@ -27,7 +27,7 @@ function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.JAIL_SWITCH_PAGE, () => Promise.all([filter?.run(), applyQuickBustAndBail()]));
 }
 
-type JailFilterState = {
+interface JailFilterState {
 	enabled: boolean;
 	activity: string[];
 	faction: string;
@@ -35,7 +35,7 @@ type JailFilterState = {
 	level: SliderRange;
 	score: SliderRange;
 	bailCost: string;
-};
+}
 
 async function addFilterContainer() {
 	await requireElement(".userlist-wrapper .user-info-list-wrap .bust-icon");

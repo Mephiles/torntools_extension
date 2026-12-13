@@ -10,7 +10,10 @@
 	import StorageNumber from "../StorageNumber.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";
 
-	type InactivityWarning = { days: number | null; color: string };
+	interface InactivityWarning {
+		days: number | null;
+		color: string;
+	}
 
 	function getWarningDraft(warning: InactivityWarning) {
 		return warning.days === null || Number.isNaN(warning.days) ? "" : String(warning.days);

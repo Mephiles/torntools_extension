@@ -44,7 +44,7 @@ function initialiseListeners() {
 	});
 }
 
-type RankedWarFilterState = {
+interface RankedWarFilterState {
 	enabled: boolean;
 	activity: string[];
 	status: string[];
@@ -53,7 +53,7 @@ type RankedWarFilterState = {
 	side: string;
 	statsEstimates: string[] | undefined;
 	ffScore: { min: number; max: number } | undefined;
-};
+}
 
 async function addFilterContainer(rankedWarList?: Element) {
 	if (interval) {

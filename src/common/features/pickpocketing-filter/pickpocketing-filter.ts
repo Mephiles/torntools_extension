@@ -25,7 +25,11 @@ let observedRoot: Element | undefined;
 let current: PickpocketingFilterState | undefined;
 let buildsVisible: boolean | undefined;
 
-type PickpocketingFilterState = { enabled: boolean; tiers: string[]; builds: string[] };
+interface PickpocketingFilterState {
+	enabled: boolean;
+	tiers: string[];
+	builds: string[];
+}
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.CRIMES2_CRIME_LOADED, async ({ crime, crimeRoot }) => {

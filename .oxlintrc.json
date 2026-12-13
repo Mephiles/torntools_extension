@@ -8,6 +8,7 @@
 		"suspicious": "warn"
 	},
 	"rules": {
+		"typescript/consistent-type-definitions": "warn",
 		"eslint/array-callback-return": "warn",
 		"eslint/no-async-promise-executor": "off",
 		"eslint/no-cond-assign": "off",
@@ -78,7 +79,6 @@
 			}
 		],
 		"typescript/consistent-return": "off",
-		"typescript/consistent-type-definitions": "warn",
 		"typescript/consistent-type-imports": "warn",
 		"typescript/no-base-to-string": "off",
 		"typescript/no-deprecated": "warn",

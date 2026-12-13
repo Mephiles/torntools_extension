@@ -233,7 +233,7 @@ export type FFScouterResult =
 	  }[]
 	| { code: number; error: string };
 
-export type TornW3BResult = {
+export interface TornW3BResult {
 	item_id: number;
 	item_name: string;
 	market_price: number;
@@ -249,7 +249,7 @@ export type TornW3BResult = {
 		content_updated: number;
 		last_checked: number;
 	}[];
-};
+}
 
 export interface PrometheusTravelResponse {
 	stocks: {

@@ -19,12 +19,12 @@ async function initialiseListeners() {
 	}).observe(await requireElement("#stockmarketroot [class*='stockMarket___']"), { subtree: true, attributes: true, attributeFilter: ["aria-label"] });
 }
 
-type StocksFilterState = {
+interface StocksFilterState {
 	enabled: boolean;
 	name: string;
 	investment: DuoCheckboxState;
 	priceGroup: DuoCheckboxState;
-};
+}
 
 async function addFilterContainer() {
 	const stockMarketRoot = await requireElement("#stockmarketroot");

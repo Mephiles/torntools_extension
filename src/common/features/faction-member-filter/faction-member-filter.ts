@@ -54,7 +54,7 @@ function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.FF_SCOUTER_FACTION_LIST, () => filter?.runScoped({ sections: ["ffScore"] }));
 }
 
-type FactionMemberFilterState = {
+interface FactionMemberFilterState {
 	enabled: boolean;
 	activity: string[];
 	special: DuoCheckboxState;
@@ -64,7 +64,7 @@ type FactionMemberFilterState = {
 	lastAction: SliderRange | undefined;
 	ffScore: { min: number; max: number } | undefined;
 	revivable: string[] | undefined;
-};
+}
 
 async function enableLastAction() {
 	if (lastActionState) return;

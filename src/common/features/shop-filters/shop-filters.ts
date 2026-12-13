@@ -11,11 +11,11 @@ import { Feature } from "@features/feature";
 
 type ShopFilterId = "hideLoss" | "hideUnder100";
 
-type LocalFilters = {
+interface LocalFilters {
 	filters?: {
 		getSelections: () => ShopFilterId[];
 	};
-};
+}
 
 const localFilters: LocalFilters = {};
 

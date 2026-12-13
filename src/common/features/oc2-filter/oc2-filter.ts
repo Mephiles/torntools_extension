@@ -14,7 +14,11 @@ import { uniquifyRowSvgIds } from "./svg-ids";
 let filter: FilterController | undefined;
 let uniqueSvgIdPrefix = 0;
 
-type OC2FilterState = { enabled: boolean; difficulty: string[]; status: string[] };
+interface OC2FilterState {
+	enabled: boolean;
+	difficulty: string[];
+	status: string[];
+}
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.FACTION_CRIMES2, addFilterContainer);

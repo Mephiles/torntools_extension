@@ -33,13 +33,13 @@ function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.TRAVEL_ABROAD__ITEM_BOUGHT, () => filter?.run());
 }
 
-type AbroadItemsFilterState = {
+interface AbroadItemsFilterState {
 	enabled: boolean;
 	profitOnly: boolean | null;
 	outOfStock: boolean;
 	categories: string[];
 	taxes: string[];
-};
+}
 
 async function addFilterContainer() {
 	await requireElement("[class*='stockTableWrapper___'] > li");

@@ -10,13 +10,13 @@ interface TextboxOptions {
 	style: { [key: string]: string };
 }
 
-type TextboxFilter = {
+interface TextboxFilter {
 	setValue: (value: string) => void;
 	setNumberValue: (value: string | number | null) => void;
 	getValue: () => string;
 	onChange: (callback: () => void) => void;
 	dispose: () => void;
-};
+}
 type TextboxWithDescriptionFilter = TextboxFilter & { element: HTMLElement };
 export type TextboxWithoutDescriptionFilter = TextboxFilter & { element: HTMLInputElement };
 

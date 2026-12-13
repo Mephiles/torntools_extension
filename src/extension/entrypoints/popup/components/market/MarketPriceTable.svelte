@@ -2,10 +2,10 @@
 	import { formatNumber } from "@common/utilities/formatting";
 	import * as Table from "@svelte/components/ui/table";
 
-	type Listing = {
+	interface Listing {
 		amount: number;
 		price: number;
-	};
+	}
 
 	let { listings }: { listings: Listing[] } = $props();
 </script>

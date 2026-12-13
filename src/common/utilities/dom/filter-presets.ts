@@ -27,7 +27,9 @@ export interface FilterPresets {
 	presets: FilterPreset[];
 }
 
-export type FilterPresetsMap = { [filterKey: string]: FilterPresets };
+export interface FilterPresetsMap {
+	[filterKey: string]: FilterPresets;
+}
 
 export function createFilterPresets(options: FilterPresetsOptions) {
 	const panel = elementBuilder({ type: "div", class: "tt-filter-presets" });

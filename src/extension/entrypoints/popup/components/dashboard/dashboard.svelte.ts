@@ -1,4 +1,4 @@
-export type StakeoutRow = {
+export interface StakeoutRow {
 	id: number;
 	name: string;
 	label: string;
@@ -8,4 +8,4 @@ export type StakeoutRow = {
 	lifeMaximum: number;
 	state: string;
 	stateColor: string;
-};
+}

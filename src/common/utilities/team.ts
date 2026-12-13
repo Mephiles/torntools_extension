@@ -1,11 +1,11 @@
-type CoreTeamMember = {
+interface CoreTeamMember {
 	name: string;
 	title: string | string[];
 	torn: number | null;
 	color: string;
 	inactive?: boolean;
 	donations?: { name: string; link: string }[];
-};
+}
 
 export const CORE_TEAM: CoreTeamMember[] = [
 	{

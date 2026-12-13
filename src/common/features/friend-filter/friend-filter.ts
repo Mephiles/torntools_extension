@@ -15,7 +15,11 @@ let listObserver: MutationObserver;
 let tableObserver: MutationObserver;
 let filterSetupComplete = false;
 
-type FriendFilterState = { enabled: boolean; activity: string[]; level: SliderRange };
+interface FriendFilterState {
+	enabled: boolean;
+	activity: string[];
+	level: SliderRange;
+}
 
 async function initialiseListeners() {
 	listObserver = new MutationObserver((mutations) => {

@@ -9,10 +9,10 @@ const REMOTE_SYNC_SCHEMA_VERSION = 1;
 const REMOTE_SYNC_META_KEY = "__tt_export_meta";
 const REMOTE_SYNC_CHUNK_KEY_PREFIX = "__tt_export_chunk_";
 
-type RemoteSyncMeta = {
+interface RemoteSyncMeta {
 	schemaVersion: typeof REMOTE_SYNC_SCHEMA_VERSION;
 	chunkCount: number;
-};
+}
 
 export type RemoteSyncState =
 	| {

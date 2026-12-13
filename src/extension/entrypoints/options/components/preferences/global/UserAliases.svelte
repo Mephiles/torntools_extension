@@ -8,7 +8,12 @@
 	import { settingsStore } from "../../../stores/database-store.svelte";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 
-	type PendingAlias = { rowId: number; userId: string; userName: string; alias: string };
+	interface PendingAlias {
+		rowId: number;
+		userId: string;
+		userName: string;
+		alias: string;
+	}
 
 	let pendingAliases = $state<PendingAlias[]>([]);
 	let aliasIdDrafts = $state<Record<number, string>>({});

@@ -7,12 +7,12 @@ export type StakeoutInfo = StakeoutData["info"];
 export type BooleanAlertKey = "okay" | "hospital" | "flying" | "landing" | "online" | "idle" | "goesOffline" | "revivable";
 export type NumberAlertKey = "life" | "offline";
 
-export type StakeoutRow = {
+export interface StakeoutRow {
 	id: number;
 	info: StakeoutInfo | null;
 	label: string;
 	alerts: StakeoutAlerts;
-};
+}
 
 const columnHelper = createColumnHelper<DataTableFeatures, StakeoutRow>();
 

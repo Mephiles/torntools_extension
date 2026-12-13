@@ -15,14 +15,14 @@ function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.HOSPITAL_SWITCH_PAGE, () => filter?.run());
 }
 
-type HospitalFilterState = {
+interface HospitalFilterState {
 	enabled: boolean;
 	activity: string[];
 	revivesOn: boolean;
 	faction: string;
 	time: SliderRange;
 	level: SliderRange;
-};
+}
 
 async function addFilterContainer() {
 	await requireElement(".userlist-wrapper.hospital-list-wrapper .users-list .time");

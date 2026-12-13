@@ -10,10 +10,10 @@
 	import { browser } from "wxt/browser";
 	import { registerExtensionContext } from "@/runtime/extension-context";
 
-	type PermissionOrigin = {
+	interface PermissionOrigin {
 		label: string;
 		origin: string;
-	};
+	}
 
 	let openDialog = $state(false);
 	let missingOrigins = $state<PermissionOrigin[]>([]);

@@ -6,13 +6,16 @@ const REPOSITORY_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CHANGELOG_PATH = new URL("../src/extension/assets/changelog.json", import.meta.url);
 const PACKAGE_PATH = new URL("../package.json", import.meta.url);
 
-type Log = { message: string | string[]; contributor?: string };
-type Entry = {
+interface Log {
+	message: string | string[];
+	contributor?: string;
+}
+interface Entry {
 	version: { major: number; minor: number; build: number };
 	title?: string;
 	date: false | string;
 	logs: Record<string, Log[]>;
-};
+}
 
 export function prepareChangelog(changelog: Entry[], currentVersion: string, date: string) {
 	const [major, minor, build] = currentVersion.split(".").map(Number);

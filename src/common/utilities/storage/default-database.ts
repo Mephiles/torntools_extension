@@ -29,7 +29,10 @@ export class DefaultSetting<T = never> {
 	}
 }
 
-type InactivityDisplay = { days: number | null; color: string };
+interface InactivityDisplay {
+	days: number | null;
+	color: string;
+}
 
 export const DEFAULT_STORAGE = {
 	version: {
@@ -1117,14 +1120,24 @@ export interface FactionStakeoutEntry {
 	} | null;
 }
 
-type StoredStockNotifications = { [id: string]: { priceFalls: number; priceReaches: number } };
+interface StoredStockNotifications {
+	[id: string]: { priceFalls: number; priceReaches: number };
+}
 
-export type StoredFactiondataNoAccess = { access: "none"; error?: any; retry?: number };
+export interface StoredFactiondataNoAccess {
+	access: "none";
+	error?: any;
+	retry?: number;
+}
 export type StoredFactiondataBasic = { access: "basic"; retry?: number } & FetchedFactiondataBasic;
 type StoredFactiondataFullAccess = { access: "full_access"; userCrime: number } & FetchedFactiondataWithAccess;
 export type StoredFactiondata = (StoredFactiondataNoAccess | StoredFactiondataBasic | StoredFactiondataFullAccess) & { date: number };
 
-export type StoredCompanydataNoAccess = { access: "none"; error?: any; retry?: number };
+export interface StoredCompanydataNoAccess {
+	access: "none";
+	error?: any;
+	retry?: number;
+}
 export type StoredCompanydataBasic = { access: "basic"; retry?: number } & FetchedCompanydataBasic;
 type StoredCompanydataWithAccess = { access: "director" } & FetchedCompanydataWithAccess;
 export type StoredCompanydata = (StoredCompanydataNoAccess | StoredCompanydataBasic | StoredCompanydataWithAccess) & { date: number };
@@ -1132,7 +1145,7 @@ export type StoredCompanydata = (StoredCompanydataNoAccess | StoredCompanydataBa
 export type StoredTorndata = FetchedTorndata & { itemsMap: Record<number | string, TornItem>; date: number; statsStale?: boolean };
 
 export type StoredStocks = TornStock[];
-export type StakeoutData = {
+export interface StakeoutData {
 	id: number;
 	order: number;
 	info: {
@@ -1167,23 +1180,23 @@ export type StakeoutData = {
 		revivable: boolean;
 	};
 	label: string;
-};
+}
 
-export type StoredStakeouts = {
+export interface StoredStakeouts {
 	date: number;
 	list: StakeoutData[];
-};
+}
 
-type QuickCrime = {
+interface QuickCrime {
 	step: string;
 	nerve: number;
 	name: string;
 	icon: string;
 	text: string;
-};
+}
 export type QuickJail = "bust" | "bail";
 
-export type TTFullNotification = {
+export interface TTFullNotification {
 	title: string;
 	message: string;
 	url?: string;
@@ -1191,11 +1204,15 @@ export type TTFullNotification = {
 	type?: string;
 	key?: string | number;
 	seen?: boolean;
-};
+}
 export type TTNotification = TTFullNotification | { combined: true };
-export type NotificationMap = { [key: string]: TTNotification };
-type StoredProfileNotes = { [id: string]: { height: string; text: string } };
-export type AttackHistory = {
+export interface NotificationMap {
+	[key: string]: TTNotification;
+}
+interface StoredProfileNotes {
+	[id: string]: { height: string; text: string };
+}
+export interface AttackHistory {
 	name: string;
 	defend: number;
 	defend_lost: number;
@@ -1215,10 +1232,10 @@ export type AttackHistory = {
 	lastAttack: number;
 	lastAttackCode: string;
 	latestFairFightModifier?: number;
-};
-type AttackHistoryMap = {
+}
+interface AttackHistoryMap {
 	[id: number]: AttackHistory;
-};
+}
 
 export interface WeaponBonusFilter {
 	bonus: string;

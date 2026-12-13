@@ -21,7 +21,7 @@ function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.FF_SCOUTER_GAUGE, () => filter?.runScoped({ sections: ["ffScore"] }));
 }
 
-type UserlistFilterState = {
+interface UserlistFilterState {
 	enabled: boolean;
 	activity: string[];
 	level: SliderRange;
@@ -29,7 +29,7 @@ type UserlistFilterState = {
 	hospReason: DuoCheckboxState;
 	statsEstimates: string[] | undefined;
 	ffScore: { min: number; max: number } | undefined;
-};
+}
 
 async function addFilterContainer() {
 	await requireElement(".userlist-wrapper .user-info-list-wrap");

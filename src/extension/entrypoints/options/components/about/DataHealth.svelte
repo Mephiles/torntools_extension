@@ -12,10 +12,10 @@
 	import DataHealthCheck from "./DataHealthCheck.svelte";
 	import StorageRepair from "./StorageRepair.svelte";
 
-	type HealthCheck = {
+	interface HealthCheck {
 		label: string;
 		status: HealthStatus;
-	};
+	}
 
 	const corruptionChecks: HealthCheck[] = $derived([
 		{

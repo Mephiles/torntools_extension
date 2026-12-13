@@ -6,12 +6,12 @@
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";
 	import * as Tooltip from "@svelte/components/ui/tooltip";
 
-	type VisibleIcon = {
+	interface VisibleIcon {
 		id: number;
 		icon: string;
 		href?: string;
 		tooltip: string;
-	};
+	}
 
 	const { now }: { now: number } = $props();
 	const statusInformation = $derived(getStatusInformation($userdataStore, $settingsStore, now));

@@ -22,7 +22,7 @@ export interface TornCityMapRuntime {
 	getLPoint?(point: [number, number]): unknown;
 }
 
-export type MapData = {
+export interface MapData {
 	mapConstants: {
 		TERRITORY_RESPECT_PRICE: number;
 		TERRITORY_PRICE_COEF: number;
@@ -111,7 +111,7 @@ export type MapData = {
 	}[];
 	standardMapObjectsDisabled: unknown[];
 	territoryUserItems: string;
-};
+}
 
 export interface FactionData {
 	image: string;

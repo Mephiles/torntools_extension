@@ -6,7 +6,7 @@
 	import { Card, CardContent } from "@svelte/components/ui/card";
 	import type { FactionOngoingChain, UserBar } from "tornapi-typescript";
 
-	type DashboardBar = {
+	interface DashboardBar {
 		id: string;
 		label: string;
 		valueLabel: string;
@@ -15,7 +15,7 @@
 		href: string;
 		percent: number;
 		color: string;
-	};
+	}
 
 	const { now }: { now: number } = $props();
 

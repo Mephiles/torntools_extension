@@ -14,12 +14,12 @@ import { Feature } from "@features/feature";
 let filter: FilterController | undefined;
 let filterSetupComplete = false;
 
-type EliminationFilterState = {
+interface EliminationFilterState {
 	enabled: boolean;
 	activity: string[];
 	level: SliderRange;
 	ffScore: { min: number; max: number } | undefined;
-};
+}
 
 async function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.ELIMINATION__TEAM, addFilterContainer);

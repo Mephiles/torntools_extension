@@ -17,7 +17,7 @@ export type HistoryColumnId =
 	| "respect"
 	| "fair_fight";
 
-export type HistoryRow = {
+export interface HistoryRow {
 	id: string;
 	name: string;
 	lastAttack: number;
@@ -46,7 +46,7 @@ export type HistoryRow = {
 	respectLabel: string;
 	fair_fight: number;
 	fairFightLabel: string;
-};
+}
 
 const columnHelper = createColumnHelper<DataTableFeatures, HistoryRow>();
 
