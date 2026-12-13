@@ -604,10 +604,25 @@ interface FilterSectionInstance {
 	onBeforeFilter?(): void;
 }
 
-type ActivityPresetSectionOptions = { preset: "activity"; defaults: string[] };
-type FactionPresetSectionOptions = { preset: "faction"; getOptions(): SelectOption[]; default: string };
-type FFScorePresetSectionOptions = { preset: "ff-score"; defaults: { min: number | null; max: number | null }; enabled(): boolean };
-type StatsEstimatesPresetSectionOptions = { preset: "stats-estimates"; enabled(): boolean; defaults: string[] };
+interface ActivityPresetSectionOptions {
+	preset: "activity";
+	defaults: string[];
+}
+interface FactionPresetSectionOptions {
+	preset: "faction";
+	getOptions(): SelectOption[];
+	default: string;
+}
+interface FFScorePresetSectionOptions {
+	preset: "ff-score";
+	defaults: { min: number | null; max: number | null };
+	enabled(): boolean;
+}
+interface StatsEstimatesPresetSectionOptions {
+	preset: "stats-estimates";
+	enabled(): boolean;
+	defaults: string[];
+}
 type PresetSectionOptions = ActivityPresetSectionOptions | FactionPresetSectionOptions | FFScorePresetSectionOptions | StatsEstimatesPresetSectionOptions;
 
 export function presetSection(options: ActivityPresetSectionOptions): FilterSectionDef<string[]>;
@@ -744,7 +759,7 @@ export function presetSection(options: PresetSectionOptions): FilterSectionDef<u
 const DEFAULT_PRIORITY = 50;
 
 // oxlint-disable-next-line no-unnecessary-type-parameters -- public generic API; callers pass explicit State type args
-export function createFilter<State extends Record<string, unknown> & { enabled: boolean } = Record<string, unknown> & { enabled: boolean }>(options: {
+export function createFilter<State extends object & { enabled: boolean } = Record<string, unknown> & { enabled: boolean }>(options: {
 	rowSelector: string;
 	container: { title: string } & Partial<ContainerOptions> & ContainerPosition;
 	sections?: FilterSectionDef<unknown>[];
