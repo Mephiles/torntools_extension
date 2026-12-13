@@ -2417,7 +2417,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 79,
 		name: "Echo Quadrato",
 		description:
-			"Echo' Quadrato is a popular among both the ladies and the lads, as its streamlined exterior means it has no problem getting up to speed from a cold start. Sadly, European road laws mean this vehicle is limited when it comes to speed, hence why it tops out at a measly 155mph.",
+			"Echo's Quadrato is a popular among both the ladies and the lads, as its streamlined exterior means it has no problem getting up to speed from a cold start. Sadly, European road laws mean this vehicle is limited when it comes to speed, hence why it tops out at a measly 155mph.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/79/large.png",
@@ -5123,9 +5123,9 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 10000,
 			vendor: {
-				country: "United Kingdom",
+				country: "South Africa",
 				name: "Black Market",
 			},
 		},
@@ -5146,7 +5146,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 40000,
 			vendor: {
 				country: "United Kingdom",
 				name: "Black Market",
@@ -5171,7 +5171,7 @@ export const STATIC_ITEMS: StaticItems = [
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "South Africa",
 				name: "Black Market",
 			},
 		},
@@ -5192,9 +5192,9 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 25000,
 			vendor: {
-				country: "Switzerland",
+				country: "Hawaii",
 				name: "Black Market",
 			},
 		},
@@ -5215,9 +5215,9 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 25000,
 			vendor: {
-				country: "China",
+				country: "United Kingdom",
 				name: "Black Market",
 			},
 		},
@@ -5240,7 +5240,7 @@ export const STATIC_ITEMS: StaticItems = [
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "Hawaii",
 				name: "Black Market",
 			},
 		},
@@ -5282,7 +5282,7 @@ export const STATIC_ITEMS: StaticItems = [
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "Mexico",
 				name: "Black Market",
 			},
 		},
@@ -5305,7 +5305,7 @@ export const STATIC_ITEMS: StaticItems = [
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "Switzerland",
+				country: "UAE",
 				name: "Black Market",
 			},
 		},
@@ -5328,7 +5328,7 @@ export const STATIC_ITEMS: StaticItems = [
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "UAE",
 				name: "Black Market",
 			},
 		},
@@ -5349,7 +5349,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 825000,
 			vendor: {
 				country: "United Kingdom",
 				name: "Black Market",
@@ -6514,7 +6514,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Blowgun",
 		description:
 			"Most often used with poison darts, can be quite effective if you don't wish your target to know they are under attack until it's far too late.",
-		effect: null,
+		effect: "Required by the Hunter role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/244/large.png",
 		type: "Weapon",
@@ -9463,7 +9463,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 300000,
 			vendor: null,
 		},
 		details: null,
@@ -10142,7 +10142,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Brick",
 		description:
 			"The brick is a crude way to disable your opponent, but it's easily acquired from any DIY store or building site, and deadly if you can hit your target in a tender spot.",
-		effect: "Used during the disposal of a vehicle in Disposal.",
+		effect: "Used during the disposal of a vehicle in Disposal.\nUsed by the Muscle role during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/394/large.png",
 		type: "Weapon",
@@ -12716,7 +12716,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 501,
 		name: "Stålhög 860",
 		description:
-			"Stålhög's USP lies in the sturdiness and strength of their cars. The 860 is no different, with this battleship weighing in at a colossal two tonnes. But while this model's braking may leave much to be desired, the Stålhög 860 is among the fastest of its class, and can easily exceed 100mph on the straights.",
+			"Stålhög's unique selling point lies in the sturdiness and strength of their cars. The 860 is no different, with this battleship weighing in at a colossal two tonnes. But while this model's braking may leave much to be desired, the Stålhög 860 is among the fastest of its class, and can easily exceed 100mph on the straights.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/501/large.png",
@@ -13193,7 +13193,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 522,
 		name: "Veloria LFA",
 		description:
-			"As you might expect from the luxury vehicle division of its parent brand Tabata, the Veloria LFA is capable of incredible top speeds on the straight. But while this car can out-drag most of its class rivals, the LFA's weight causes great intertia when stopping, in spite of its excellent braking system. The LFA is still considered one of the top Class A cars, however, and is capable of posting All Class records on the right track.",
+			"As you might expect from the luxury vehicle division of its parent brand Tabata, the Veloria LFA is capable of incredible top speeds on the straight. But while this car can out-drag most of its class rivals, the LFA's weight causes great inertia when stopping, in spite of its excellent braking system. The LFA is still considered one of the top Class A cars, however, and is capable of posting All Class records on the right track.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/522/large.png",
@@ -13396,7 +13396,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 40000,
 			vendor: null,
 		},
 		details: null,
@@ -13927,7 +13927,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 100000,
 			vendor: null,
 		},
 		details: null,
@@ -14171,7 +14171,7 @@ export const STATIC_ITEMS: StaticItems = [
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
-		is_found_in_city: true,
+		is_found_in_city: false,
 		value: {
 			buy_price: null,
 			sell_price: null,
@@ -18930,7 +18930,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Molotov Cocktail",
 		description:
 			"Easy to make with an empty bottle, some gasoline, and a wick to plug the neck of the bottle. The trick is knowing how long to wait, after you light the wick, before throwing the Molotov cocktail at your target--you don't want it to bounce off, but to explode in a ball of fire.",
-		effect: "Opponent receives Severe Burning damage over 3 turns.\nIgnites a fire within the least affected area in Arson.",
+		effect: "Opponent receives Severe Burning damage over 3 turns.\nIgnites a fire within the least affected area in Arson.\nUsed by the Arsonist role during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/742/large.png",
 		type: "Weapon",
@@ -21495,7 +21495,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Spray Paint : Pink",
 		description:
 			"This aerosol can contains approximately 400ml of pink spray paint. The pink items displayed on the can include a piglet, cotton candy, flamingoes, and a sunburnt version of the singer Alecia Beth Moore Hart.",
-		effect: "Used to spray graffiti.",
+		effect: "Used to spray graffiti.\nUsed by the Vandal roles during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/858/large.png",
 		type: "Material",
@@ -21907,7 +21907,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Festering Chicken",
 		description:
 			"A decaying chicken drumstick half covered in dried ranch dressing. Despite its rancid aroma, it is considered a delicacy by much of Torn City's animal population.",
-		effect: null,
+		effect: "Used by the Cat Burglar role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/876/large.png",
 		type: "Other",
@@ -22285,10 +22285,7 @@ export const STATIC_ITEMS: StaticItems = [
 		value: {
 			buy_price: null,
 			sell_price: 30,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -22307,10 +22304,7 @@ export const STATIC_ITEMS: StaticItems = [
 		value: {
 			buy_price: null,
 			sell_price: 2000,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -24064,7 +24058,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: false,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 850000,
 			vendor: null,
 		},
 		details: null,
@@ -24083,7 +24077,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 250000,
 			vendor: null,
 		},
 		details: null,
@@ -24103,7 +24097,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 500000,
 			vendor: null,
 		},
 		details: null,
@@ -24122,7 +24116,7 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 850000,
 			vendor: null,
 		},
 		details: null,
@@ -26186,10 +26180,7 @@ export const STATIC_ITEMS: StaticItems = [
 		value: {
 			buy_price: null,
 			sell_price: 1,
-			vendor: {
-				country: "Torn",
-				name: "Bits 'n' Bobs",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -27279,7 +27270,7 @@ export const STATIC_ITEMS: StaticItems = [
 		effect: "Used during the disposal of biological waste in Disposal.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1143/large.png",
-		type: "Material",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: true,
 		is_tradable: true,
@@ -28763,7 +28754,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Lockpicks",
 		description:
 			"Whether you're a forgetful homeowner or a dirty sneaky thief, this lock picking kit can be used to bypass any lock at any location. Pin and tumbler locks, tubular locks, and even wafer locks found on cabinets and car doors, all fall when faced with the array of tools included in this 3 piece set. It doesn't matter if it's an office filing cabinet or your Aunty's chastity belt, this set will see the lock pop open in no time.",
-		effect: "Unlocks additional outcomes for certain targets in Burglary.\nRequired by the Picklock role during the Pet Project scenario.\nRequired by the Picklock role during the Best of the Lot scenario.\nRequired by the Picklock role during the Counter Offer scenario.\nRequired by the Picklock role during the First Aid and Abet scenario.\nRequired by the Picklock role during the Thou Shalt Not Steal scenario.",
+		effect: "Unlocks additional outcomes for certain targets in Burglary.\nRequired by the Picklock role during the Pet Project scenario.\nRequired by the Picklock role during the Best of the Lot scenario.\nRequired by the Picklock role during the Counter Offer scenario.\nRequired by the Picklock role during the First Aid and Abet scenario.\nRequired by the Picklock role during the Thou Shalt Not Steal scenario.\nRequired by the Picklock role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1203/large.png",
 		type: "Tool",
@@ -29941,7 +29932,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Cattle Prod",
 		description:
 			"A cattle prod is an electric powered-device used to persuade livestock to move. Since human to cow conversation is no longer possible, violence is the only way in which farmers are able to communicate their desires to their bovine bretheren. Cattle prods typically impart a low-current shock of 5 milliamps and around 4,000 volts upon their recipient. This device has been modified to transmit up to 100 milliamps and 10,000 volts. Have fun!",
-		effect: "Opponent becomes Shocked, causing them to miss the next turn.",
+		effect: "Opponent becomes Shocked, causing them to miss the next turn.\nRequired by the Muscle role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1257/large.png",
 		type: "Weapon",
@@ -30251,11 +30242,8 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: 10,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			sell_price: null,
+			vendor: null,
 		},
 		details: null,
 	},
@@ -30603,10 +30591,10 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Stapler",
 		description:
 			"Have you temporarily fixed two pieces of paper together with a paperclip? Are you ready to affirm your commitment to said union with a declaration of marriage? Then use a stapler to wed those items for now and evermore. This stapler can hold a mighty 210 individual staples, but since you'll probably lose most of those to errors and staple attacks against your co-workers, a full capacity stapler can probably join around 10-20 documents at most.",
-		effect: null,
+		effect: "Required for the production of forgery projects.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1286/large.png",
-		type: "Other",
+		type: "Tool",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -30626,10 +30614,10 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Hole Punch",
 		description:
 			"The ability to create thousands upon thousands of tiny circles of paper was once but a pipe dream for mankind. Until, that is, the hole punch was invented, allowing humanity to finally achieve its dream of making holes in things. Interestingly, the ring binder was invented before the hole punch, with clerks and filing assistants forced to chew their own holes in paper during the interim.",
-		effect: null,
+		effect: "Required for the production of forgery projects.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1287/large.png",
-		type: "Other",
+		type: "Tool",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -30637,10 +30625,7 @@ export const STATIC_ITEMS: StaticItems = [
 		value: {
 			buy_price: null,
 			sell_price: 30,
-			vendor: {
-				country: "Torn",
-				name: "Bits 'n' Bobs",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -30659,11 +30644,8 @@ export const STATIC_ITEMS: StaticItems = [
 		is_found_in_city: false,
 		value: {
 			buy_price: null,
-			sell_price: 10,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			sell_price: null,
+			vendor: null,
 		},
 		details: null,
 	},
@@ -31313,7 +31295,7 @@ export const STATIC_ITEMS: StaticItems = [
 		effect: "Required by the Thief role during the Thou Shalt Not Steal scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1313/large.png",
-		type: "Tool",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -31666,7 +31648,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 1330,
 		name: "Fountain Pen",
 		description:
-			"If you've ever inquire about life insurance, chances are you have one of these high-end fountain pens stuffed in a drawer somewhere. With its gold nib and polished black barrel, this luxury pen makes writing your grocery list feel like conducting a symphony.",
+			"If you've ever inquired about life insurance, chances are you have one of these high-end fountain pens stuffed in a drawer somewhere. With its gold nib and polished black barrel, this luxury pen makes writing your grocery list feel like conducting a symphony.",
 		effect: "Required during the production of forgery projects.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1330/large.png",
@@ -32166,7 +32148,7 @@ export const STATIC_ITEMS: StaticItems = [
 		name: "Megaphone",
 		description:
 			"A megaphone can be used to raise your voice to a higher decibel level to help you to communicate effectively over distance or noise. Also known as Bullhorns, these devices are useful when coordinating groups, making announcements, leading events or protests, and ensuring vital information is heard clearly during emergencies or public gatherings. This particular megaphone has two loudness settings: American, and off.",
-		effect: "Improves Hustling crime exp & skill gains by 5%.",
+		effect: "Improves Hustling crime exp & skill gains by 5%.\nRequired by the Looter role during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1353/large.png",
 		type: "Enhancer",
@@ -34461,7 +34443,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 1476,
 		name: "Kelsie's Keepsake",
 		description:
-			"If you ever received a helping hand during your first days in Torn, it probably came from Kelsie. A former staffer with a soft spot for greenleafs, she’s spent years helping newbies with giveaways and care packages. Indeed, her dollar-a-day private island rentals mean she’s regarded as the only good landlord Torn (or the world) has ever known. Kelsie’s experience leading Forged Through War also inspired her to write countless guides, including a guide to the guides, because sometimes you really do need a guide to guide you through all those guides. Her obsession with preserved goods inspired her keepsake, a care package wrapped in pickle paper. And thanks to her kindness, countless n00bs have avoided finding themselves in a pickle of their own.",
+			"If you ever received a helping hand during your first days in Torn, it probably came from Kelsie. An experienced staffer with a soft spot for greenleafs, she’s spent years helping newbies with giveaways and care packages. Indeed, her dollar-a-day private island rentals mean she’s regarded as the only good landlord Torn (or the world) has ever known. Kelsie’s experience leading Forged Through War also inspired her to write countless guides, including a guide to the guides, because sometimes you really do need a guide to guide you through all those guides. Her obsession with preserved goods inspired her keepsake, a care package wrapped in pickle paper. And thanks to her kindness, countless n00bs have avoided finding themselves in a pickle of their own.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1476/large.png",
@@ -35306,7 +35288,7 @@ export const STATIC_ITEMS: StaticItems = [
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1537/large.png",
-		type: "Tool",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -35346,7 +35328,7 @@ export const STATIC_ITEMS: StaticItems = [
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1539/large.png",
-		type: "Tool",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -35498,6 +35480,26 @@ export const STATIC_ITEMS: StaticItems = [
 		details: null,
 	},
 	{
+		id: 1548,
+		name: "Resupply Box",
+		description:
+			"This reinforced metal container is designed to keep ammunition dry and intact until it is deployed into something wet and broken. A rubber seal around the lid protects the contents from moisture, while the heavy clasp keeps the box shut during transport. To reload your weapons using this box, simply run into it at full speed and your guns will be magically replenished. Probably. That's how it works in video games, anyway.",
+		effect: "Provides a quantity of ammunition for your currently equipped weapons",
+		requirement: null,
+		image: "https://www.torn.com/images/items/1548/large.png",
+		type: "Supply Pack",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: true,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
 		id: 1549,
 		name: "Wheel Clamp",
 		description:
@@ -35553,7 +35555,10 @@ export const STATIC_ITEMS: StaticItems = [
 		value: {
 			buy_price: null,
 			sell_price: null,
-			vendor: null,
+			vendor: {
+				country: "Torn",
+				name: "Print Shop",
+			},
 		},
 		details: null,
 	},
@@ -35603,7 +35608,10 @@ export const STATIC_ITEMS: StaticItems = [
 		value: {
 			buy_price: null,
 			sell_price: null,
-			vendor: null,
+			vendor: {
+				country: "Torn",
+				name: "Print Shop",
+			},
 		},
 		details: null,
 	},
@@ -35673,6 +35681,390 @@ export const STATIC_ITEMS: StaticItems = [
 				country: "Torn",
 				name: "Jewelry Store",
 			},
+		},
+		details: null,
+	},
+	{
+		id: 1557,
+		name: "Binder",
+		description:
+			'A binder is a rigid folder designed to keep loose paperwork in one place until somebody important asks where the fuck it went. To bind paperwork inside, holes must first be punched so the sheets fit neatly onto the metal rings. Or you can just rawdog the whole lot in there and give your project that kitsch, "I only just remembered to do this ten-minutes before the deadline" look.',
+		effect: "Used during the production of forgery projects.",
+		requirement: null,
+		image: "https://www.torn.com/images/items/1557/large.png",
+		type: "Material",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1558,
+		name: "Spectre Helmet",
+		description:
+			"An irregular mesh shroud drapes over the Spectre Helmet, disguising its rounded profile and extending below the jaw to obscure the neckline. Microscopic structures within the fabric's metamaterial coating manipulate incoming light, reducing the visual contrast that can betray the wearer's position. Beneath all this, a lightweight ballistic shell provides that all-important impact protection.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1558/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 2.67,
+				},
+				{
+					name: "Head",
+					value: 26.65,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	{
+		id: 1559,
+		name: "Spectre Body",
+		description:
+			"The Spectre Body combines ballistic protection with layered camouflage mesh designed to break up the human silhouette. Loose strips obscure the shoulders and torso, while a metamaterial coating redirects light to soften the wearer's outline against surrounding terrain. Beneath this concealment layer, a reinforced vest shields vital organs, with flexible sleeves allowing the wearer to crawl and maneuver through cover.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1559/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 52.21,
+				},
+				{
+					name: "Heart",
+					value: 100,
+				},
+				{
+					name: "Chest",
+					value: 100,
+				},
+				{
+					name: "Stomach",
+					value: 100,
+				},
+				{
+					name: "Arm",
+					value: 100,
+				},
+				{
+					name: "Throat",
+					value: 75.32,
+				},
+				{
+					name: "Groin",
+					value: 44.41,
+				},
+				{
+					name: "Hand",
+					value: 1.49,
+				},
+				{
+					name: "Leg",
+					value: 0.85,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	{
+		id: 1560,
+		name: "Spectre Pants",
+		description:
+			"A strip of high-tech mesh running from hip to ankle gives the Spectre Pants a light-distorting quality that conventional camouflage cannot replicate. Favored by snipers and anyone for whom stealth is a priority, these fatigues are also incredibly hardwearing, with reinforced panels that withstand abrasion against rough ground. Their broad knee guards also make the hours spent waiting for a clear shot considerably less punishing.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1560/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 20.85,
+				},
+				{
+					name: "Leg",
+					value: 99.96,
+				},
+				{
+					name: "Groin",
+					value: 94.31,
+				},
+				{
+					name: "Foot",
+					value: 14.2,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	{
+		id: 1561,
+		name: "Spectre Boots",
+		description:
+			"The Spectre Boots' leather uppers have undergone a carbon-based surface treatment that keeps them dull even under direct illumination. To enhance their stealth properties, each boot is fitted with a thick rubber sole to soften footfall, giving the wearer a quiet tread even on noisy surfaces like gravel and broken glass. And when remaining unnoticed is no longer an option, the reinforced toes are capable of both withstanding and dealing out extreme damage.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1561/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 10.43,
+				},
+				{
+					name: "Foot",
+					value: 100,
+				},
+				{
+					name: "Leg",
+					value: 4.26,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	{
+		id: 1562,
+		name: "Spectre Gloves",
+		description:
+			"The Spectre Gloves owe their almost reflectionless finish to a coating developed using technology similar to Vantablack. Microscopic carbon structures trap incoming light, suppressing the glints that could otherwise draw attention to the wearer's hands. Molded knuckle guards protect against impacts, while supple leather fingertips preserve the sensitivity and dexterity needed to operate weaponry.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1562/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 10.14,
+				},
+				{
+					name: "Hand",
+					value: 100,
+				},
+				{
+					name: "Arm",
+					value: 1.39,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	{
+		id: 1563,
+		name: "Plague Doctor Mask '26",
+		description:
+			"A modern replica of the masks worn by seventeenth-century plague doctors, this leather face covering features a long beak originally designed to hold aromatic herbs. Old-timey physicians believed these botanicals would protect them from the foul air responsible for spreading plague, a theory with as much scientific merit as treating a gunshot wound with Febreze. Their understanding of disease was poor, but the mask's imposing glass eyes and rows of metal rivets show an unquestionable commitment to badass aesthetics. Outside of historical reenactments and Halloween, this mask is popular among Torn's furries who want to experiment without committing to a full crow costume.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1563/large.png",
+		type: "Clothing",
+		sub_type: null,
+		is_masked: true,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1564,
+		name: "BrandyQHQ's Keepsake",
+		description:
+			"When Torn’s calendar looked empty, some players complained. BrandyQHQ filled it herself. The creator of the Torn Tenacity Trials put up billions of her own money, attracting over 3,000 players to its debut. Thanks to her enthusiasm and organisation, the TTT has now grown into an annual celebration of competitive degeneracy. A Wiki Contributor who organises races, graphics and song contests, Brandy just wants people to enjoy themselves, even if that means encouraging a month-long ketamine habit. But behind her pleasant demeanour beats the heart of a killer, with one of Torn’s best killstreaks to her name. Her keepsake, a half-full brandy glass, represents her optimism. This may be an odd choice for someone who doesn’t drink, but knowing Brandy, she’ll appreciate the thought.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1564/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1565,
+		name: "realistassasin's Keepsake",
+		description:
+			"A real piece of shit, realistassasin was awarded a keepsake for services to griefing. Scams, mugs and personal vendettas are the Scum Squad leader’s way of reminding people that Torn is a crime game, with one highlight being the $65 billion he fleeced from Lek. His reputation earned Mentos & Cola six dirty bombs before he brought the same chaos to Monarch, infecting the family with drama and triggering Batman’s takeover attempt. Torn’s king of retaliations and one of its most bountied players, RA’s shitbaggery is backed by quadrillions in battle stats. The Contaminator’s Mentos and Cola keepsake honors someone whose approach to Torn resembles the reaction these ingredients produce. Explosive, entertaining, but safer to watch from a distance.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1565/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1566,
+		name: "xanty's Keepsake",
+		description:
+			"When someone in your faction names their child after you, it’s clear you’ve made an impact. As head of the PT faction family, xanty led thousands of Torn’s top players while simultaneously managing their trillion-dollar investment fund. Under his leadership, PT broke the speed record for a 100,000-hit chain despite a dirty bomb interrupting proceedings. He is best known as a leading figure in CRyPTo, one of Torn’s most historic alliances, where his bromance with MeanMike culminated in their failed invasion of the Island in 2023. This keepsake grants xanty the conquest he was denied, depicting the Octolord claiming the one prize that has eluded him. It’s certainly a more flattering portrayal than his unwilling appearance in Dead’s sick furry revenge fantasy.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1566/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1567,
+		name: "Hemigidius's Keepsake",
+		description:
+			"Any bandit knows the secret to a good robbery is timing. But while most citizens are content to pilfer the pockets of peasants, Hemigidius has always aimed higher. Torn’s number one looter is renowned for dealing damage to its most notable names, though his impressive healing stats suggest he could have been a top reviver too. In 2022, he founded the Loot Rangers, the city’s largest NPC looting community. Their coordinated attacks target the likes of Duke and Leslie to give everyone a shot at the good stuff. Despite his success, Hemigidius has never hoarded his spoils, sharing most of his loot through giveaways. While others chase battle stats and networth, this looting pioneer has built his reputation on knowing when to take and when to give.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1567/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1568,
+		name: "Skeletron's Keepsake",
+		description:
+			"Skeletron has plugged himself so deep into Torn it’s hard to say where he ends and the game begins. He created torn.report to track his Halloween progress, later expanding it to help citizens scrutinize their crimes, combat stats, and cache odds. He handles player requests so diligently you could mistake him for a bot, but behind the mainframe is a human dedicated to helping others without seeking credit. Despite the time he’s sacrificed for others, this decorated JFK veteran is a highly respected fighter, has collected almost every award, and ranks among Torn’s most active players. Yet his legacy extends beyond his own individual achievements. Skeletron’s tools can’t stop you making terrible decisions, but they can make it harder to blame Chedburn for your bad luck.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1568/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	{
+		id: 1569,
+		name: "Hate_Train's Keepsake",
+		description:
+			"Torn’s longest-serving staff member, Hate_Train derailed Myanmar-based real-money trading rings so relentlessly that bogie once said he’d caught more offenders than every other staff member combined. His determination extends to faction warfare, where he led Hyena League, which later became HeLa and persists under a new name nearly two decades on. A veteran of SA, JUX HQ, and 39th X, Hate_Train has spent over 150 days on territory walls as of 2026. In real life, he’s a kilt-wearing punk rocker who enjoys making homophobes uncomfortable, especially when the wind picks up. Previously honoured with a Strawberry Milkshake, Torn’s Enforcer is honoured with a train tearing through the Burmese flag, a fitting tribute to the illicit schemes he wrecked.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1569/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
 		},
 		details: null,
 	},
@@ -38094,7 +38486,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 79,
 		name: "Echo Quadrato",
 		description:
-			"Echo' Quadrato is a popular among both the ladies and the lads, as its streamlined exterior means it has no problem getting up to speed from a cold start. Sadly, European road laws mean this vehicle is limited when it comes to speed, hence why it tops out at a measly 155mph.",
+			"Echo's Quadrato is a popular among both the ladies and the lads, as its streamlined exterior means it has no problem getting up to speed from a cold start. Sadly, European road laws mean this vehicle is limited when it comes to speed, hence why it tops out at a measly 155mph.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/79/large.png",
@@ -40800,9 +41192,9 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 10000,
 			vendor: {
-				country: "United Kingdom",
+				country: "South Africa",
 				name: "Black Market",
 			},
 		},
@@ -40823,7 +41215,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 40000,
 			vendor: {
 				country: "United Kingdom",
 				name: "Black Market",
@@ -40848,7 +41240,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "South Africa",
 				name: "Black Market",
 			},
 		},
@@ -40869,9 +41261,9 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 25000,
 			vendor: {
-				country: "Switzerland",
+				country: "Hawaii",
 				name: "Black Market",
 			},
 		},
@@ -40892,9 +41284,9 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 25000,
 			vendor: {
-				country: "China",
+				country: "United Kingdom",
 				name: "Black Market",
 			},
 		},
@@ -40917,7 +41309,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "Hawaii",
 				name: "Black Market",
 			},
 		},
@@ -40959,7 +41351,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "Mexico",
 				name: "Black Market",
 			},
 		},
@@ -40982,7 +41374,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "Switzerland",
+				country: "UAE",
 				name: "Black Market",
 			},
 		},
@@ -41005,7 +41397,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 			buy_price: null,
 			sell_price: null,
 			vendor: {
-				country: "United Kingdom",
+				country: "UAE",
 				name: "Black Market",
 			},
 		},
@@ -41026,7 +41418,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 825000,
 			vendor: {
 				country: "United Kingdom",
 				name: "Black Market",
@@ -42191,7 +42583,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Blowgun",
 		description:
 			"Most often used with poison darts, can be quite effective if you don't wish your target to know they are under attack until it's far too late.",
-		effect: null,
+		effect: "Required by the Hunter role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/244/large.png",
 		type: "Weapon",
@@ -45140,7 +45532,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 300000,
 			vendor: null,
 		},
 		details: null,
@@ -45819,7 +46211,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Brick",
 		description:
 			"The brick is a crude way to disable your opponent, but it's easily acquired from any DIY store or building site, and deadly if you can hit your target in a tender spot.",
-		effect: "Used during the disposal of a vehicle in Disposal.",
+		effect: "Used during the disposal of a vehicle in Disposal.\nUsed by the Muscle role during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/394/large.png",
 		type: "Weapon",
@@ -48393,7 +48785,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 501,
 		name: "Stålhög 860",
 		description:
-			"Stålhög's USP lies in the sturdiness and strength of their cars. The 860 is no different, with this battleship weighing in at a colossal two tonnes. But while this model's braking may leave much to be desired, the Stålhög 860 is among the fastest of its class, and can easily exceed 100mph on the straights.",
+			"Stålhög's unique selling point lies in the sturdiness and strength of their cars. The 860 is no different, with this battleship weighing in at a colossal two tonnes. But while this model's braking may leave much to be desired, the Stålhög 860 is among the fastest of its class, and can easily exceed 100mph on the straights.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/501/large.png",
@@ -48870,7 +49262,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 522,
 		name: "Veloria LFA",
 		description:
-			"As you might expect from the luxury vehicle division of its parent brand Tabata, the Veloria LFA is capable of incredible top speeds on the straight. But while this car can out-drag most of its class rivals, the LFA's weight causes great intertia when stopping, in spite of its excellent braking system. The LFA is still considered one of the top Class A cars, however, and is capable of posting All Class records on the right track.",
+			"As you might expect from the luxury vehicle division of its parent brand Tabata, the Veloria LFA is capable of incredible top speeds on the straight. But while this car can out-drag most of its class rivals, the LFA's weight causes great inertia when stopping, in spite of its excellent braking system. The LFA is still considered one of the top Class A cars, however, and is capable of posting All Class records on the right track.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/522/large.png",
@@ -49073,7 +49465,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 40000,
 			vendor: null,
 		},
 		details: null,
@@ -49604,7 +49996,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 100000,
 			vendor: null,
 		},
 		details: null,
@@ -49848,7 +50240,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
-		is_found_in_city: true,
+		is_found_in_city: false,
 		value: {
 			buy_price: null,
 			sell_price: null,
@@ -54607,7 +54999,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Molotov Cocktail",
 		description:
 			"Easy to make with an empty bottle, some gasoline, and a wick to plug the neck of the bottle. The trick is knowing how long to wait, after you light the wick, before throwing the Molotov cocktail at your target--you don't want it to bounce off, but to explode in a ball of fire.",
-		effect: "Opponent receives Severe Burning damage over 3 turns.\nIgnites a fire within the least affected area in Arson.",
+		effect: "Opponent receives Severe Burning damage over 3 turns.\nIgnites a fire within the least affected area in Arson.\nUsed by the Arsonist role during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/742/large.png",
 		type: "Weapon",
@@ -57172,7 +57564,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Spray Paint : Pink",
 		description:
 			"This aerosol can contains approximately 400ml of pink spray paint. The pink items displayed on the can include a piglet, cotton candy, flamingoes, and a sunburnt version of the singer Alecia Beth Moore Hart.",
-		effect: "Used to spray graffiti.",
+		effect: "Used to spray graffiti.\nUsed by the Vandal roles during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/858/large.png",
 		type: "Material",
@@ -57584,7 +57976,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Festering Chicken",
 		description:
 			"A decaying chicken drumstick half covered in dried ranch dressing. Despite its rancid aroma, it is considered a delicacy by much of Torn City's animal population.",
-		effect: null,
+		effect: "Used by the Cat Burglar role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/876/large.png",
 		type: "Other",
@@ -57962,10 +58354,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		value: {
 			buy_price: null,
 			sell_price: 30,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -57984,10 +58373,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		value: {
 			buy_price: null,
 			sell_price: 2000,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -59741,7 +60127,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: false,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 850000,
 			vendor: null,
 		},
 		details: null,
@@ -59760,7 +60146,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 250000,
 			vendor: null,
 		},
 		details: null,
@@ -59780,7 +60166,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 500000,
 			vendor: null,
 		},
 		details: null,
@@ -59799,7 +60185,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: null,
+			sell_price: 850000,
 			vendor: null,
 		},
 		details: null,
@@ -61863,10 +62249,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		value: {
 			buy_price: null,
 			sell_price: 1,
-			vendor: {
-				country: "Torn",
-				name: "Bits 'n' Bobs",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -62956,7 +63339,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		effect: "Used during the disposal of biological waste in Disposal.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1143/large.png",
-		type: "Material",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: true,
 		is_tradable: true,
@@ -64440,7 +64823,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Lockpicks",
 		description:
 			"Whether you're a forgetful homeowner or a dirty sneaky thief, this lock picking kit can be used to bypass any lock at any location. Pin and tumbler locks, tubular locks, and even wafer locks found on cabinets and car doors, all fall when faced with the array of tools included in this 3 piece set. It doesn't matter if it's an office filing cabinet or your Aunty's chastity belt, this set will see the lock pop open in no time.",
-		effect: "Unlocks additional outcomes for certain targets in Burglary.\nRequired by the Picklock role during the Pet Project scenario.\nRequired by the Picklock role during the Best of the Lot scenario.\nRequired by the Picklock role during the Counter Offer scenario.\nRequired by the Picklock role during the First Aid and Abet scenario.\nRequired by the Picklock role during the Thou Shalt Not Steal scenario.",
+		effect: "Unlocks additional outcomes for certain targets in Burglary.\nRequired by the Picklock role during the Pet Project scenario.\nRequired by the Picklock role during the Best of the Lot scenario.\nRequired by the Picklock role during the Counter Offer scenario.\nRequired by the Picklock role during the First Aid and Abet scenario.\nRequired by the Picklock role during the Thou Shalt Not Steal scenario.\nRequired by the Picklock role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1203/large.png",
 		type: "Tool",
@@ -65618,7 +66001,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Cattle Prod",
 		description:
 			"A cattle prod is an electric powered-device used to persuade livestock to move. Since human to cow conversation is no longer possible, violence is the only way in which farmers are able to communicate their desires to their bovine bretheren. Cattle prods typically impart a low-current shock of 5 milliamps and around 4,000 volts upon their recipient. This device has been modified to transmit up to 100 milliamps and 10,000 volts. Have fun!",
-		effect: "Opponent becomes Shocked, causing them to miss the next turn.",
+		effect: "Opponent becomes Shocked, causing them to miss the next turn.\nRequired by the Muscle role during the Earn Your Stripes scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1257/large.png",
 		type: "Weapon",
@@ -65928,11 +66311,8 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: true,
 		value: {
 			buy_price: null,
-			sell_price: 10,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			sell_price: null,
+			vendor: null,
 		},
 		details: null,
 	},
@@ -66280,10 +66660,10 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Stapler",
 		description:
 			"Have you temporarily fixed two pieces of paper together with a paperclip? Are you ready to affirm your commitment to said union with a declaration of marriage? Then use a stapler to wed those items for now and evermore. This stapler can hold a mighty 210 individual staples, but since you'll probably lose most of those to errors and staple attacks against your co-workers, a full capacity stapler can probably join around 10-20 documents at most.",
-		effect: null,
+		effect: "Required for the production of forgery projects.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1286/large.png",
-		type: "Other",
+		type: "Tool",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -66303,10 +66683,10 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Hole Punch",
 		description:
 			"The ability to create thousands upon thousands of tiny circles of paper was once but a pipe dream for mankind. Until, that is, the hole punch was invented, allowing humanity to finally achieve its dream of making holes in things. Interestingly, the ring binder was invented before the hole punch, with clerks and filing assistants forced to chew their own holes in paper during the interim.",
-		effect: null,
+		effect: "Required for the production of forgery projects.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1287/large.png",
-		type: "Other",
+		type: "Tool",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -66314,10 +66694,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		value: {
 			buy_price: null,
 			sell_price: 30,
-			vendor: {
-				country: "Torn",
-				name: "Bits 'n' Bobs",
-			},
+			vendor: null,
 		},
 		details: null,
 	},
@@ -66336,11 +66713,8 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		is_found_in_city: false,
 		value: {
 			buy_price: null,
-			sell_price: 10,
-			vendor: {
-				country: "Torn",
-				name: "Recycling Center",
-			},
+			sell_price: null,
+			vendor: null,
 		},
 		details: null,
 	},
@@ -66990,7 +67364,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		effect: "Required by the Thief role during the Thou Shalt Not Steal scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1313/large.png",
-		type: "Tool",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -67343,7 +67717,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 1330,
 		name: "Fountain Pen",
 		description:
-			"If you've ever inquire about life insurance, chances are you have one of these high-end fountain pens stuffed in a drawer somewhere. With its gold nib and polished black barrel, this luxury pen makes writing your grocery list feel like conducting a symphony.",
+			"If you've ever inquired about life insurance, chances are you have one of these high-end fountain pens stuffed in a drawer somewhere. With its gold nib and polished black barrel, this luxury pen makes writing your grocery list feel like conducting a symphony.",
 		effect: "Required during the production of forgery projects.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1330/large.png",
@@ -67843,7 +68217,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		name: "Megaphone",
 		description:
 			"A megaphone can be used to raise your voice to a higher decibel level to help you to communicate effectively over distance or noise. Also known as Bullhorns, these devices are useful when coordinating groups, making announcements, leading events or protests, and ensuring vital information is heard clearly during emergencies or public gatherings. This particular megaphone has two loudness settings: American, and off.",
-		effect: "Improves Hustling crime exp & skill gains by 5%.",
+		effect: "Improves Hustling crime exp & skill gains by 5%.\nRequired by the Looter role during the Disorderly Conduct scenario.",
 		requirement: null,
 		image: "https://www.torn.com/images/items/1353/large.png",
 		type: "Enhancer",
@@ -70138,7 +70512,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 1476,
 		name: "Kelsie's Keepsake",
 		description:
-			"If you ever received a helping hand during your first days in Torn, it probably came from Kelsie. A former staffer with a soft spot for greenleafs, she’s spent years helping newbies with giveaways and care packages. Indeed, her dollar-a-day private island rentals mean she’s regarded as the only good landlord Torn (or the world) has ever known. Kelsie’s experience leading Forged Through War also inspired her to write countless guides, including a guide to the guides, because sometimes you really do need a guide to guide you through all those guides. Her obsession with preserved goods inspired her keepsake, a care package wrapped in pickle paper. And thanks to her kindness, countless n00bs have avoided finding themselves in a pickle of their own.",
+			"If you ever received a helping hand during your first days in Torn, it probably came from Kelsie. An experienced staffer with a soft spot for greenleafs, she’s spent years helping newbies with giveaways and care packages. Indeed, her dollar-a-day private island rentals mean she’s regarded as the only good landlord Torn (or the world) has ever known. Kelsie’s experience leading Forged Through War also inspired her to write countless guides, including a guide to the guides, because sometimes you really do need a guide to guide you through all those guides. Her obsession with preserved goods inspired her keepsake, a care package wrapped in pickle paper. And thanks to her kindness, countless n00bs have avoided finding themselves in a pickle of their own.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1476/large.png",
@@ -70983,7 +71357,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1537/large.png",
-		type: "Tool",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -71023,7 +71397,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1539/large.png",
-		type: "Tool",
+		type: "Clothing",
 		sub_type: null,
 		is_masked: false,
 		is_tradable: true,
@@ -71174,6 +71548,26 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		},
 		details: null,
 	},
+	"1548": {
+		id: 1548,
+		name: "Resupply Box",
+		description:
+			"This reinforced metal container is designed to keep ammunition dry and intact until it is deployed into something wet and broken. A rubber seal around the lid protects the contents from moisture, while the heavy clasp keeps the box shut during transport. To reload your weapons using this box, simply run into it at full speed and your guns will be magically replenished. Probably. That's how it works in video games, anyway.",
+		effect: "Provides a quantity of ammunition for your currently equipped weapons",
+		requirement: null,
+		image: "https://www.torn.com/images/items/1548/large.png",
+		type: "Supply Pack",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: true,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
 	"1549": {
 		id: 1549,
 		name: "Wheel Clamp",
@@ -71230,7 +71624,10 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		value: {
 			buy_price: null,
 			sell_price: null,
-			vendor: null,
+			vendor: {
+				country: "Torn",
+				name: "Print Shop",
+			},
 		},
 		details: null,
 	},
@@ -71280,7 +71677,10 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		value: {
 			buy_price: null,
 			sell_price: null,
-			vendor: null,
+			vendor: {
+				country: "Torn",
+				name: "Print Shop",
+			},
 		},
 		details: null,
 	},
@@ -71350,6 +71750,390 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 				country: "Torn",
 				name: "Jewelry Store",
 			},
+		},
+		details: null,
+	},
+	"1557": {
+		id: 1557,
+		name: "Binder",
+		description:
+			'A binder is a rigid folder designed to keep loose paperwork in one place until somebody important asks where the fuck it went. To bind paperwork inside, holes must first be punched so the sheets fit neatly onto the metal rings. Or you can just rawdog the whole lot in there and give your project that kitsch, "I only just remembered to do this ten-minutes before the deadline" look.',
+		effect: "Used during the production of forgery projects.",
+		requirement: null,
+		image: "https://www.torn.com/images/items/1557/large.png",
+		type: "Material",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1558": {
+		id: 1558,
+		name: "Spectre Helmet",
+		description:
+			"An irregular mesh shroud drapes over the Spectre Helmet, disguising its rounded profile and extending below the jaw to obscure the neckline. Microscopic structures within the fabric's metamaterial coating manipulate incoming light, reducing the visual contrast that can betray the wearer's position. Beneath all this, a lightweight ballistic shell provides that all-important impact protection.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1558/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 2.67,
+				},
+				{
+					name: "Head",
+					value: 26.65,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	"1559": {
+		id: 1559,
+		name: "Spectre Body",
+		description:
+			"The Spectre Body combines ballistic protection with layered camouflage mesh designed to break up the human silhouette. Loose strips obscure the shoulders and torso, while a metamaterial coating redirects light to soften the wearer's outline against surrounding terrain. Beneath this concealment layer, a reinforced vest shields vital organs, with flexible sleeves allowing the wearer to crawl and maneuver through cover.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1559/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 52.21,
+				},
+				{
+					name: "Heart",
+					value: 100,
+				},
+				{
+					name: "Chest",
+					value: 100,
+				},
+				{
+					name: "Stomach",
+					value: 100,
+				},
+				{
+					name: "Arm",
+					value: 100,
+				},
+				{
+					name: "Throat",
+					value: 75.32,
+				},
+				{
+					name: "Groin",
+					value: 44.41,
+				},
+				{
+					name: "Hand",
+					value: 1.49,
+				},
+				{
+					name: "Leg",
+					value: 0.85,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	"1560": {
+		id: 1560,
+		name: "Spectre Pants",
+		description:
+			"A strip of high-tech mesh running from hip to ankle gives the Spectre Pants a light-distorting quality that conventional camouflage cannot replicate. Favored by snipers and anyone for whom stealth is a priority, these fatigues are also incredibly hardwearing, with reinforced panels that withstand abrasion against rough ground. Their broad knee guards also make the hours spent waiting for a clear shot considerably less punishing.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1560/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 20.85,
+				},
+				{
+					name: "Leg",
+					value: 99.96,
+				},
+				{
+					name: "Groin",
+					value: 94.31,
+				},
+				{
+					name: "Foot",
+					value: 14.2,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	"1561": {
+		id: 1561,
+		name: "Spectre Boots",
+		description:
+			"The Spectre Boots' leather uppers have undergone a carbon-based surface treatment that keeps them dull even under direct illumination. To enhance their stealth properties, each boot is fitted with a thick rubber sole to soften footfall, giving the wearer a quiet tread even on noisy surfaces like gravel and broken glass. And when remaining unnoticed is no longer an option, the reinforced toes are capable of both withstanding and dealing out extreme damage.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1561/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 10.43,
+				},
+				{
+					name: "Foot",
+					value: 100,
+				},
+				{
+					name: "Leg",
+					value: 4.26,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	"1562": {
+		id: 1562,
+		name: "Spectre Gloves",
+		description:
+			"The Spectre Gloves owe their almost reflectionless finish to a coating developed using technology similar to Vantablack. Microscopic carbon structures trap incoming light, suppressing the glints that could otherwise draw attention to the wearer's hands. Molded knuckle guards protect against impacts, while supple leather fingertips preserve the sensitivity and dexterity needed to operate weaponry.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1562/large.png",
+		type: "Armor",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: {
+			coverage: [
+				{
+					name: "Full Body",
+					value: 10.14,
+				},
+				{
+					name: "Hand",
+					value: 100,
+				},
+				{
+					name: "Arm",
+					value: 1.39,
+				},
+			],
+			base_stats: {
+				damage: 0,
+				accuracy: 0,
+				armor: 48,
+			},
+		},
+	},
+	"1563": {
+		id: 1563,
+		name: "Plague Doctor Mask '26",
+		description:
+			"A modern replica of the masks worn by seventeenth-century plague doctors, this leather face covering features a long beak originally designed to hold aromatic herbs. Old-timey physicians believed these botanicals would protect them from the foul air responsible for spreading plague, a theory with as much scientific merit as treating a gunshot wound with Febreze. Their understanding of disease was poor, but the mask's imposing glass eyes and rows of metal rivets show an unquestionable commitment to badass aesthetics. Outside of historical reenactments and Halloween, this mask is popular among Torn's furries who want to experiment without committing to a full crow costume.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1563/large.png",
+		type: "Clothing",
+		sub_type: null,
+		is_masked: true,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1564": {
+		id: 1564,
+		name: "BrandyQHQ's Keepsake",
+		description:
+			"When Torn’s calendar looked empty, some players complained. BrandyQHQ filled it herself. The creator of the Torn Tenacity Trials put up billions of her own money, attracting over 3,000 players to its debut. Thanks to her enthusiasm and organisation, the TTT has now grown into an annual celebration of competitive degeneracy. A Wiki Contributor who organises races, graphics and song contests, Brandy just wants people to enjoy themselves, even if that means encouraging a month-long ketamine habit. But behind her pleasant demeanour beats the heart of a killer, with one of Torn’s best killstreaks to her name. Her keepsake, a half-full brandy glass, represents her optimism. This may be an odd choice for someone who doesn’t drink, but knowing Brandy, she’ll appreciate the thought.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1564/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1565": {
+		id: 1565,
+		name: "realistassasin's Keepsake",
+		description:
+			"A real piece of shit, realistassasin was awarded a keepsake for services to griefing. Scams, mugs and personal vendettas are the Scum Squad leader’s way of reminding people that Torn is a crime game, with one highlight being the $65 billion he fleeced from Lek. His reputation earned Mentos & Cola six dirty bombs before he brought the same chaos to Monarch, infecting the family with drama and triggering Batman’s takeover attempt. Torn’s king of retaliations and one of its most bountied players, RA’s shitbaggery is backed by quadrillions in battle stats. The Contaminator’s Mentos and Cola keepsake honors someone whose approach to Torn resembles the reaction these ingredients produce. Explosive, entertaining, but safer to watch from a distance.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1565/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1566": {
+		id: 1566,
+		name: "xanty's Keepsake",
+		description:
+			"When someone in your faction names their child after you, it’s clear you’ve made an impact. As head of the PT faction family, xanty led thousands of Torn’s top players while simultaneously managing their trillion-dollar investment fund. Under his leadership, PT broke the speed record for a 100,000-hit chain despite a dirty bomb interrupting proceedings. He is best known as a leading figure in CRyPTo, one of Torn’s most historic alliances, where his bromance with MeanMike culminated in their failed invasion of the Island in 2023. This keepsake grants xanty the conquest he was denied, depicting the Octolord claiming the one prize that has eluded him. It’s certainly a more flattering portrayal than his unwilling appearance in Dead’s sick furry revenge fantasy.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1566/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1567": {
+		id: 1567,
+		name: "Hemigidius's Keepsake",
+		description:
+			"Any bandit knows the secret to a good robbery is timing. But while most citizens are content to pilfer the pockets of peasants, Hemigidius has always aimed higher. Torn’s number one looter is renowned for dealing damage to its most notable names, though his impressive healing stats suggest he could have been a top reviver too. In 2022, he founded the Loot Rangers, the city’s largest NPC looting community. Their coordinated attacks target the likes of Duke and Leslie to give everyone a shot at the good stuff. Despite his success, Hemigidius has never hoarded his spoils, sharing most of his loot through giveaways. While others chase battle stats and networth, this looting pioneer has built his reputation on knowing when to take and when to give.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1567/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1568": {
+		id: 1568,
+		name: "Skeletron's Keepsake",
+		description:
+			"Skeletron has plugged himself so deep into Torn it’s hard to say where he ends and the game begins. He created torn.report to track his Halloween progress, later expanding it to help citizens scrutinize their crimes, combat stats, and cache odds. He handles player requests so diligently you could mistake him for a bot, but behind the mainframe is a human dedicated to helping others without seeking credit. Despite the time he’s sacrificed for others, this decorated JFK veteran is a highly respected fighter, has collected almost every award, and ranks among Torn’s most active players. Yet his legacy extends beyond his own individual achievements. Skeletron’s tools can’t stop you making terrible decisions, but they can make it harder to blame Chedburn for your bad luck.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1568/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
+		},
+		details: null,
+	},
+	"1569": {
+		id: 1569,
+		name: "Hate_Train's Keepsake",
+		description:
+			"Torn’s longest-serving staff member, Hate_Train derailed Myanmar-based real-money trading rings so relentlessly that bogie once said he’d caught more offenders than every other staff member combined. His determination extends to faction warfare, where he led Hyena League, which later became HeLa and persists under a new name nearly two decades on. A veteran of SA, JUX HQ, and 39th X, Hate_Train has spent over 150 days on territory walls as of 2026. In real life, he’s a kilt-wearing punk rocker who enjoys making homophobes uncomfortable, especially when the wind picks up. Previously honoured with a Strawberry Milkshake, Torn’s Enforcer is honoured with a train tearing through the Burmese flag, a fitting tribute to the illicit schemes he wrecked.",
+		effect: null,
+		requirement: null,
+		image: "https://www.torn.com/images/items/1569/large.png",
+		type: "Collectible",
+		sub_type: null,
+		is_masked: false,
+		is_tradable: true,
+		is_found_in_city: false,
+		value: {
+			buy_price: null,
+			sell_price: null,
+			vendor: null,
 		},
 		details: null,
 	},

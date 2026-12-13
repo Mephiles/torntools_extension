@@ -17,7 +17,7 @@
 				{ "message": "Collect stock dividends by clicking the dividend tab, without opening the panel.", "contributor": "DeKleineKobini" }
 			],
 			"fixes": [],
-			"changes": [],
+			"changes": [{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" }],
 			"removed": [],
 			"technical": []
 		}
