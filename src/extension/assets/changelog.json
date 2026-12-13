@@ -16,7 +16,7 @@
 				},
 				{ "message": "Collect stock dividends by clicking the dividend tab, without opening the panel.", "contributor": "DeKleineKobini" }
 			],
-			"fixes": [],
+			"fixes": [{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" }],
 			"changes": [{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" }],
 			"removed": [],
 			"technical": []

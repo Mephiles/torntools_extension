@@ -209,6 +209,14 @@ export function requireElement<T extends Element = HTMLElement>(selector: string
 	});
 }
 
+export function requireElementOptionally<K extends keyof HTMLElementTagNameMap>(
+	tagName: K,
+	attributes?: Partial<Omit<RequireElementOptions, "invert">>,
+): Promise<HTMLElementTagNameMap[K]>;
+export function requireElementOptionally<T extends Element = HTMLElement>(
+	selector: string,
+	attributes?: Partial<Omit<RequireElementOptions, "invert">>,
+): Promise<T | null>;
 export function requireElementOptionally<T extends Element = HTMLElement>(
 	selector: string,
 	attributes?: Partial<Omit<RequireElementOptions, "invert">>,

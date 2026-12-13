@@ -30,10 +30,9 @@ async function addAutocomplete(chat: HTMLElement) {
 	const messages = findAllElements(`${SELECTOR_CHAT_V3__BOX_SCROLLER} ${SELECTOR_CHAT_V3__MESSAGE}`, chat);
 	if (!messages.length) return;
 
-	await requireElementOptionally("textarea");
+	const textarea = await requireElementOptionally("textarea", { parent: chat });
+	if (!textarea || textarea?.classList.contains("tt-chat-autocomplete")) return;
 
-	const textarea = findElement<HTMLTextAreaElement>("textarea:not(.tt-chat-autocomplete)", chat, true);
-	if (!textarea) return;
 	textarea.classList.add("tt-chat-autocomplete");
 
 	let currentUsername: string | null, currentSearchValue: string | null;
