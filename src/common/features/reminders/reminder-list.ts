@@ -129,11 +129,34 @@ export const REMINDERS: Reminder[] = [
 	{
 		name: "Company Trains",
 		url: LINKS.companies,
+		group: "company",
 		enabled: () => hasCompanyAPIAccess() && settings.scripts.reminders.types.trainsAvailable !== null,
 		finished: () => {
 			if (companydata?.access !== "director" || settings.scripts.reminders.types.trainsAvailable === null) return true;
 
 			return settings.scripts.reminders.types.trainsAvailable > companydata.profile.trains;
+		},
+	},
+	{
+		name: "Company Funds Low",
+		url: LINKS.companyFunds,
+		group: "company",
+		enabled: () => hasCompanyAPIAccess() && settings.scripts.reminders.types.companyFundsMin !== null,
+		finished: () => {
+			if (companydata?.access !== "director" || settings.scripts.reminders.types.companyFundsMin === null) return true;
+
+			return companydata.profile.funds >= settings.scripts.reminders.types.companyFundsMin;
+		},
+	},
+	{
+		name: "Company Funds High",
+		url: LINKS.companyFunds,
+		group: "company",
+		enabled: () => hasCompanyAPIAccess() && settings.scripts.reminders.types.companyFundsMax !== null,
+		finished: () => {
+			if (companydata?.access !== "director" || settings.scripts.reminders.types.companyFundsMax === null) return true;
+
+			return companydata.profile.funds <= settings.scripts.reminders.types.companyFundsMax;
 		},
 	},
 ];

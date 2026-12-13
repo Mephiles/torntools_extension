@@ -79,6 +79,7 @@ function updateReminders() {
 function initialiseListeners() {
 	storageListeners.settings.push(updateReminders);
 	storageListeners.userdata.push(updateReminders);
+	storageListeners.companydata.push(updateReminders);
 }
 
 export default class RemindersFeature extends Feature {

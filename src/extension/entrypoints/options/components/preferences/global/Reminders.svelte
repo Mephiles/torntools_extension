@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StorageCurrency from "@/entrypoints/options/components/preferences/StorageCurrency.svelte";
 	import StorageNumber from "@/entrypoints/options/components/preferences/StorageNumber.svelte";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
@@ -32,6 +33,20 @@
 				description="Only available for directors. Clear to disable."
 				min={0}
 				max={20}
+				nullable
+			/>
+			<StorageCurrency
+				path="settings.scripts.reminders.types.companyFundsMin"
+				label="Company Funds Minimum"
+				description="Only available for directors. Clear to disable."
+				min={0}
+				nullable
+			/>
+			<StorageCurrency
+				path="settings.scripts.reminders.types.companyFundsMax"
+				label="Company Funds Maximum"
+				description="Only available for directors. Clear to disable."
+				min={0}
 				nullable
 			/>
 		</PreferenceSettingGroup>

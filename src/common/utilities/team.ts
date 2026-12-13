@@ -101,6 +101,7 @@ export const CONTRIBUTORS: Record<string, number | null> = {
 	Phoenix: 85185,
 	RogerFar: 4166912,
 	"SAY-5": null,
+	Silverdark: 3503183,
 	Simpsons: 247677,
 	smikula: null,
 	StaticFree: 711045,
