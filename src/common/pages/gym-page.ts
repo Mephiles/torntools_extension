@@ -1,4 +1,3 @@
-import { findElement } from "@common/utilities/dom/find-elements";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
 import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
@@ -7,8 +6,6 @@ import { logger } from "@common/utilities/logging/logger";
 const STATS: { [stat: string]: number } = {};
 
 export async function setupGymPage() {
-	await requireDOMContentLoaded();
-
 	addFetchListener(({ detail: { page, json, fetch } }) => {
 		if (page === "gym") {
 			const params = new URL(fetch.url).searchParams;
@@ -40,14 +37,16 @@ export async function setupGymPage() {
 		}
 	});
 
-	findElement("#gymroot").addEventListener("click", (event) => {
-		const target = event.target as Element;
-		if (target.tagName !== "BUTTON" || (target.textContent !== "BACK TO GYM" && target.textContent !== "Cancel")) return;
+	requireElement("#gymroot").then((root) => {
+		root.addEventListener("click", (event) => {
+			const target = event.target as Element;
+			if (target.tagName !== "BUTTON" || (target.textContent !== "BACK TO GYM" && target.textContent !== "Cancel")) return;
 
-		triggerGymLoadFromDOM();
+			triggerGymLoadFromDOM();
+		});
 	});
 
-	triggerGymLoadFromDOM();
+	requireDOMContentLoaded().then(triggerGymLoadFromDOM);
 }
 
 function triggerGymLoadFromDOM() {
