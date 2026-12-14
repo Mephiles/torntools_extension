@@ -71,9 +71,9 @@
 		<p class="text-muted-foreground mt-1">
 			These sections couldn't be read. TornTools keeps running on defaults for them, and nothing else is touched until you decide what to do. Discarding a
 			section deletes it for good, so a copy of everything still readable is downloaded first.
-			<a class="text-primary underline-offset-1 hover:underline" href={TORNTOOLS_STORAGE_RECOVERY_DOC} target="_blank" rel="noreferrer"
-				>What does this mean?</a
-			>
+			<a class="text-primary underline-offset-1 hover:underline" href={TORNTOOLS_STORAGE_RECOVERY_DOC} target="_blank" rel="noreferrer">
+				What does this mean?
+			</a>
 		</p>
 
 		<ul class="mt-2 space-y-2">

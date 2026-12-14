@@ -71,17 +71,24 @@
 					{#each tableRow.getAllCells() as cell (cell.id)}
 						<Table.Cell class={getCellClass(cell.column.id)}>
 							{#if cell.column.id === "id"}
-								<a class="hover:underline" href={`https://www.torn.com/factions.php?step=profile&ID=${row.id}`} target="_blank" rel="noreferrer"
-									>{row.id}</a
+								<a
+									class="hover:underline"
+									href={`https://www.torn.com/factions.php?step=profile&ID=${row.id}`}
+									target="_blank"
+									rel="noreferrer"
 								>
+									{row.id}
+								</a>
 							{:else if cell.column.id === "name"}
 								{#if row.info?.name}
 									<a
 										class="hover:underline"
 										href={`https://www.torn.com/factions.php?step=profile&ID=${row.id}`}
 										target="_blank"
-										rel="noreferrer">{row.info.name}</a
+										rel="noreferrer"
 									>
+										{row.info.name}
+									</a>
 								{:else}
 									<span class="text-muted-foreground">Unknown</span>
 								{/if}

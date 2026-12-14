@@ -63,8 +63,9 @@
 							</a>
 						{/each}
 					{/if}
-					<Button variant="ghost" size="sm" class="ml-auto h-5 px-1 py-0.5 text-xs" onclick={() => browser.runtime.openOptionsPage()}>Settings</Button
-					>
+					<Button variant="ghost" size="sm" class="ml-auto h-5 px-1 py-0.5 text-xs" onclick={() => browser.runtime.openOptionsPage()}>
+						Settings
+					</Button>
 				</nav>
 			</div>
 		{/if}
