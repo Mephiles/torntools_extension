@@ -1,3 +1,4 @@
+import { ALLOWED_BLOOD } from "@common/constants/torn/items.ts";
 import { createSwipeSafeClickEvents } from "@common/utilities/compatibility/gestures";
 import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { createContainer } from "@common/utilities/dom/containers";
@@ -6,11 +7,11 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { formatTime } from "@common/utilities/formatting";
 import { PHEye, PHPlus, PHX } from "@common/utilities/icons/phosphor-icons";
 import { settings } from "@common/utilities/storage/database";
-import { ALLOWED_BLOOD, getBloodType, getEquipPosition, getItemEnergy, getUserBar, isEquipable } from "@common/utilities/torn";
-import { getSpecialAction, isSpecialAction, toggleSpecialQuickOptions } from "@features/quick-items/shared/special-actions.ts";
+import { getBloodType, getEquipPosition, getItemEnergy, getUserBar, isEquipable } from "@common/utilities/torn";
 import "@features/highlight-blood-bags/highlight-blood-bags.css";
-import styles from "./quick-items-common.module.css";
+import { getSpecialAction, isSpecialAction, toggleSpecialQuickOptions } from "@features/quick-items/shared/special-actions.ts";
 import "./quick-items-common.css";
+import styles from "./quick-items-common.module.css";
 
 const IRRADIATED_BLOOD_BAG = 1012;
 

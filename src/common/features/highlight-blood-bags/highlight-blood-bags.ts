@@ -1,4 +1,5 @@
 import "./highlight-blood-bags.css";
+import { ALLOWED_BLOOD } from "@common/constants/torn/items.ts";
 import { isInternalFaction } from "@common/pages/factions-page";
 import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
@@ -7,7 +8,7 @@ import { requireContent, requireElement, requireItemsLoaded } from "@common/util
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
-import { ALLOWED_BLOOD, getBloodType, getPage, getPageStatus } from "@common/utilities/torn";
+import { getBloodType, getPage, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 const page = getPage();

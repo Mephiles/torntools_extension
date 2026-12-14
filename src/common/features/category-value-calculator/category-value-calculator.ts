@@ -1,8 +1,9 @@
+import { ITEM_TYPES } from "@common/constants/torn/items.ts";
 import { hasAPIData } from "@common/utilities/connections/api";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireItemsLoaded } from "@common/utilities/dom/requires";
 import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus, ITEM_TYPES } from "@common/utilities/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { mount, unmount } from "svelte";
 import CategoryValueCalculatorBox from "./category-value-calculator-box.svelte";

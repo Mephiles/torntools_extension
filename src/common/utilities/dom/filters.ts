@@ -1,4 +1,5 @@
 import "./filters.css";
+import { WEAPON_BONUSES } from "@common/constants/torn/items.ts";
 import { hasAPIData } from "@common/utilities/connections/api";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers";
 import type { ContainerOptions, ContainerPosition } from "@common/utilities/dom/containers";
@@ -19,7 +20,7 @@ import { PHFillFunnel, PHFillFunnelX } from "@common/utilities/icons/phosphor-ic
 import { logger } from "@common/utilities/logging/logger";
 import { userdata } from "@common/utilities/storage/database";
 import type { WeaponBonusFilter } from "@common/utilities/storage/default-database";
-import { getUserActivity, RANK_TRIGGERS, WEAPON_BONUSES } from "@common/utilities/torn";
+import { getUserActivity, RANK_TRIGGERS } from "@common/utilities/torn";
 import { getUUID } from "@common/utilities/utilities";
 
 export type SpecialFilterValue = "both" | "yes" | "no" | "none";

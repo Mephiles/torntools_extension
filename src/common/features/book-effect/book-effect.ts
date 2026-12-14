@@ -1,9 +1,10 @@
 import "./book-effect.css";
+import { BOOK_DESCRIPTIONS } from "@common/constants/torn/items.ts";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
-import { BOOK_DESCRIPTIONS, getPageStatus } from "@common/utilities/torn";
+import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseAddEffects() {
