@@ -5,7 +5,7 @@ export type LogDestination = "local" | "remote";
 
 const DEFAULT_DESTINATIONS: readonly LogDestination[] = ["local", "remote"];
 const LEVEL_PRIORITY: Record<LogLevel, number> = { error: 0, warn: 1, info: 2, debug: 3 };
-const DEFAULT_LEVEL: LogLevel = typeof __TT_DEV__ !== "undefined" && __TT_DEV__ ? "debug" : "warn";
+const DEFAULT_LEVEL: LogLevel = __TT_ENV__ === "development" ? "debug" : "warn";
 const USERSCRIPT_NAME_PREFIX = "TORN: TornTools - ";
 
 export interface LogSinkEvent {

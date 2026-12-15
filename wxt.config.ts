@@ -6,6 +6,7 @@ import { defineConfig } from "wxt";
 import type { UserManifest } from "wxt";
 
 const APPEND_COMMIT_HASH_ENV = "APPEND_COMMIT_HASH";
+const ENVIRONMENT_ENV = "TT_ENV";
 const WXT_ZIP_COMMAND = "zip";
 
 function shouldAppendCommitHash() {
@@ -47,7 +48,10 @@ export default defineConfig({
 	},
 	vite: (env) => ({
 		define: {
-			__TT_DEV__: JSON.stringify(env.mode === "development"),
+			// Zip artifacts are release builds; plain production builds default to beta. TT_ENV overrides.
+			__TT_ENV__: JSON.stringify(
+				process.env[ENVIRONMENT_ENV] ?? (env.mode === "development" ? "development" : process.argv.includes(WXT_ZIP_COMMAND) ? "production" : "beta"),
+			),
 		},
 		plugins: [tailwindcss()],
 		build: {

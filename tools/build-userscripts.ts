@@ -52,7 +52,7 @@ async function buildUserscript(entryName: string, userscript: UserscriptMetadata
 		configFile: false,
 		publicDir: false,
 		define: {
-			__TT_DEV__: JSON.stringify(dev),
+			__TT_ENV__: JSON.stringify(dev ? "development" : beta ? "beta" : "production"),
 			// TornPDA exposes an empty GM.info.script, so the identity is baked in instead.
 			__TT_SCRIPT_NAME__: JSON.stringify(name),
 			__TT_SCRIPT_NAMESPACE__: JSON.stringify(namespace),

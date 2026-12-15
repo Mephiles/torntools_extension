@@ -106,7 +106,7 @@ function currentPageUrl(): string | undefined {
 function getRemoteLogEnvironment(): RemoteLogEnvironment {
 	return {
 		release: `torntools@${RUNTIME_INFORMATION.getVersion()}`,
-		environment: typeof __TT_DEV__ !== "undefined" && __TT_DEV__ ? "development" : "production",
+		environment: __TT_ENV__,
 		device: getDeviceInfo(),
 	};
 }
