@@ -218,7 +218,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 			return;
 		}
 
-		logger.info("Registered new feature.", feature);
+		logger.debug("Registered new feature.", feature);
 		this.features.push(feature);
 		this.showResult(feature, "registered", { message: "Loaded. Starting feature." });
 
@@ -234,7 +234,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 		await Promise.all([loadDatabase(), feature.requiresScreenInformation() ? checkDevice() : Promise.resolve()]);
 		try {
 			if (feature.isEnabled()) {
-				logger.info("Starting feature.", feature);
+				logger.debug("Starting feature.", feature);
 
 				const requirements = await feature.requirements();
 				if (typeof requirements === "string") {
@@ -267,7 +267,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 		if (!feature.isEnabled()) return;
 
 		try {
-			logger.info("Reload feature.", feature);
+			logger.debug("Reload feature.", feature);
 
 			await this.executeFunction(feature.reload);
 

@@ -19,7 +19,8 @@
 			"fixes": [{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" }],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
-				{ "message": "No longer have the gym page content be blocking for the features to start loading.", "contributor": "DeKleineKobini" }
+				{ "message": "No longer have the gym page content be blocking for the features to start loading.", "contributor": "DeKleineKobini" },
+				{ "message": "Move some log levels around.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
 			"technical": [{ "message": "Refactor some utilities to make our biggest files a bit smaller.", "contributor": "DeKleineKobini" }]
