@@ -23,7 +23,10 @@
 				{ "message": "Move some log levels around.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
-			"technical": [{ "message": "Refactor some utilities to make our biggest files a bit smaller.", "contributor": "DeKleineKobini" }]
+			"technical": [
+				{ "message": "Refactor some utilities to make our biggest files a bit smaller.", "contributor": "DeKleineKobini" },
+				{ "message": "Add a logger option to omit the context prefix, used for the startup banner.", "contributor": "DeKleineKobini" }
+			]
 		}
 	},
 	{

@@ -359,5 +359,14 @@ describe("logger", () => {
 			expect(spies.log).toHaveBeenCalledWith("[TornTools - FeatureManager] forced");
 			expect(spies.log).toHaveBeenCalledWith("[TornTools - FeatureManager] forced the other way");
 		});
+
+		it("should omit the prefix when withoutPrefix is used", () => {
+			const spies = captureConsole();
+			setLogLevel("error");
+
+			logger.withSection("FeatureManager").withoutPrefix().force.info("banner", "extra");
+
+			expect(spies.log).toHaveBeenCalledWith("banner", "extra");
+		});
 	});
 });

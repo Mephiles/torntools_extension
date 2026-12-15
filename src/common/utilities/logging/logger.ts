@@ -77,6 +77,7 @@ function withPrefix(section: string | null, args: unknown[]): unknown[] {
 interface LoggerOptions {
 	section: string | null;
 	force: boolean;
+	prefix: boolean;
 	destinations: readonly LogDestination[];
 	remoteContext?: unknown;
 }
@@ -84,7 +85,7 @@ interface LoggerOptions {
 function write(
 	level: LogLevel,
 	method: "error" | "warn" | "log" | "debug",
-	{ section, force, destinations, remoteContext }: LoggerOptions,
+	{ section, force, prefix, destinations, remoteContext }: LoggerOptions,
 	args: unknown[],
 ): void {
 	if (destinations.includes("remote") && (level === "warn" || level === "error") && logSink) {
@@ -100,7 +101,7 @@ function write(
 	if (!destinations.includes("local")) return;
 	if (!force && !isEnabled(level)) return;
 
-	console[method](...withPrefix(section, args));
+	console[method](...(prefix ? withPrefix(section, args) : args));
 }
 
 function createLogger(options: LoggerOptions): Logger {
@@ -110,6 +111,7 @@ function createLogger(options: LoggerOptions): Logger {
 		info: (...args: unknown[]) => write("info", "log", options, args),
 		debug: (...args: unknown[]) => write("debug", "debug", options, args),
 		withSection: (section: string) => createLogger({ ...options, section }),
+		withoutPrefix: () => createLogger({ ...options, prefix: false }),
 		withRemoteContext: (remoteContext: unknown) => createLogger({ ...options, remoteContext }),
 		to: (...destinations: LogDestination[]) => createLogger({ ...options, destinations }),
 		get force() {
@@ -128,6 +130,9 @@ export interface Log {
 export interface Logger extends Log {
 	/** Returns a logger that appends the given section to the prefix. */
 	withSection(section: string): Logger;
+
+	/** Returns a logger that writes its arguments without the `[TornTools - ...]` prefix. */
+	withoutPrefix(): Logger;
 
 	/**
 	 * Returns a logger whose calls bypass the log level filter and are always emitted, e.g. `logger.force.info(...)`.
@@ -149,4 +154,4 @@ export interface Logger extends Log {
 	withRemoteContext(context: unknown): Logger;
 }
 
-export const logger: Logger = createLogger({ section: null, force: false, destinations: DEFAULT_DESTINATIONS });
+export const logger: Logger = createLogger({ section: null, force: false, prefix: true, destinations: DEFAULT_DESTINATIONS });

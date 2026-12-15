@@ -87,12 +87,14 @@ export class ExtensionFeatureManager implements FeatureManager {
 			this.logError("Uncaught promise rejection:", e.reason, getRejectionEventContext(e));
 		});
 
-		logger.force.info(
-			"%cTorn%cTools %cis running.",
-			"font-size: 30px; font-weight: 600; color: green;",
-			"font-size: 30px; font-weight: 600; color: #000;",
-			"font-size: 30px;",
-		);
+		logger.force
+			.withoutPrefix()
+			.info(
+				"%cTorn%cTools %cis running.",
+				"font-size: 30px; font-weight: 600; color: green;",
+				"font-size: 30px; font-weight: 600; color: #000;",
+				"font-size: 30px;",
+			);
 	}
 
 	logError(info: string | string[], error: any, remoteContext?: unknown) {
