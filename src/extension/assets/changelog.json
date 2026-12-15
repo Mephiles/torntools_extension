@@ -16,7 +16,10 @@
 				},
 				{ "message": "Collect stock dividends by clicking the dividend tab, without opening the panel.", "contributor": "DeKleineKobini" }
 			],
-			"fixes": [{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" }],
+			"fixes": [
+				{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" },
+				{ "message": "Don't run the features when there is scheduled maintenance.", "contributor": "DeKleineKobini" }
+			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
 				{ "message": "No longer have the gym page content be blocking for the features to start loading.", "contributor": "DeKleineKobini" },

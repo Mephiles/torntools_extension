@@ -24,10 +24,6 @@ export default defineContentScript({
 	main() {
 		registerExtensionContext();
 
-		try {
-			scriptManager();
-		} catch (error) {
-			FEATURE_MANAGER.logError("Failed to run the content script.", error);
-		}
+		scriptManager().catch((error) => FEATURE_MANAGER.logError("Failed to run the content script.", error));
 	},
 });

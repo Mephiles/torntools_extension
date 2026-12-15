@@ -1,3 +1,5 @@
+import "@common/utils/global/globalStyle.css";
+import "@common/utils/global/globalVariables.css";
 import { setupAttackLoaderPage } from "@common/pages/attack-loader-page.ts";
 import { setupAuctionHousePage } from "@common/pages/auction-house-page";
 import { setupBazaarPage } from "@common/pages/bazaar-page.ts";
@@ -21,6 +23,7 @@ import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page";
 import { setupTravelHomePage } from "@common/pages/travel-home-page";
 import { setupUserlistPage } from "@common/pages/userlist-page";
 import { FEATURE_MANAGER } from "@common/utilities/context";
+import { requireElement } from "@common/utilities/dom/requires.ts";
 import { logger } from "@common/utilities/logging/logger";
 import { initializeDatabase } from "@common/utilities/storage/database";
 import { getPage } from "@common/utilities/torn";
@@ -34,8 +37,6 @@ import AlcoholNerveFeature from "@features/alcohol-nerve/alcohol-nerve";
 import AlignLeftFeature from "@features/align-left/align-left";
 import ArmoryFilterFeature from "@features/armory-filter/armory-filter";
 import ArmoryWorthFeature from "@features/armory-worth/armory-worth";
-import "@common/utils/global/globalStyle.css";
-import "@common/utils/global/globalVariables.css";
 import AttackTimeoutWarningFeature from "@features/attack-timeout-warning/attack-timeout-warning";
 import AuctionHouseFilterFeature from "@features/auction-house-filter/auction-house-filter";
 import AuctionHouseMovePaginationFeature from "@features/auction-house-move-pagination/auction-house-move-pagination";
@@ -270,8 +271,11 @@ import WarnCrimeFeature from "@features/warn-crime/warn-crime";
 import WeaponBonusInformationFeature from "@features/weapon-bonus-information/weapon-bonus-information";
 import WeaponExperienceFeature from "@features/weapon-experience/weapon-experience";
 
-export function scriptManager() {
+export async function scriptManager() {
 	void initializeDatabase();
+
+	const title = await requireElement("title");
+	if (title.textContent.startsWith("Scheduled Maintenance")) return;
 
 	/*
 	 * Feature Management
