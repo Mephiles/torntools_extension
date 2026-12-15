@@ -253,7 +253,7 @@ function parseFetchResponse(response: FetchResponse, location: FetchLocation): P
 		}
 
 		if (response.ok) return { success: true, status: response.status };
-		return { success: false, error: new HTTPException(response.status), status: response.status };
+		return { data: response.text, success: false, error: new HTTPException(response.status), status: response.status };
 	}
 }
 
@@ -322,9 +322,17 @@ async function hasOrigins(...locations: FetchLocation[]): Promise<boolean> {
 async function handleApiError(location: FetchLocation, options: FetchOptions, statusCode: number | null, result: any): Promise<never> {
 	if (TORN_API_PLATFORMS.includes(location)) {
 		if (result.error instanceof HTTPException) {
-			const error = result.error.asObject();
+			const error = result.error as HTTPException;
 
-			await handleTornApiState(location, options, statusCode, result.error.toString(), error.code);
+			if (result.data?.includes("Scheduled Maintenance")) {
+				const message = "Torn is currently under maintenance";
+
+				await handleTornApiState(location, options, statusCode, message, error.code);
+
+				throw { code: error.code, message, http: true, maintenance: true };
+			}
+
+			await handleTornApiState(location, options, statusCode, error.toString(), error.code);
 
 			throw error;
 		}
@@ -342,7 +350,7 @@ function isApiErrorResponse(data: any): data is { error: any } {
 }
 
 export class HTTPException {
-	private readonly code: number;
+	readonly code: number;
 
 	constructor(code: number) {
 		this.code = code;
@@ -350,10 +358,6 @@ export class HTTPException {
 
 	get message() {
 		return this.code in HTTPException.codes ? HTTPException.codes[this.code] : `Unknown code (${this.code})`;
-	}
-
-	asObject() {
-		return { code: this.code, message: this.message, http: true };
 	}
 
 	toString() {

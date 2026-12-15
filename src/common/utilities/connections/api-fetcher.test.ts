@@ -43,10 +43,6 @@ describe("api-fetcher", () => {
 		it("should stringify with the code", () => {
 			expect(new HTTPException(404).toString()).toBe("HTTP 404: Not Found");
 		});
-
-		it("should expose the error as an object", () => {
-			expect(new HTTPException(403).asObject()).toEqual({ code: 403, message: "Forbidden", http: true });
-		});
 	});
 
 	describe("buildFetchRequest", () => {
@@ -150,6 +146,24 @@ describe("api-fetcher", () => {
 				expect(requestedUrl).toBe("https://www.tornstats.com/api/v2/TS_loaded/battlestats/graph");
 			} finally {
 				database.api.tornstats = tornstats;
+			}
+		});
+
+		it("should report a maintenance response as maintenance", async () => {
+			setDataFetcher({
+				fetch: async () => ({ text: "Scheduled Maintenance", status: 403, ok: false }),
+			});
+
+			try {
+				await fetchData("tornv2", { section: "user", silent: true });
+				expect.unreachable("expected fetchData to reject");
+			} catch (error) {
+				expect(error).toEqual({
+					code: 403,
+					message: "Torn is currently under maintenance",
+					http: true,
+					maintenance: true,
+				});
 			}
 		});
 	});

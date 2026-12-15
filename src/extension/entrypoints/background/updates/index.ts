@@ -109,6 +109,8 @@ export async function timedUpdates() {
 			logger.to("local").warn(`Error due to no internet while ${message}.`);
 		} else if (error.code === CUSTOM_API_ERROR.CANCELLED) {
 			logger.to("local").warn(`Error due to requests taking too long while ${message}.`);
+		} else if (error.maintenance) {
+			logger.to("local").info(`Torn is currently under maintenance while ${message}.`, error);
 		} else if (isTornApiError(error)) {
 			if (isTemporaryTornApiError(error.code)) {
 				logger.to("local").info(`Torn's API is temporarily unavailable while ${message}.`, error);

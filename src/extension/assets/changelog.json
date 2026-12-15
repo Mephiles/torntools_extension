@@ -18,7 +18,11 @@
 			],
 			"fixes": [
 				{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" },
-				{ "message": "Don't run the features when there is scheduled maintenance.", "contributor": "DeKleineKobini" }
+				{ "message": "Don't run the features when there is scheduled maintenance.", "contributor": "DeKleineKobini" },
+				{
+					"message": "Show a proper maintenance message instead of 'HTTP 403: Forbidden' and don't remotely log maintenance errors.",
+					"contributor": "DeKleineKobini"
+				}
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
