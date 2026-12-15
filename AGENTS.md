@@ -10,7 +10,7 @@ experiments); where the two disagree on repo rules, this file wins.
 
 1. Read `CONTRIBUTING.md`.
 2. If you don't already know the pattern of a feature folder you're touching, read a nearby one end to end first.
-3. Changes spanning more than two files, or any new production dependency: present a plan and wait for approval.
+3. Changes adding any new dependency: wait for approval.
 4. Two files do not share a helper yet? Copy the surrounding pattern before inventing an abstraction.
 
 ## Never access torn.com
