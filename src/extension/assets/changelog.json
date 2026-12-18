@@ -25,7 +25,8 @@
 				},
 				{ "message": "Execute migrations in the correct order.", "contributor": "DeKleineKobini" },
 				{ "message": "Base the specialist gym train button check on the trains you can actually do.", "contributor": "DeKleineKobini" },
-				{ "message": "Have 'Specialist Gyms' keep the train buttons disabled at zero trains.", "contributor": "DeKleineKobini" }
+				{ "message": "Have 'Specialist Gyms' keep the train buttons disabled at zero trains.", "contributor": "DeKleineKobini" },
+				{ "message": "Include an option in the settings to configure 'Gym Switch'.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
