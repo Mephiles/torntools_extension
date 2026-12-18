@@ -22,7 +22,8 @@
 				{
 					"message": "Show a proper maintenance message instead of 'HTTP 403: Forbidden' and don't remotely log maintenance errors.",
 					"contributor": "DeKleineKobini"
-				}
+				},
+				{ "message": "Execute migrations in the correct order.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },

@@ -352,7 +352,7 @@ export async function executeMigrationScripts(storage: Database, oldStorage: any
 		clearCache: false,
 	};
 
-	for (const migration of migrations.reverse()) {
+	for (const migration of migrations) {
 		await migration.execute(storage, flags, oldStorage);
 		storage.migrations.push({ id: migration.id });
 	}
