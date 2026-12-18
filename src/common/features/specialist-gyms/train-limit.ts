@@ -16,6 +16,13 @@ interface TrainButtonGuard {
 	observer: MutationObserver;
 }
 
+/** The number of trains that will actually run, limited by the requested amount and the available energy. */
+export function getActualTrainCount(requestedTrains: number, energy: number, energyCost: number) {
+	if (requestedTrains <= 0 || energyCost <= 0) return 0;
+
+	return Math.min(requestedTrains, Math.floor(Math.max(0, energy) / energyCost));
+}
+
 /** Disables the train button of a stat when the estimated gain would exceed the amount the selected specialist gyms allow. */
 export function createTrainLimitGuard(getStats: () => Record<BattleStat, number>, getGymsData: () => SpecialGymsCalcResult) {
 	const guards = new WeakMap<HTMLButtonElement, TrainButtonGuard>();
@@ -43,7 +50,7 @@ export function createTrainLimitGuard(getStats: () => Record<BattleStat, number>
 		element.addEventListener("click", scheduleRefresh);
 	}
 
-	function apply(button: HTMLButtonElement, shouldDisable: boolean, message: string) {
+	function apply(button: HTMLButtonElement, shouldDisable: boolean, message: string, keepDisabled = false) {
 		let guard = guards.get(button);
 
 		if (!guard) {
@@ -67,7 +74,7 @@ export function createTrainLimitGuard(getStats: () => Record<BattleStat, number>
 			button.title = message;
 		} else {
 			if (guard.applied) {
-				button.disabled = false;
+				if (!keepDisabled) button.disabled = false;
 				guard.applied = false;
 			}
 
@@ -89,6 +96,7 @@ export function createTrainLimitGuard(getStats: () => Record<BattleStat, number>
 		const logo = findElement<HTMLImageElement>("#gymroot img[class*='logo_']", document, true);
 		const gym = logo ? torndata.gyms?.find((item) => item.name === logo.alt) : undefined;
 		const happy = enabled && gym ? getUserBar("happy")[0] : 0;
+		const energy = enabled && gym ? getUserBar("energy")[0] : 0;
 		const perksAvailable = enabled && settings.apiUsage.user.perks && userdata.perks;
 
 		for (const battleStat of battleStats) {
@@ -99,15 +107,17 @@ export function createTrainLimitGuard(getStats: () => Record<BattleStat, number>
 
 			const headroom = gymsData.type === "success" ? gymsData.missing[battleStat] + gymsData.available[battleStat] : Infinity;
 			const trains = Number.parseInt(input.value, 10) || 0;
+			const actualTrains = gym ? getActualTrainCount(trains, energy, gym.energy_cost) : 0;
 
-			if (!enabled || !gym || !Number.isFinite(headroom) || trains <= 0) {
-				apply(button, false, "");
+			if (!enabled || !gym || !Number.isFinite(headroom) || actualTrains <= 0) {
+				// Zero trains (or no energy) is already disabled by Torn; don't override its state.
+				apply(button, false, "", enabled && !!gym && (trains <= 0 || energy < gym.energy_cost));
 				continue;
 			}
 
 			const statKey = battleStat.toLowerCase() as StatKey;
 			const multiplier = perksAvailable ? gymPerkMultiplier(Object.values(userdata.perks).flat(), statKey) : 1;
-			const gain = estimateGymGains(stats[battleStat], happy, gym.modifiers[statKey], gym.energy_cost, trains, multiplier, statKey).total;
+			const gain = estimateGymGains(stats[battleStat], happy, gym.modifiers[statKey], gym.energy_cost, actualTrains, multiplier, statKey).total;
 
 			apply(button, gain > headroom, `Training this would break your specialist gym requirement (allowed gain: ${formatNumber(headroom)}).`);
 		}

@@ -23,7 +23,9 @@
 					"message": "Show a proper maintenance message instead of 'HTTP 403: Forbidden' and don't remotely log maintenance errors.",
 					"contributor": "DeKleineKobini"
 				},
-				{ "message": "Execute migrations in the correct order.", "contributor": "DeKleineKobini" }
+				{ "message": "Execute migrations in the correct order.", "contributor": "DeKleineKobini" },
+				{ "message": "Base the specialist gym train button check on the trains you can actually do.", "contributor": "DeKleineKobini" },
+				{ "message": "Have 'Specialist Gyms' keep the train buttons disabled at zero trains.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
