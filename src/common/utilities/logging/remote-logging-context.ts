@@ -11,11 +11,3 @@ export async function getErrorEventContext(event: ErrorEvent) {
 		...(location && { mappedSource: `${location.path}:${location.line}:${location.column}` }),
 	};
 }
-
-export function getRejectionEventContext(event: PromiseRejectionEvent) {
-	const reason = event.reason;
-
-	if (reason instanceof Error) return { reason: { name: reason.name, message: reason.message } };
-
-	return { reason: typeof reason === "string" ? reason : String(reason), reasonType: typeof reason };
-}

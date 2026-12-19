@@ -2,14 +2,25 @@ import { getParentContext } from "@common/utilities/dom/dom";
 import { CustomTornToolsError } from "@common/utilities/torntools-errors";
 
 export class ElementNotFoundError extends CustomTornToolsError {
-	selector: string;
-	parent: string | null;
+	readonly selector: string;
+	private readonly parentNode: Node;
 
-	constructor(selector: string, parent: string | null) {
+	constructor(selector: string, parentNode: Node) {
 		super(`No element found for selector ${selector}`);
 		this.name = "ElementNotFoundError";
 		this.selector = selector;
-		this.parent = parent;
+		this.parentNode = parentNode;
+	}
+
+	get parent() {
+		return getParentContext(this.parentNode);
+	}
+
+	override loggingContext() {
+		return {
+			selector: this.selector,
+			parent: this.parent,
+		};
 	}
 }
 
@@ -34,7 +45,7 @@ export function findElement<T extends Element = Element>(
 	const optional = typeof parentOrOptional === "boolean" ? parentOrOptional : optionalParameter;
 
 	const element = parent.querySelector<T>(selector);
-	if (!element && !optional) throw new ElementNotFoundError(selector, getParentContext(parent));
+	if (!element && !optional) throw new ElementNotFoundError(selector, parent);
 
 	return element;
 }
@@ -46,7 +57,7 @@ export function findElementWithText(tag: string, text: string, optional: true): 
 export function findElementWithText<T = Node>(tag: string, text: string, optional = false): T | null {
 	const node = document.evaluate(`//${tag}[contains(text(), '${text}')]`, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
 	if (!node) {
-		if (!optional) throw new ElementNotFoundError(`//${tag}[contains(text(), '${text}')]`, getParentContext(document));
+		if (!optional) throw new ElementNotFoundError(`//${tag}[contains(text(), '${text}')]`, document);
 		else return null;
 	}
 

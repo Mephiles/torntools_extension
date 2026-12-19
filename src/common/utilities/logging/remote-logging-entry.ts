@@ -1,4 +1,4 @@
-import { ElementNotFoundError } from "@common/utilities/dom/find-elements";
+import { CustomTornToolsError } from "@common/utilities/torntools-errors.ts";
 import type { LogSinkEvent } from "./logger";
 
 export interface SerializedLogEntry {
@@ -32,9 +32,8 @@ export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[
 			error ??= { name: arg.name, message: arg.message };
 			if (arg.stack) stack ??= arg.stack;
 
-			if (arg instanceof ElementNotFoundError) {
-				extraData.parent = arg.parent ?? null;
-				extraData.selector = arg.selector;
+			if (arg instanceof CustomTornToolsError) {
+				Object.entries(arg.loggingContext()).forEach(([key, value]) => (extraData[key] = value));
 			}
 		} else {
 			dataArgs.push(arg);
@@ -61,7 +60,6 @@ export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[
 
 	return {
 		...redacted,
-		message: redacted.message,
 		...(redacted.data && { data: redacted.data }),
 		...(redacted.stack && { stack: redacted.stack }),
 		extraData: {

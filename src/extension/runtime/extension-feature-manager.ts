@@ -4,7 +4,7 @@ import { requireCondition, requireDOMContentLoaded, requireDOMInteractive, requi
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utilities/icons/phosphor-icons";
 import { logger as _logger } from "@common/utilities/logging/logger";
-import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context";
+import { getErrorEventContext } from "@common/utilities/logging/remote-logging-context";
 import {
 	companydata,
 	factiondata,
@@ -84,7 +84,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 				e.stopPropagation();
 				e.stopImmediatePropagation();
 			}
-			this.logError("Uncaught promise rejection:", e.reason, getRejectionEventContext(e));
+			this.logError("Uncaught promise rejection:", e.reason);
 		});
 
 		logger.force

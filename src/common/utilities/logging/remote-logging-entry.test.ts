@@ -1,6 +1,17 @@
 import { describe, expect, it } from "bun:test";
-import { ElementNotFoundError } from "@common/utilities/dom/find-elements";
+import { CustomTornToolsError } from "@common/utilities/torntools-errors";
 import { mapStackInLogEntry, redactRemoteLogEntry, sanitizePageUrl, serializeLogEntry } from "./remote-logging-entry";
+
+class FakeContextError extends CustomTornToolsError {
+	constructor(private readonly context: object) {
+		super("No element found");
+		this.name = "ElementNotFoundError";
+	}
+
+	override loggingContext() {
+		return this.context;
+	}
+}
 
 describe("remote logging entries", () => {
 	it("should serialize messages, errors, data and sanitized page urls", () => {
@@ -28,7 +39,7 @@ describe("remote logging entries", () => {
 				level: "error",
 				section: "Feature",
 				timestamp: 1,
-				args: [new ElementNotFoundError(".missing", "<body><div id='x'></div></body>")],
+				args: [new FakeContextError({ selector: ".missing", parent: "<body><div id='x'></div></body>" })],
 			},
 			[],
 		);
@@ -46,7 +57,7 @@ describe("remote logging entries", () => {
 				level: "error",
 				section: "Feature",
 				timestamp: 1,
-				args: [new ElementNotFoundError(".missing", "x".repeat(5_000))],
+				args: [new FakeContextError({ selector: ".missing", parent: "x".repeat(5_000) })],
 			},
 			[],
 		);

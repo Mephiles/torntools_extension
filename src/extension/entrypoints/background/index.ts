@@ -1,6 +1,6 @@
 import { ttStorage } from "@common/utilities/context";
 import { logger } from "@common/utilities/logging/logger";
-import { getErrorEventContext, getRejectionEventContext } from "@common/utilities/logging/remote-logging-context";
+import { getErrorEventContext } from "@common/utilities/logging/remote-logging-context";
 import { exposeDebugObjects } from "@common/utilities/pages-debug";
 import { ttCache } from "@common/utilities/storage/cache";
 import { getStorageProblems, initializeDatabase, loadDatabase, migrateDatabase, storageListeners, version } from "@common/utilities/storage/database";
@@ -202,7 +202,7 @@ export default defineBackground(() => {
 			.catch(noop);
 	});
 	self.addEventListener("unhandledrejection", (event) => {
-		logger.to("remote").error("Uncaught promise rejection in the background:", event.reason, getRejectionEventContext(event));
+		logger.to("remote").error("Uncaught promise rejection in the background:", event.reason);
 	});
 	exposeDebugObjects(backgroundService);
 });

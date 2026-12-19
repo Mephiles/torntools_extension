@@ -142,21 +142,28 @@ function removeListenerFromRegistry(listener: PendingListener) {
 }
 
 export class RequireElementConditionError extends CustomTornToolsError {
-	selector: string;
-	timeout: number;
-	private readonly parentNode: ParentNode;
+	readonly selector: string;
+	readonly timeout: number;
+	private readonly parentNode: Node;
 
-	constructor(selector: string, parent: ParentNode, inverted: boolean, timeout: number) {
+	constructor(selector: string, parentNode: Node, inverted: boolean, timeout: number) {
 		super(`Element with selector ${selector} was expected to ${inverted ? "disappear" : "appear"} but didn't.`);
 		this.name = "RequireElementConditionError";
 		this.selector = selector;
-		this.parentNode = parent;
+		this.parentNode = parentNode;
 		this.timeout = timeout;
 	}
 
-	/** Serialized on read only: for the default `document` parent this is the entire page. */
-	get parent(): string | null {
+	get parent() {
 		return getParentContext(this.parentNode);
+	}
+
+	override loggingContext() {
+		return {
+			selector: this.selector,
+			parent: this.parent,
+			timeout: this.timeout,
+		};
 	}
 }
 
