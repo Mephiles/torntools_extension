@@ -1,5 +1,6 @@
 import "./mission-hints.css";
 import { elementBuilder } from "@common/utilities/dom/dom";
+import { createInfoIcon } from "@common/utilities/dom/elements/info-icon/info-icon";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
@@ -13,6 +14,7 @@ function initialise() {
 interface MissionHint {
 	task: string;
 	hint?: string;
+	hintClarification?: string;
 }
 
 async function showHints() {
@@ -50,7 +52,9 @@ async function showHints() {
 		},
 		bare_knuckle: {
 			task: "Defeat (P) with no weapons or armor equipped.",
-			hint: "Unequip everything. Residual effects from previous fights will fail this mission!",
+			hint: "Unequip everything. Residual damage over time effects from previous fights will fail this mission! Debuffing utility temporary weapons are allowed.",
+			hintClarification:
+				"Using debuff temps a 'Flash Grenade' or 'Smoke Grenade' are fine, but those that deal damage aren't. Existing damage effects like fire will also fail the mission.",
 		},
 		batshit_crazy: {
 			task: "Inflict damage with Penelope.",
@@ -344,12 +348,13 @@ async function showHints() {
 		title = title?.trim();
 
 		const key = transformTitle(title);
-		let task: string, hint: HTMLElement | string | null;
+		let task: string, hint: HTMLElement | string | null, hintClarification: string | undefined;
 		if (key in MISSION_HINTS) {
 			const mission = MISSION_HINTS[key];
 
 			task = mission.task;
 			hint = mission.hint ? elementBuilder({ type: "span", html: mission.hint }) : null;
+			hintClarification = mission.hintClarification;
 		} else if (title.includes("{name}")) {
 			task = "You are using a conflicting script.";
 			hint = "Please remove the script that changes the mission title or contact the TornTools developers.";
@@ -363,7 +368,17 @@ async function showHints() {
 			elementBuilder({ type: "span", children: [elementBuilder({ type: "b", text: "Task: " }), task] }),
 		];
 		if (hint) {
-			children.push(elementBuilder("br"), elementBuilder({ type: "span", children: [elementBuilder({ type: "b", text: "Hint: " }), hint] }));
+			children.push(
+				elementBuilder("br"),
+				elementBuilder({
+					type: "span",
+					children: [
+						elementBuilder({ type: "b", text: "Hint: " }),
+						hint,
+						hintClarification ? createInfoIcon({ description: hintClarification }).element : null,
+					],
+				}),
+			);
 		}
 
 		findElement(".max-height-fix", context).appendChild(elementBuilder({ type: "div", class: "tt-mission-information", children }));
