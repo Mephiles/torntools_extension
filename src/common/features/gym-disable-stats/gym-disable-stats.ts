@@ -4,8 +4,8 @@ import { elementBuilder, isElement } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
+import { filters, settings, torndata } from "@common/utilities/storage/database";
+import { getPageStatus, getUserBar } from "@common/utilities/torn";
 import { sleep } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 
@@ -83,8 +83,18 @@ async function showCheckboxes() {
 
 		const isLocked = stat.classList.toggle("tt-gym-locked");
 
-		if (isLocked) button.disabled = true;
-		else button.removeAttribute("disabled");
+		if (isLocked) {
+			button.disabled = true;
+		} else {
+			const input = findElement<HTMLInputElement>("input[type='text']", stat);
+			const trains = Number.parseInt(input?.value ?? "", 10) || 0;
+			const logo = findElement<HTMLImageElement>("#gymroot img[class*='logo_']", document, true);
+			const gym = logo ? torndata.gyms?.find((item) => item.name === logo.alt) : undefined;
+			const hasEnergy = !gym || getUserBar("energy")[0] >= gym.energy_cost;
+
+			// Torn already disables the button when no trains or no energy are available; keep that state.
+			if (trains > 0 && hasEnergy) button.removeAttribute("disabled");
+		}
 		checkbox.checked = isLocked;
 
 		if (save) {
