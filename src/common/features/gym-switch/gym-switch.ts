@@ -45,7 +45,8 @@ function getAvailableGyms() {
 		if (button.className.includes("locked_")) continue;
 
 		const label = button.getAttribute("aria-label") ?? "";
-		const gym = torndata.gyms.find((item) => label.startsWith(`${item.name}.`));
+		// TODO - Figure out why torndata.gyms can be undefined here. It should always be present.
+		const gym = torndata.gyms?.find((item) => label.startsWith(`${item.name}.`));
 		if (!gym) continue;
 
 		gyms.push({ id: gym.id, name: gym.name, energyCost: gym.energy_cost, dots: gym.modifiers });
