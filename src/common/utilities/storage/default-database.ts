@@ -579,6 +579,7 @@ export const DEFAULT_STORAGE = {
 					trainsAvailable: new DefaultSetting<number | null>("number", 20),
 					companyFundsMin: new DefaultSetting<number | null>("number", null),
 					companyFundsMax: new DefaultSetting<number | null>("number", null),
+					companyStockMin: new DefaultSetting<number | null>("number", null),
 				},
 			},
 			lastAction: {

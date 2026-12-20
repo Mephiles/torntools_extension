@@ -4,10 +4,16 @@ import { ttStorage } from "@common/utilities/context";
 import { companydata, setCompanydata, userdata } from "@common/utilities/storage/database";
 import type { StoredCompanydata, StoredCompanydataBasic, StoredCompanydataNoAccess } from "@common/utilities/storage/default-database";
 import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
-import type { CompanyEmployeeExtended, CompanyEmployeeFull, CompanyProfileExtendedResponse, CompanyProfileResponse } from "tornapi-typescript";
+import type {
+	CompanyEmployeeExtended,
+	CompanyEmployeeFull,
+	CompanyProfileExtendedResponse,
+	CompanyProfileResponse,
+	CompanyStockResponse,
+} from "tornapi-typescript";
 
 export type FetchedCompanydataBasic = CompanyProfileResponse & { employees: CompanyEmployeeExtended[] };
-export type FetchedCompanydataWithAccess = CompanyProfileExtendedResponse & { employees: CompanyEmployeeFull[] };
+export type FetchedCompanydataWithAccess = CompanyProfileExtendedResponse & CompanyStockResponse & { employees: CompanyEmployeeFull[] };
 
 export async function updateCompanydata() {
 	if (!userdata?.job || userdata.job.type !== "company") {
