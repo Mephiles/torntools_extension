@@ -133,6 +133,7 @@ async function addFilterContainer() {
 				},
 			});
 		},
+		presets: { key: "stocks" },
 	});
 
 	await filter.run();

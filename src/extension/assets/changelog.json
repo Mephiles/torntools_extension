@@ -36,7 +36,8 @@
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
 				{ "message": "No longer have the gym page content be blocking for the features to start loading.", "contributor": "DeKleineKobini" },
 				{ "message": "Move some log levels around.", "contributor": "DeKleineKobini" },
-				{ "message": "Update the 'Bare Knuckle' mission hint to clarify what items are actually forbidden.", "contributor": "DeKleineKobini" }
+				{ "message": "Update the 'Bare Knuckle' mission hint to clarify what items are actually forbidden.", "contributor": "DeKleineKobini" },
+				{ "message": "Allow presets to be used for 'Stocks Filter'.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
 			"technical": [
