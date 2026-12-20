@@ -167,10 +167,7 @@ export const REMINDERS: Reminder[] = [
 		finished: () => {
 			if (companydata?.access !== "director" || settings.scripts.reminders.types.companyStockMin === null) return true;
 
-			const inStock = companydata.stock.reduce((acc, item) => acc + Math.max(item.in_stock, 0), 0);
-			const orderedStock = companydata.stock.reduce((acc, item) => acc + item.on_order, 0);
-
-			return inStock + orderedStock >= settings.scripts.reminders.types.companyStockMin;
+			return companydata.stock.reduce((acc, item) => acc + item.in_stock + item.on_order, 0) >= settings.scripts.reminders.types.companyStockMin;
 		},
 	},
 ];
