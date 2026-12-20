@@ -79,6 +79,8 @@ export class ExtensionFeatureManager implements FeatureManager {
 			}
 		});
 		window.addEventListener("unhandledrejection", (e) => {
+			if (e.reason?.fileName?.includes("injectedScript")) return;
+
 			if (e.reason instanceof CustomTornToolsError) {
 				e.preventDefault();
 				e.stopPropagation();
