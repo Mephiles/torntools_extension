@@ -24,7 +24,7 @@ const BADGE_TYPES: { [key: string]: BadgeType } = {
 			if (options.events && options.messages) return "#1ed2ac";
 			else if (options.events) return "#009eda";
 			else if (options.messages) return "#84af03";
-			else return (await getBadgeText()) === "error" ? "error" : null;
+			else return (await getBadgeText()) === "error" ? "#FF0000" : null;
 		},
 	},
 };
