@@ -31,7 +31,8 @@
 					"message": "Keep the gym train button disabled when unchecking a disabled stat while no train or energy is available.",
 					"contributor": "DeKleineKobini"
 				},
-				{ "message": "Fix the error badge background color.", "contributor": "DeKleineKobini" }
+				{ "message": "Fix the error badge background color.", "contributor": "DeKleineKobini" },
+				{ "message": "Have the proper API requirement in 'Gym Gain Estimate'.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },

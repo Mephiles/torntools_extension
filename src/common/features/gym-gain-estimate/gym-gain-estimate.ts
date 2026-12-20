@@ -1,3 +1,4 @@
+import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
@@ -19,7 +20,7 @@ function scheduleRefresh(delay = 0) {
 
 async function refresh() {
 	const logo = await requireElement<HTMLImageElement>("#gymroot img[class*='logo_']");
-	const gym = torndata.gyms?.find((item) => item.name === logo.alt);
+	const gym = torndata.gyms.find((item) => item.name === logo.alt);
 	if (!gym) return;
 
 	const [energy] = getUserBar("energy");
@@ -48,12 +49,17 @@ export default class GymGainEstimateFeature extends Feature {
 		super("Gym Gain Estimate", "gym");
 	}
 
-	override isEnabled() {
-		return settings.pages.gym.gainEstimate;
-	}
-
 	override precondition() {
 		return getPageStatus().access;
+	}
+
+	override requirements() {
+		if (!hasAPIData()) return "No API access.";
+		return true;
+	}
+
+	override isEnabled() {
+		return settings.pages.gym.gainEstimate;
 	}
 
 	override initialise() {
