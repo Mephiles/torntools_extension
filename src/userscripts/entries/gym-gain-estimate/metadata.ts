@@ -3,7 +3,7 @@ import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadat
 const metadata: UserscriptMetadata = {
 	name: "Gym Gain Estimate",
 	description: "Show estimated gym gains.",
-	version: "1.0.0",
+	version: "1.0.1",
 	matches: ["https://*.torn.com/gym.php*"],
 	runAt: "document-end",
 	connect: ["api.torn.com"],

@@ -1,15 +1,13 @@
 <script lang="ts">
 	import { TRACKS } from "@common/pages/racing-page.ts";
-	import { fetchData } from "@common/utilities/connections/api-fetcher";
-	import { ttCache } from "@common/utilities/storage/cache";
-	import { TO_MILLIS } from "@common/utilities/utilities";
 	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
 	import { getRecommendation } from "@features/race-car-selector/racing-recommendations";
+	import { apiSelections } from "@userscripts/runtime/script-api-selections";
 	import { PDA_KEY } from "@userscripts/runtime/script-fetch";
 	import { getEffectiveApi } from "@userscripts/settings/shared-settings";
 	import { isPDA } from "@userscripts/utils/script-utils";
 	import { onMount } from "svelte";
-	import type { UserEnlistedCarsResponse, UserRaceCarDetails } from "tornapi-typescript";
+	import type { UserRaceCarDetails } from "tornapi-typescript";
 	import styles from "./race-car-tracks.module.css";
 
 	interface RaceCarTracksProps {
@@ -34,13 +32,9 @@
 		}
 
 		try {
-			let data = ttCache.get<UserEnlistedCarsResponse>("tt-enlisted-cars");
-			if (!data) {
-				data = await fetchData<UserEnlistedCarsResponse>("tornv2", { section: "user", selections: ["enlistedcars"], key, includeKey: true });
-				ttCache.set({ "tt-enlisted-cars": data }, TO_MILLIS.MINUTES * 5);
-			}
+			const { enlistedcars } = await apiSelections("user", ["enlistedcars"], { key });
 
-			cars = (data.enlistedcars ?? []).filter((car) => !car.is_removed);
+			cars = (enlistedcars ?? []).filter((car) => !car.is_removed);
 			status = "ready";
 
 			if (!cars.length) message = "You don't have any enlisted cars.";

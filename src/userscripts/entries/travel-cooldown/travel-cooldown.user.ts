@@ -1,17 +1,13 @@
 import { setupTravelHomePage } from "@common/pages/travel-home-page";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { FEATURE_MANAGER } from "@common/utilities/context";
-import { ttCache } from "@common/utilities/storage/cache";
-import { setTorndata, setUserdata, torndata, userdata } from "@common/utilities/storage/database";
 import { isAbroad, isFlying } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
 import TravelCooldownsFeature from "@features/travel-cooldowns/travel-cooldowns";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
 import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
+import { apiSelections } from "@userscripts/runtime/script-api-selections";
 import { requiresAPIKey } from "@userscripts/runtime/script-fetch";
-import type { TornEducationResponse, UserBarsResponse, UserCooldownsResponse, UserEducationResponse, UserMoneyResponse } from "tornapi-typescript";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {
@@ -22,49 +18,9 @@ import settingsManifest from "./settings-manifest.ts";
 	registerNetworkUserscriptContext();
 	registerInjectorUserscriptContext();
 
-	const key = await requiresAPIKey();
+	await requiresAPIKey();
 
-	await Promise.all([fetchUserdataData(key), fetchTornEducation(key), setupTravelHomePage()]);
+	await Promise.all([apiSelections("user", ["bars", "cooldowns", "education", "money"]), apiSelections("torn", ["education"]), setupTravelHomePage()]);
 
 	FEATURE_MANAGER.registerFeature(new TravelCooldownsFeature());
 })();
-
-async function fetchUserdataData(key: string) {
-	const cached = ttCache.get("tt-travel-cooldown");
-	if (cached) {
-		setUserdata({ ...userdata, ...cached });
-		return;
-	}
-
-	const data = await fetchData<UserBarsResponse & UserCooldownsResponse & UserEducationResponse & UserMoneyResponse>("tornv2", {
-		section: "user",
-		selections: ["bars", "cooldowns", "education", "money"],
-		key: key,
-		includeKey: true,
-	});
-
-	ttCache.set({ "tt-travel-cooldown": data }, TO_MILLIS.MINUTES);
-
-	setUserdata({ ...userdata, ...data });
-}
-
-async function fetchTornEducation(key: string) {
-	const cached = ttCache.get("tt-torn-education");
-	if (cached) {
-		setTorndata({ ...torndata, education: cached });
-		return;
-	}
-
-	const data = (
-		await fetchData<TornEducationResponse>("tornv2", {
-			section: "torn",
-			selections: ["education"],
-			key: key,
-			includeKey: true,
-		})
-	).education;
-
-	ttCache.set({ "tt-torn-education": data }, TO_MILLIS.DAYS);
-
-	setTorndata({ ...torndata, education: data });
-}

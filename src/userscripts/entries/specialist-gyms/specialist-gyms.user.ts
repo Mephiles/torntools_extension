@@ -1,17 +1,14 @@
 import { setupGymPage } from "@common/pages/gym-page.ts";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { FEATURE_MANAGER } from "@common/utilities/context";
 import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import { api, setTorndata, torndata } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { api } from "@common/utilities/storage/database";
 import SpecialistGymsFeature from "@features/specialist-gyms/specialist-gyms.svelte";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
 import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context.ts";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
+import { apiSelections } from "@userscripts/runtime/script-api-selections";
 import { optionalAPIKey } from "@userscripts/runtime/script-fetch.ts";
-import type { TornGymsResponse } from "tornapi-typescript";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {
@@ -31,18 +28,8 @@ import settingsManifest from "./settings-manifest.ts";
 async function loadGyms() {
 	if (!api.torn.key) return;
 
-	const cached = ttCache.get("tt-torndata-gyms");
-	if (cached) {
-		setTorndata({ ...torndata, gyms: cached });
-		return;
-	}
-
 	try {
-		const data = await fetchData<TornGymsResponse>("tornv2", { section: "torn", selections: ["gyms"] });
-
-		ttCache.set({ "tt-torndata-gyms": data.gyms }, TO_MILLIS.DAYS);
-
-		setTorndata({ ...torndata, gyms: data.gyms });
+		await apiSelections("torn", ["gyms"]);
 	} catch (error) {
 		logger.error("Couldn't load the gym data, so training won't be limited by your specialist gyms.", error);
 	}

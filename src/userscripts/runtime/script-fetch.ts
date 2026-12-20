@@ -15,18 +15,18 @@ const STORAGE_LOCATION = "tt_scripts_key";
 export async function requiresAPIKey() {
 	if (isPDA()) {
 		await setKey(PDA_KEY);
-		return PDA_KEY;
+		return;
 	}
 
-	if (api.torn.key) return api.torn.key;
+	if (api.torn.key) return;
 
 	const storageKey = localStorage.getItem(STORAGE_LOCATION);
 	if (storageKey) {
 		await setKey(storageKey);
-		return storageKey;
+		return;
 	}
 
-	return new Promise<string>((resolve) => {
+	return new Promise<void>((resolve) => {
 		const { options } = createContainer("TornTools Userscript - API Key", {
 			previousElement: findElement(".content-title"),
 			onlyHeader: true,
@@ -48,7 +48,7 @@ export async function requiresAPIKey() {
 						if (validation.access) {
 							localStorage.setItem(STORAGE_LOCATION, key);
 							removeContainer("TornTools Userscript - API Key");
-							setKey(key).then(() => resolve(key));
+							setKey(key).then(() => resolve());
 						} else {
 							window.alert("Not a valid key or not enough permissions (limited access).");
 						}
