@@ -1,3 +1,4 @@
+import { isRecyclingCenter } from "@common/pages/shops-page.ts";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
@@ -48,7 +49,7 @@ export default class ShopsFillMaxFeature extends Feature {
 	}
 
 	override precondition() {
-		return getPageStatus().access;
+		return getPageStatus().access && !isRecyclingCenter();
 	}
 
 	override isEnabled() {

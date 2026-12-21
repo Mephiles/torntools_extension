@@ -1,4 +1,5 @@
 import "./shop-profits.css";
+import { isRecyclingCenter } from "@common/pages/shops-page.ts";
 import { ITEM_RESOLVER } from "@common/utilities/context";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
@@ -47,7 +48,7 @@ export default class ShopProfitsFeature extends Feature {
 	}
 
 	override precondition() {
-		return getPageStatus().access;
+		return getPageStatus().access && !isRecyclingCenter();
 	}
 
 	override requirements() {

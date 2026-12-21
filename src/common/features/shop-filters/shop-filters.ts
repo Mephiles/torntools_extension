@@ -1,4 +1,5 @@
 import "./shop-filters.css";
+import { isRecyclingCenter } from "@common/pages/shops-page.ts";
 import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
 import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
 import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list/checkbox-list";
@@ -88,7 +89,7 @@ export default class ShopFiltersFeature extends Feature {
 	}
 
 	override precondition() {
-		return getPageStatus().access;
+		return getPageStatus().access && !isRecyclingCenter();
 	}
 
 	override requirements() {
