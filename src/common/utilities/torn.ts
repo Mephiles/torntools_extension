@@ -23,6 +23,7 @@ export const LINKS = {
 	companies: "https://www.torn.com/companies.php",
 	companyEmployees: "https://www.torn.com/companies.php#/option=employees",
 	companyFunds: "https://www.torn.com/companies.php#/option=funds",
+	companyStock: "https://www.torn.com/companies.php#/option=stock",
 	crimes: "https://www.torn.com/crimes.php",
 	donator: "https://www.torn.com/donator.php",
 	education: "https://www.torn.com/page.php?sid=education",

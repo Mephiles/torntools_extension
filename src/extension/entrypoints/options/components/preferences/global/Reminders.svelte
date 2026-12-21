@@ -49,6 +49,13 @@
 				min={0}
 				nullable
 			/>
+			<StorageNumber
+				path="settings.scripts.reminders.types.companyStockMin"
+				label="Company Stock Minimum"
+				description="Only available for directors. Clear to disable."
+				min={0}
+				nullable
+			/>
 		</PreferenceSettingGroup>
 	</div>
 </PreferenceSectionCard>

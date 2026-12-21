@@ -159,4 +159,15 @@ export const REMINDERS: Reminder[] = [
 			return companydata.profile.funds <= settings.scripts.reminders.types.companyFundsMax;
 		},
 	},
+	{
+		name: "Company Stock Low",
+		url: LINKS.companyStock,
+		group: "company",
+		enabled: () => hasCompanyAPIAccess() && settings.scripts.reminders.types.companyStockMin !== null,
+		finished: () => {
+			if (companydata?.access !== "director" || settings.scripts.reminders.types.companyStockMin === null) return true;
+
+			return companydata.stock.reduce((acc, item) => acc + item.in_stock + item.on_order, 0) >= settings.scripts.reminders.types.companyStockMin;
+		},
+	},
 ];
