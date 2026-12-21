@@ -34,7 +34,8 @@
 				},
 				{ "message": "Fix the error badge background color.", "contributor": "DeKleineKobini" },
 				{ "message": "Have the proper API requirement in 'Gym Gain Estimate'.", "contributor": "DeKleineKobini" },
-				{ "message": "Avoid displaying errors from userscripts as if they were our own.", "contributor": "DeKleineKobini" }
+				{ "message": "Avoid displaying errors from userscripts as if they were our own.", "contributor": "DeKleineKobini" },
+				{ "message": "Handle an invalid country in the travel table response gracefully.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },

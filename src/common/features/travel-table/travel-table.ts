@@ -103,6 +103,10 @@ async function startTable() {
 
 		for (const code of Object.keys(data.stocks)) {
 			const country = COUNTRIES[code];
+			if (!country) {
+				logger.warn(`We got an invalid country '${code}' in the travel data response.`);
+				continue;
+			}
 			const lastUpdate = data.stocks[code].update;
 
 			for (const item of data.stocks[code].stocks) {
