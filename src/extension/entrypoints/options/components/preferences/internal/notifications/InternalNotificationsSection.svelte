@@ -127,8 +127,10 @@
 					path="settings.notifications.types.chainMinimum"
 					label="Minimum chain size"
 					min={10}
-					disabled={notificationsDisabled ||
-						(!$settingsStore.notifications.types.chainTimerEnabled && !$settingsStore.notifications.types.chainBonusEnabled)}
+					disabled={
+						notificationsDisabled ||
+						(!$settingsStore.notifications.types.chainTimerEnabled && !$settingsStore.notifications.types.chainBonusEnabled)
+					}
 				/>
 				<div class="grid gap-1 md:grid-cols-2">
 					<StorageSwitch path="settings.notifications.types.chainTimerEnabled" label="Chain timer" disabled={notificationsDisabled}>

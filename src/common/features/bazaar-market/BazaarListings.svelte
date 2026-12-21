@@ -53,6 +53,4 @@
 	</div>
 </div>
 
-<div class={styles.footer}>
-	{market.listings.length} bazaars | {totalItems} items
-</div>
+<div class={styles.footer}>{market.listings.length} bazaars | {totalItems} items</div>

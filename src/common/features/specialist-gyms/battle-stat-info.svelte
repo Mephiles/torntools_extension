@@ -17,7 +17,7 @@
 	{@const type = propType ?? (gymsData.missing[battleStat] ? "required" : "allowed")}
 	{@const value = type === "required" ? gymsData.missing[battleStat] : gymsData.missing[battleStat] + gymsData.available[battleStat]}
 	<div class={type} style:margin-top="{marginTopPx}px">
-		<span>{type === "required" ? "Required" : "Allowed"}: </span>
+		<span>{type === "required" ? "Required" : "Allowed"}:</span>
 		<span>{formatNumber(value)}</span>
 	</div>
 {/if}

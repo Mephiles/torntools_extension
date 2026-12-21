@@ -36,9 +36,7 @@
 	<Field.Field orientation="responsive" class="border-border bg-background/60 rounded-md border p-2">
 		<Field.Content>
 			<Field.Label for="api-key">API key</Field.Label>
-			<Field.Description class="text-xs">
-				TornTools uses a <span class="text-yellow-400">Limited Access</span> key.
-			</Field.Description>
+			<Field.Description class="text-xs">TornTools uses a <span class="text-yellow-400">Limited Access</span> key.</Field.Description>
 		</Field.Content>
 
 		<div class="flex gap-1">

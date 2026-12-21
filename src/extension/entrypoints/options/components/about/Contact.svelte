@@ -17,8 +17,8 @@
 			and our privacy policy <ContactLink href={TORNTOOLS_PRIVACY_POLICY}>here</ContactLink>.
 		</p>
 		<p>
-			We can be contacted through our <ContactLink href="https://discord.gg/ukyK6f6">Discord</ContactLink>
-			or <ContactLink href={TORNTOOLS_FORUM_POST}>our forum post</ContactLink>.
+			We can be contacted through our <ContactLink href="https://discord.gg/ukyK6f6">Discord</ContactLink> or
+			<ContactLink href={TORNTOOLS_FORUM_POST}>our forum post</ContactLink>.
 		</p>
 		<Separator class="my-1" />
 		<div>

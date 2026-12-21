@@ -47,8 +47,8 @@
 		<Dialog.Header>
 			<Dialog.Title>{title} Service Preferences</Dialog.Title>
 			<Dialog.Description>
-				Configure your service preferences for {title.toLowerCase()} here. Lowest priority goes first. Services with the same priority will run at the same
-				time and will compete for the {usesBest ? "best" : "fastest"} response.
+				Configure your service preferences for {title.toLowerCase()} here. Lowest priority goes first. Services with the same priority will run at the
+				same time and will compete for the {usesBest ? "best" : "fastest"} response.
 			</Dialog.Description>
 		</Dialog.Header>
 

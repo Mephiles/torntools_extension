@@ -32,7 +32,5 @@
 			{/each}
 		</span>
 	</Tooltip.Trigger>
-	<Tooltip.Content>
-		At least one of the following external services need to be enabled: {serviceNames}
-	</Tooltip.Content>
+	<Tooltip.Content>At least one of the following external services need to be enabled: {serviceNames}</Tooltip.Content>
 </Tooltip.Root>

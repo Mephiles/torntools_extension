@@ -81,9 +81,7 @@
 				<li class="border-border flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2">
 					<p>
 						<strong>{getStorageLabel(key)}</strong>
-						<span class="text-muted-foreground">
-							- {problemClass === "unreadable" ? "can't be read at all" : "reads as damaged"}
-						</span>
+						<span class="text-muted-foreground">- {problemClass === "unreadable" ? "can't be read at all" : "reads as damaged"}</span>
 					</p>
 					<Button
 						type="button"

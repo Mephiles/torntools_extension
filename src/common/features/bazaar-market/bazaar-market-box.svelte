@@ -93,8 +93,6 @@
 	{:then result}
 		<BazaarListings market={result} {sortField} {sortOrder} />
 	{:catch error}
-		<div class={styles.error}>
-			Failed to load bazaar prices: {readableErrorMessage(error)}
-		</div>
+		<div class={styles.error}>Failed to load bazaar prices: {readableErrorMessage(error)}</div>
 	{/await}
 </div>
