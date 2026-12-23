@@ -6,15 +6,15 @@ import BazaarFillMaxFeature from "@features/fill-max/bazaar-fill-max.ts";
 import ItemMarketFillMaxFeature from "@features/fill-max/item-market-fill-max.ts";
 import ShopsFillMaxFeature from "@features/fill-max/shops-fill-max.ts";
 import TravelFillMaxFeature from "@features/fill-max/travel-fill-max.ts";
+import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
-import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {
 	registerCoreUserscriptContext();
 	await registerDatabaseUserscriptContext("tt_fm", settingsManifest);
-	registerInjectorUserscriptContext();
+	registerFetchInjector();
 
 	const page = getPage();
 	switch (page) {

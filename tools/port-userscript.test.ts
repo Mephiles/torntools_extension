@@ -13,8 +13,9 @@ const ENTRIES_DIRECTORY = resolve(REPOSITORY_ROOT, "src/userscripts/entries");
 /** Ports the analyser reproduces from the committed entries, one per shape of userscript. */
 const CASES = [
 	"align-left", // isEnabled-only override, every page, document-start
+	"no-outside-link-alert", // injector at document-start, isEnabled override, every page
 	"alcohol-nerve", // item resolver, required API key, Torn API connection
-	"city-items", // injector context
+	"city-items", // injector registration
 	"company-specials", // shared connection entries
 	"flying-time", // single page
 	"item-values", // multiple pages
@@ -39,9 +40,13 @@ describe("matches the committed entries", () => {
 });
 
 describe("settings classification", () => {
-	it("detects the injector through the listener wrappers", () => {
-		expect(analyseFeature("weapon-bonus-information").injector).toBe(true);
-		expect(analyseFeature("weapon-experience").injector).toBe(false);
+	it("detects injector capabilities through direct calls and listener wrappers", () => {
+		expect(analyseFeature("weapon-bonus-information").injectors).toEqual(["xhr"]);
+		expect(analyseFeature("ranked-war-filter").injectors).toEqual(["fetch"]);
+		expect(analyseFeature("city-items").injectors).toEqual(["xhr", "cityItemsMap"]);
+		expect(analyseFeature("efficient-rehab").injectors).toEqual(["xhr", "efficientRehab"]);
+		expect(analyseFeature("no-outside-link-alert").injectors).toEqual(["noOutsideLinkAlert"]);
+		expect(analyseFeature("weapon-experience").injectors).toEqual([]);
 	});
 	it("imports a named export by name", () => {
 		const rendered = renderPort(analyseFeature("csv-challenge-contributions"));
@@ -123,7 +128,7 @@ describe("rendering", () => {
 			sharedEntries: [],
 			overrides: [{ path: "settings.pages.examples.thing", value: true }],
 			network: true,
-			injector: false,
+			injectors: [],
 			loadItems: false,
 			apiKey: "optional",
 			todos: [{ file: "metadata", message: "Review the description." }],
@@ -176,6 +181,13 @@ import settingsManifest from "./settings-manifest.ts";
 })();
 `,
 		});
+	});
+
+	it("renders injector registrations", () => {
+		const rendered = renderPort(analyseFeature("city-items"));
+
+		expect(rendered.user).toContain('import { registerCityItemsMapInjector } from "@userscripts/runtime/context/injectors/city-items-map";');
+		expect(rendered.user).toContain("\tregisterCityItemsMapInjector();");
 	});
 });
 

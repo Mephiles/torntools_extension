@@ -72,7 +72,7 @@ if (import.meta.main) {
 function contexts(analysis: ReturnType<typeof analyseFeature>): string[] {
 	const names = ["core", "database"];
 	if (analysis.network) names.push("network");
-	if (analysis.injector) names.push("injector");
+	if (analysis.injectors.length) names.push("injector");
 	if (analysis.loadItems) names.push("item resolver");
 	if (analysis.apiKey) names.push(`${analysis.apiKey} API key`);
 

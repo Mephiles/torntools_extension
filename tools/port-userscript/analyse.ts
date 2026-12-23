@@ -46,6 +46,10 @@ export interface FeatureClass {
 	namedExport: boolean;
 }
 
+export type InjectorCapability = "fetch" | "xhr" | "cityItemsMap" | "efficientRehab";
+
+const INJECTOR_CAPABILITIES: readonly InjectorCapability[] = ["fetch", "xhr", "cityItemsMap", "efficientRehab"];
+
 export interface PortAnalysis {
 	name: string;
 	description: string;
@@ -59,7 +63,7 @@ export interface PortAnalysis {
 	sharedEntries: { constant: string; path: string }[];
 	overrides: SettingsOverride[];
 	network: boolean;
-	injector: boolean;
+	injectors: InjectorCapability[];
 	loadItems: boolean;
 	apiKey?: "required" | "optional";
 	todos: PortTodo[];
@@ -119,8 +123,7 @@ export function analyseFeature(feature: string): PortAnalysis {
 
 	const network =
 		loadItems || identifiers.has("DATA_FETCHER") || identifiers.has("OFFLOAD_SERVICE") || identifiers.has("fetchData") || identifiers.has("getApiUrl");
-	// `addFetchListener`/`addXHRListener` are thin wrappers around SCRIPT_INJECTOR.
-	const injector = ["SCRIPT_INJECTOR", "addFetchListener", "addXHRListener"].some((identifier) => identifiers.has(identifier));
+	const injectors = readInjectorCapabilities(files);
 
 	const matches = readMatches(classes, todos);
 	const runAt = primary.immediate ? "document-start" : "document-end";
@@ -138,7 +141,7 @@ export function analyseFeature(feature: string): PortAnalysis {
 		sharedEntries,
 		overrides,
 		network,
-		injector,
+		injectors,
 		loadItems,
 		apiKey: apiKeyMode(files, { network, touchedAPI: chains.some((path) => path.startsWith("api.") || path.startsWith("settings.apiUsage.")) }),
 		todos,
@@ -323,6 +326,38 @@ function classifySettings(
 
 function dedupeShared(entries: { constant: string; path: string }[]): { constant: string; path: string }[] {
 	return [...new Map(entries.map((entry) => [entry.constant, entry])).values()].sort((left, right) => byText(left.constant, right.constant));
+}
+
+function readInjectorCapabilities(files: string[]): InjectorCapability[] {
+	const capabilities = new Set<InjectorCapability>();
+	const methodCapabilities: Record<string, InjectorCapability> = {
+		injectFetch: "fetch",
+		injectXHR: "xhr",
+		injectCityItemsMap: "cityItemsMap",
+		injectEfficientRehab: "efficientRehab",
+	};
+
+	for (const file of files) {
+		walk(getSourceFile(file), (node) => {
+			if (!ts.isCallExpression(node)) return;
+
+			if (ts.isIdentifier(node.expression)) {
+				if (node.expression.text === "addFetchListener") capabilities.add("fetch");
+				else if (node.expression.text === "addXHRListener") capabilities.add("xhr");
+
+				return;
+			}
+
+			if (!ts.isPropertyAccessExpression(node.expression)) return;
+			const { expression, name } = node.expression;
+			if (!ts.isIdentifier(expression) || expression.text !== "SCRIPT_INJECTOR" || !ts.isIdentifier(name)) return;
+
+			const capability = methodCapabilities[name.text];
+			if (capability) capabilities.add(capability);
+		});
+	}
+
+	return INJECTOR_CAPABILITIES.filter((capability) => capabilities.has(capability));
 }
 
 function readFetchPlatformsUsed(files: string[]): Set<string> {

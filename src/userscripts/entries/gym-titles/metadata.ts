@@ -3,7 +3,7 @@ import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadat
 const metadata: UserscriptMetadata = {
 	name: "Gym Titles",
 	description: "Show gym details for locked gyms.",
-	version: "1.0.0",
+	version: "1.0.1",
 	matches: ["https://*.torn.com/gym.php*"],
 	runAt: "document-end",
 };

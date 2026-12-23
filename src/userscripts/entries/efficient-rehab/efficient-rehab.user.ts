@@ -3,9 +3,10 @@ import { setUserdata, userdata } from "@common/utilities/storage/database";
 import type { DatabaseUserdata } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utilities/utilities";
 import EfficientRehabFeature from "@features/efficient-rehab/efficient-rehab";
+import { registerEfficientRehabInjector } from "@userscripts/runtime/context/injectors/efficient-rehab";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
 import { apiSelections } from "@userscripts/runtime/script-api-selections";
 import { requiresAPIKey } from "@userscripts/runtime/script-fetch";
@@ -16,7 +17,8 @@ import settingsManifest from "./settings-manifest.ts";
 	registerCoreUserscriptContext();
 	await registerDatabaseUserscriptContext("tt_er", settingsManifest);
 	registerNetworkUserscriptContext();
-	registerInjectorUserscriptContext();
+	registerXHRInjector();
+	registerEfficientRehabInjector();
 
 	await requiresAPIKey();
 

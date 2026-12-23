@@ -8,7 +8,21 @@ import type { FeatureManager } from "@features/feature-manager";
 
 export let FEATURE_MANAGER: FeatureManager;
 export let ttStorage: TornToolsStorage;
-export let SCRIPT_INJECTOR: ScriptInjector;
+const scriptInjectors: Partial<ScriptInjector> = {};
+
+export const SCRIPT_INJECTOR: ScriptInjector = {
+	injectFetch: () => getScriptInjector("injectFetch")(),
+	injectXHR: () => getScriptInjector("injectXHR")(),
+	injectCityItemsMap: () => getScriptInjector("injectCityItemsMap")(),
+	injectEfficientRehab: () => getScriptInjector("injectEfficientRehab")(),
+};
+
+function getScriptInjector<K extends keyof ScriptInjector>(method: K): ScriptInjector[K] {
+	const injector = scriptInjectors[method];
+	if (!injector) throw new Error(`Script injector "${method}" is not registered.`);
+
+	return injector;
+}
 export let RUNTIME_INFORMATION: RuntimeInformation;
 export let RUNTIME_STORAGE: RuntimeStorage;
 export let OFFLOAD_SERVICE: OffloadService;
@@ -41,8 +55,8 @@ export function setTTStorage(storage: TornToolsStorage) {
 	ttStorage = storage;
 }
 
-export function setScriptInjector(scriptInjector: ScriptInjector) {
-	SCRIPT_INJECTOR = scriptInjector;
+export function registerScriptInjector(injectors: Partial<ScriptInjector>) {
+	Object.assign(scriptInjectors, injectors);
 }
 
 export function setRuntimeInformation(runtimeInformation: RuntimeInformation) {

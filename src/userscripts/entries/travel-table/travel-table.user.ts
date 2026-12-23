@@ -4,9 +4,9 @@ import { FEATURE_MANAGER, ttStorage } from "@common/utilities/context";
 import { isAbroad, isFlying } from "@common/utilities/torn";
 import TravelTableFeature from "@features/travel-table/travel-table";
 import TravelSyncFeature from "@features/travel-table/travel-table-sync";
+import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
 import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
 import settingsManifest from "./settings-manifest.ts";
@@ -15,7 +15,7 @@ import settingsManifest from "./settings-manifest.ts";
 	registerCoreUserscriptContext();
 	await registerDatabaseUserscriptContext("tt_tt", settingsManifest);
 	registerNetworkUserscriptContext();
-	registerInjectorUserscriptContext();
+	registerFetchInjector();
 
 	await ScriptItemResolver.loadItems();
 

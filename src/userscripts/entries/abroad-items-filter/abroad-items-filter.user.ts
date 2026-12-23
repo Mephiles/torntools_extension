@@ -2,9 +2,9 @@ import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page";
 import { FEATURE_MANAGER, ttStorage } from "@common/utilities/context";
 import { isAbroad } from "@common/utilities/torn";
 import AbroadItemsFilterFeature from "@features/abroad-items-filter/abroad-items-filter";
+import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {
@@ -12,7 +12,7 @@ import settingsManifest from "./settings-manifest.ts";
 
 	registerCoreUserscriptContext();
 	await registerDatabaseUserscriptContext("tt_aif", settingsManifest);
-	registerInjectorUserscriptContext();
+	registerFetchInjector();
 
 	await Promise.all([setupTravelAbroadPage(), ttStorage.change({ settings: { pages: { travel: { travelProfits: false } } } })]);
 

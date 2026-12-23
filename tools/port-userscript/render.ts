@@ -1,5 +1,16 @@
-import type { PortAnalysis, PortTodo, SettingsEntry, SettingsOverride } from "./analyse";
+import type { InjectorCapability, PortAnalysis, PortTodo, SettingsEntry, SettingsOverride } from "./analyse";
 import { entryImportBinding, entryImportPath } from "./analyse";
+
+const INJECTOR_REGISTRATIONS: Record<InjectorCapability, { functionName: string; path: string }> = {
+	fetch: { functionName: "registerFetchInjector", path: "@userscripts/runtime/context/injectors/fetch" },
+	xhr: { functionName: "registerXHRInjector", path: "@userscripts/runtime/context/injectors/xhr" },
+	cityItemsMap: { functionName: "registerCityItemsMapInjector", path: "@userscripts/runtime/context/injectors/city-items-map" },
+	efficientRehab: { functionName: "registerEfficientRehabInjector", path: "@userscripts/runtime/context/injectors/efficient-rehab" },
+	noOutsideLinkAlert: {
+		functionName: "registerNoOutsideLinkAlertInjector",
+		path: "@userscripts/runtime/context/injectors/no-outside-link-alert",
+	},
+};
 
 export interface RenderedPort {
 	metadata: string;
@@ -73,7 +84,10 @@ function renderEntry(analysis: PortAnalysis): string {
 		...analysis.classes.map((klass) => `import ${entryImportBinding(klass)} from ${literal(entryImportPath(klass))};`),
 		'import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";',
 		'import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";',
-		...(analysis.injector ? ['import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context";'] : []),
+		...analysis.injectors.map((capability) => {
+			const { functionName, path } = INJECTOR_REGISTRATIONS[capability];
+			return `import { ${functionName} } from ${literal(path)};`;
+		}),
 		...(analysis.network ? ['import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";'] : []),
 		...(analysis.apiKey === "required" ? ['import { requiresAPIKey } from "@userscripts/runtime/script-fetch";'] : []),
 		...(analysis.apiKey === "optional" ? ['import { optionalAPIKey } from "@userscripts/runtime/script-fetch";'] : []),
@@ -84,7 +98,7 @@ function renderEntry(analysis: PortAnalysis): string {
 		"\tregisterCoreUserscriptContext();",
 		`\tawait registerDatabaseUserscriptContext(${literal(analysis.storagePrefix)}, settingsManifest);`,
 		...(analysis.network ? ["\tregisterNetworkUserscriptContext();"] : []),
-		...(analysis.injector ? ["\tregisterInjectorUserscriptContext();"] : []),
+		...analysis.injectors.map((capability) => `\t${INJECTOR_REGISTRATIONS[capability].functionName}();`),
 		...(analysis.loadItems ? ["\tawait ScriptItemResolver.loadItems();"] : []),
 		...(analysis.apiKey === "required" ? ["\tawait requiresAPIKey();"] : []),
 		...(analysis.apiKey === "optional" ? ["\toptionalAPIKey();"] : []),

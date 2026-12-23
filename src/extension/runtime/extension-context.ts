@@ -8,9 +8,9 @@ import {
 	setFeatureManager,
 	setInformationRetriever,
 	setOffloadService,
+	registerScriptInjector,
 	setRuntimeInformation,
 	setRuntimeStorage,
-	setScriptInjector,
 	setStaticItemResolver,
 	setTTStorage,
 } from "@common/utilities/context";
@@ -35,7 +35,7 @@ export function registerExtensionContext() {
 	setTTStorage(new TTExtensionStorage());
 	if (typeof window !== "undefined" && !BLACKLISTED_SCRIPT_TYPES.includes(SCRIPT_TYPE)) {
 		setFeatureManager(new ExtensionFeatureManager());
-		setScriptInjector(ExtensionScriptInjector);
+		registerScriptInjector(ExtensionScriptInjector);
 	}
 	setInformationRetriever(ExtensionInformationRetriever);
 	setEventHandler(ExtensionEventHandler);
@@ -76,6 +76,9 @@ const ExtensionScriptInjector: ScriptInjector & { injectedFetch: boolean; inject
 	},
 	injectEfficientRehab() {
 		executeScript(browser.runtime.getURL("/efficient-rehab--inject.js"), false, true);
+	},
+	injectNoOutsideLinkAlert() {
+		executeScript(browser.runtime.getURL("/no-outside-link-alert--inject.js"), false);
 	},
 };
 

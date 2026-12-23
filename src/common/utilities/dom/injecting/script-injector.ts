@@ -7,6 +7,7 @@ export interface ScriptInjector {
 	injectXHR(): void;
 	injectCityItemsMap(): void;
 	injectEfficientRehab(): void;
+	injectNoOutsideLinkAlert(): void;
 }
 
 declare global {
