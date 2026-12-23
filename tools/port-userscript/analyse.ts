@@ -46,9 +46,9 @@ export interface FeatureClass {
 	namedExport: boolean;
 }
 
-export type InjectorCapability = "fetch" | "xhr" | "cityItemsMap" | "efficientRehab";
+export type InjectorCapability = "fetch" | "xhr" | "cityItemsMap" | "efficientRehab" | "noOutsideLinkAlert";
 
-const INJECTOR_CAPABILITIES: readonly InjectorCapability[] = ["fetch", "xhr", "cityItemsMap", "efficientRehab"];
+const INJECTOR_CAPABILITIES: readonly InjectorCapability[] = ["fetch", "xhr", "cityItemsMap", "efficientRehab", "noOutsideLinkAlert"];
 
 export interface PortAnalysis {
 	name: string;
@@ -335,6 +335,7 @@ function readInjectorCapabilities(files: string[]): InjectorCapability[] {
 		injectXHR: "xhr",
 		injectCityItemsMap: "cityItemsMap",
 		injectEfficientRehab: "efficientRehab",
+		injectNoOutsideLinkAlert: "noOutsideLinkAlert",
 	};
 
 	for (const file of files) {

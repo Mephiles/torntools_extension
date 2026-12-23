@@ -1,4 +1,4 @@
-import { executeScript } from "@common/utilities/dom/dom";
+import { SCRIPT_INJECTOR } from "@common/utilities/context";
 import { settings } from "@common/utilities/storage/database";
 import { ExecutionTiming, Feature } from "@features/feature";
 
@@ -12,7 +12,11 @@ export default class NoOutsideLinkAlertFeature extends Feature {
 	}
 
 	override initialise() {
-		executeScript(browser.runtime.getURL("/no-outside-link-alert--inject.js"), false);
+		SCRIPT_INJECTOR.injectNoOutsideLinkAlert();
+	}
+
+	override requiresScreenInformation() {
+		return false;
 	}
 
 	override storageKeys() {

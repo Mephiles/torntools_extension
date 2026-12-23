@@ -15,6 +15,7 @@ export const SCRIPT_INJECTOR: ScriptInjector = {
 	injectXHR: () => getScriptInjector("injectXHR")(),
 	injectCityItemsMap: () => getScriptInjector("injectCityItemsMap")(),
 	injectEfficientRehab: () => getScriptInjector("injectEfficientRehab")(),
+	injectNoOutsideLinkAlert: () => getScriptInjector("injectNoOutsideLinkAlert")(),
 };
 
 function getScriptInjector<K extends keyof ScriptInjector>(method: K): ScriptInjector[K] {
