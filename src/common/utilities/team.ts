@@ -78,6 +78,7 @@ export const CONTRIBUTORS: Record<string, number | null> = {
 	Ech01337: 4270007,
 	finally: 2060206,
 	Fogest: 2254826,
+	GFOUR: 3498427,
 	h4xnoodle: 2315090,
 	Hashibee: 2303184,
 	"hvr-lust": null,

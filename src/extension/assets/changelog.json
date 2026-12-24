@@ -37,7 +37,8 @@
 				{ "message": "Avoid displaying errors from userscripts as if they were our own.", "contributor": "DeKleineKobini" },
 				{ "message": "Handle an invalid country in the travel table response gracefully.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run shops features in the recycling center as you can't buy items there anyway.", "contributor": "DeKleineKobini" },
-				{ "message": "Prevent configuring multiple NPC alerts for the same NPC.", "contributor": "DeKleineKobini" }
+				{ "message": "Prevent configuring multiple NPC alerts for the same NPC.", "contributor": "DeKleineKobini" },
+				{ "message": "Keep 'Effective Battle Stats' values beside their labels when zooming out.", "contributor": "GFOUR" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
