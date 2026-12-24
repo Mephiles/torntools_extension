@@ -330,6 +330,13 @@ export const MIGRATIONS: MigrationScript[] = [
 			flags.updateFactiondata = true;
 		},
 	},
+	{
+		id: "86213301-2879-46d7-aab5-9b7174729faa",
+		version: "9.5.0",
+		execute(database, _flags, _oldStorage) {
+			database.settings.notifications.types.npcs = dedupeById(database.settings.notifications.types.npcs);
+		},
+	},
 ];
 
 function clearCacheSection(database: Database, section: string): Promise<void> {

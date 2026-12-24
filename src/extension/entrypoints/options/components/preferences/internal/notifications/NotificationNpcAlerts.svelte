@@ -26,21 +26,25 @@
 			.sort((first, second) => first.order - second.order || first.name.localeCompare(second.name)),
 	);
 	const npcOptions = $derived(npcChoices.map((npc) => ({ value: String(npc.id), label: npc.name })));
-	const canAddNpc = $derived(!disabled && npcChoices.some(({ id }) => !$settingsStore.notifications.types.npcs.some((alert) => alert.id === id)));
+	const usedNpcIds = $derived(new Set($settingsStore.notifications.types.npcs.map((alert) => alert.id)));
+	const canAddNpc = $derived(!disabled && npcChoices.some(({ id }) => !usedNpcIds.has(id)));
 
 	function updateNpcAlerts(nextAlerts: NpcAlert[]) {
 		void updateNotificationType("npcs", nextAlerts);
 	}
 
 	function addNpcAlert() {
-		const unusedNpc = npcChoices.find(({ id }) => !$settingsStore.notifications.types.npcs.some((alert) => alert.id === id));
+		const unusedNpc = npcChoices.find(({ id }) => !usedNpcIds.has(id));
 		if (!unusedNpc) return;
 
 		updateNpcAlerts([...$settingsStore.notifications.types.npcs, { id: unusedNpc.id, level: "", minutes: "" }]);
 	}
 
 	function updateNpcAlert(index: number, nextAlert: NpcAlert) {
-		const nextAlerts = [...$settingsStore.notifications.types.npcs];
+		const alerts = $settingsStore.notifications.types.npcs;
+		if (alerts.some((alert, alertIndex) => alertIndex !== index && alert.id === nextAlert.id)) return;
+
+		const nextAlerts = [...alerts];
 		nextAlerts[index] = nextAlert;
 		updateNpcAlerts(nextAlerts);
 	}
@@ -79,7 +83,10 @@
 						<div class="border-border bg-background/60 grid gap-2 rounded-md border p-2 md:grid-cols-[minmax(0,1fr)_5rem_6rem_auto]">
 							<ItemSelect
 								id={`npc-alert-${index}-npc`}
-								items={npcOptions}
+								items={npcOptions.map((option) => ({
+									...option,
+									disabled: Number(option.value) !== alert.id && usedNpcIds.has(Number(option.value)),
+								}))}
 								placeholder="NPC"
 								value={String(alert.id)}
 								onValueChange={(value) => updateNpcAlertField(index, "id", Number(value))}
