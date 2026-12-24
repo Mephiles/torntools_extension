@@ -6,12 +6,28 @@
 	background-color: transparent !important;
 }
 
-body:not(.tt-mobile) .stats-row .desc {
-	width: 184px !important;
+#effectiveBattleStats .stats-row {
+	display: flex;
+	flex: 1 1 100%;
+	flex-wrap: nowrap;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	white-space: nowrap;
 }
 
-body.tt-mobile .stats-row .desc {
-	width: 180px !important;
+#effectiveBattleStats .stats-row .divider {
+	flex: 1 1 auto;
+	min-width: 0;
+	white-space: nowrap;
+}
+
+#effectiveBattleStats .stats-row .desc {
+	flex: 0 0 auto;
+	width: auto !important;
+	margin-left: auto;
+	text-align: right;
+	white-space: nowrap;
 }
 
 .stats-row .desc span {
