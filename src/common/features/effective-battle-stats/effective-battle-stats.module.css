@@ -1,0 +1,27 @@
+.effective-battle-stats {
+	:global(.title) {
+		cursor: initial !important;
+	}
+
+	.row {
+		display: flex;
+		border-bottom: 1px solid var(--panel-divider-outer-side-color, #ddd);
+
+		.name {
+			flex: 0 0 172px;
+			padding: 5px 10px;
+			border-right: 1px solid var(--panel-divider-outer-side-color, #ddd);
+			font-weight: bold;
+		}
+
+		.value {
+			flex: 1;
+			padding: 5px 8px 5px 0;
+			text-align: right;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			line-height: 14px;
+		}
+	}
+}

@@ -1,4 +1,3 @@
-import "./effective-battle-stats.css";
 import { createContainer } from "@common/utilities/dom/containers";
 import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
@@ -7,12 +6,14 @@ import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/f
 import { settings } from "@common/utilities/storage/database";
 import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
+import styles from "./effective-battle-stats.module.css";
 
 async function showEffectiveBattleStats() {
 	await requireContent();
 
 	const statsContainer = findElement("ul.info-cont-wrap", findElementWithText("h5", "Battle Stats").parentElement!.nextElementSibling!);
 	const { content } = createContainer("Effective Battle Stats", {
+		class: styles.effectiveBattleStats,
 		collapsible: false,
 		applyRounding: false,
 		compact: true,
@@ -39,11 +40,8 @@ async function showEffectiveBattleStats() {
 	function newRow(name: string, value: string) {
 		return elementBuilder({
 			type: "li",
-			class: "stats-row",
-			children: [
-				elementBuilder({ type: "div", class: "divider", children: [elementBuilder({ type: "span", text: name })] }),
-				elementBuilder({ type: "div", class: "desc", children: [elementBuilder({ type: "span", text: value })] }),
-			],
+			class: styles.row,
+			children: [elementBuilder({ type: "div", class: styles.name, text: name }), elementBuilder({ type: "div", class: styles.value, text: value })],
 		});
 	}
 }

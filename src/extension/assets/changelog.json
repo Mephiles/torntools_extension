@@ -37,7 +37,8 @@
 				{ "message": "Avoid displaying errors from userscripts as if they were our own.", "contributor": "DeKleineKobini" },
 				{ "message": "Handle an invalid country in the travel table response gracefully.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run shops features in the recycling center as you can't buy items there anyway.", "contributor": "DeKleineKobini" },
-				{ "message": "Prevent configuring multiple NPC alerts for the same NPC.", "contributor": "DeKleineKobini" }
+				{ "message": "Prevent configuring multiple NPC alerts for the same NPC.", "contributor": "DeKleineKobini" },
+				{ "message": "Keep 'Effective Battle Stats' values beside their labels when zooming out.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
@@ -52,7 +53,8 @@
 				{ "message": "Add a logger option to omit the context prefix, used for the startup banner.", "contributor": "DeKleineKobini" },
 				{ "message": "Tag remote logs with the build environment (development, beta or production).", "contributor": "DeKleineKobini" },
 				{ "message": "Improve remote logs for our custom errors.", "contributor": "DeKleineKobini" },
-				{ "message": "Minor refactor for 'No Outside Link Alert' to make the userscript possible.", "contributor": "DeKleineKobini" }
+				{ "message": "Minor refactor for 'No Outside Link Alert' to make the userscript possible.", "contributor": "DeKleineKobini" },
+				{ "message": "Use modular and nested CSS in 'Effective Battle Stats', and stop relying on Torn styling.", "contributor": "DeKleineKobini" }
 			]
 		}
 	},
