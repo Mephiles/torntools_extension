@@ -404,7 +404,7 @@ export async function updateUserdata(forceUpdate = false) {
 
 				const notification = newNotification(`New Message${applyPlural(messages.length)}`, message, LINKS.messages);
 				await dispatchNotification(notification);
-				await Promise.all(messages.map((message) => ttStorage.change({ notifications: { messages: { [message.id]: { combined: true } } } })));
+				await Promise.all(messages.map((message) => ttStorage.change({ notifications: { messages: { [String(message.id)]: { combined: true } } } })));
 			}
 		}
 
