@@ -1754,7 +1754,7 @@ export function getPageStatus() {
 		return { access: false, message: infoMessage.textContent };
 	}
 
-	if (findElement(".content-wrapper.logged-out", true)) return { access: false, message: "Not logged in." };
+	if (findElement(".content-wrapper.logged-out:not(:has(#attack-root))", true)) return { access: false, message: "Not logged in." };
 	else if (findElement(".captcha", true)) return { access: false, message: "Captcha required" };
 	else if (findElement(".dirty-bomb", true)) return { access: false, message: "Dirty bomb screen" };
 	else if (is2FACheckPage()) return { access: false, message: "2 Factor Authentication" };
