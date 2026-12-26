@@ -46,6 +46,7 @@ docs/.astro
 
 # AI tools: everything local-only except AGENTS.md
 .agents/*
+!.agents/skills
 .codex/*
 .cursor/*
 AGENTS.local.md
