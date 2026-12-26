@@ -38,7 +38,8 @@
 				{ "message": "Handle an invalid country in the travel table response gracefully.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run shops features in the recycling center as you can't buy items there anyway.", "contributor": "DeKleineKobini" },
 				{ "message": "Prevent configuring multiple NPC alerts for the same NPC.", "contributor": "DeKleineKobini" },
-				{ "message": "Keep 'Effective Battle Stats' values beside their labels when zooming out.", "contributor": "DeKleineKobini" }
+				{ "message": "Keep 'Effective Battle Stats' values beside their labels when zooming out.", "contributor": "DeKleineKobini" },
+				{ "message": "Avoid an error when viewing the details of a property.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },

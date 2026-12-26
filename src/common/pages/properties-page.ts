@@ -49,7 +49,7 @@ export function setupPropertiesPage() {
 	});
 }
 
-export type PropertiesPage = "all-properties" | "your-properties" | "spouse-properties" | "options";
+export type PropertiesPage = "all-properties" | "your-properties" | "spouse-properties" | "options" | "details";
 
 export interface PropertiesRoute {
 	page: PropertiesPage;
@@ -77,6 +77,9 @@ function decidePropertiesRoute(): PropertiesRoute {
 	} else if (step === "options") {
 		page = "options";
 		paramTab = params.get("tab");
+	} else if (step === "propertyinfo") {
+		page = "details";
+		paramTab = params.get("tab");
 	} else throw new Error(`Unknown properties route: ${step}`);
 
 	return { page, paramStart, paramTab };
@@ -91,7 +94,10 @@ const ROUTE_ROOT_MAP: Record<PropertiesPage, string> = {
 	"your-properties": ".properties-list",
 	"spouse-properties": ".properties-list",
 	options: ".property-option",
+	details: ".property-info",
 };
+
+const PAGINATED_PAGE: PropertiesPage[] = ["all-properties", "your-properties", "spouse-properties"];
 
 function getTab(page: PropertiesPage) {
 	switch (page) {
@@ -101,13 +107,13 @@ function getTab(page: PropertiesPage) {
 			return "your";
 		case "spouse-properties":
 			return "spouses";
-		case "options":
+		default:
 			return null;
 	}
 }
 
 function getPaginationPage(page: PropertiesPage) {
-	if (page === "options") return null;
+	if (!PAGINATED_PAGE.includes(page)) return null;
 
 	const params = getHashParameters();
 	if (!params.has("start")) return 1;
