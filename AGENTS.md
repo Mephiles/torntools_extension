@@ -41,8 +41,8 @@ Lint, formatting and types are enforced by oxlint/CI — don't restate or re-der
   `querySelectorAll`, `getElementById`, `getElementsByTagName` and `document.createElement` are banned (oxlint enforces it).
 - **Styling** — modular CSS (`.module.css`) for anything new, nested selectors, existing color variables from `src/common/utils/global/globalVariables.css`.
   Never style with Torn's own classes; they're volatile. A class containing `_` or `___` may only be matched as an attribute selector, `[class*='NAME_']`.
-- **Other trees** — `src/userscripts/` (a released subset of features; bump the affected userscript versions), `tools/` (`bun run port-userscript`,
-  `bun run static-items`), `docs/` (Astro/Starlight site, `bun run docs:dev`).
+- **Other trees** — `src/userscripts/` (a released subset of features; bump the affected userscript versions), `tools/` (`bun run static-items`), `docs/`
+  (Astro/Starlight site, `bun run docs:dev`).
 
 ## Porting a feature to a userscript
 
