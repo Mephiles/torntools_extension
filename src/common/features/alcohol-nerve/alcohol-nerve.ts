@@ -15,7 +15,9 @@ function initialiseAddGains() {
 
 function addNerveGains() {
 	const factionPerk = parseInt(userdata.perks.faction.filter((x) => /alcohol/i.test(x)).map((x) => x.replaceAll(/\D+/g, ""))[0]);
-	const companyPerk = parseInt(userdata.perks.job.filter((x) => /alcohol boost|consumable boost/i.test(x)).map((x) => x.replaceAll(/\D+/g, ""))[0]);
+	const companyPerk = parseInt(
+		userdata.perks.job.filter((x) => /alcohol boost|consumable boost|gain from alcohol/i.test(x)).map((x) => x.replaceAll(/\D+/g, ""))[0],
+	);
 
 	findAllElements("[data-category='Alcohol']").forEach((alcoholicDrink) => {
 		if (findElement(".tt-alcohol-gains", alcoholicDrink, true)) return;
