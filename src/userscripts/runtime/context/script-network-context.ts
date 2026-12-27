@@ -1,6 +1,7 @@
 import { FETCH_PLATFORMS } from "@common/utilities/connections/api-fetcher";
 import { setDataFetcher, setOffloadService, setStaticItemResolver } from "@common/utilities/context";
 import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context";
+import { isTornHostname } from "@common/utilities/torn.ts";
 import { getUUID } from "@common/utilities/utilities";
 import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
 
@@ -22,9 +23,19 @@ const ScriptOffloadService: OffloadService = {
 	},
 };
 
+function isTornDirectUrl(url: string): boolean {
+	if (url.startsWith(FETCH_PLATFORMS.tornv2)) return false;
+
+	try {
+		return isTornHostname(new URL(url).hostname);
+	} catch {
+		return false;
+	}
+}
+
 const ScriptDataFetcher: DataFetcher = {
 	fetch(url: string, options?: { method?: string; headers?: Record<string, string>; body?: any; timeout?: number }): Promise<FetchResponse> {
-		if (url.startsWith(FETCH_PLATFORMS.torn_direct)) {
+		if (isTornDirectUrl(url)) {
 			return fetchOnPage(url, options);
 		}
 

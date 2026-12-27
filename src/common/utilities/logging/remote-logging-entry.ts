@@ -15,6 +15,7 @@ export interface SerializedLogEntry {
 
 const SENSITIVE_URL_PARAM = /([?&#](?:api_?key|key|access_?token|token|auth|password|secret|rfcv|_rfcv|csrf_?token|csrf|_token)=)[^&#\s"']+/gi;
 const FULL_URL = /\b(?:https?|file|chrome-extension|moz-extension):\/\/[^\s"'<>)]+/gi;
+const ALLOWED_TORN_HOSTNAMES = new Set(["www.torn.com", "api.torn.com", "api-playground.torn.com", "wiki.torn.com"]);
 
 export function serializeLogEntry(entry: LogSinkEvent, secrets: readonly string[], url?: string): SerializedLogEntry {
 	const messageParts: string[] = [];
@@ -111,7 +112,11 @@ export function sanitizePageUrl(url: string): string {
 	try {
 		const parsed = new URL(url);
 		const origin = parsed.origin === "null" ? "" : parsed.origin;
-		return redactUrlSecrets(`${origin}${parsed.pathname}${parsed.search}${parsed.hash}`);
+		const safeOrigin =
+			parsed.hostname.endsWith(".torn.com") && !ALLOWED_TORN_HOSTNAMES.has(parsed.hostname)
+				? origin.replace(parsed.hostname, "<redacted>.torn.com")
+				: origin;
+		return redactUrlSecrets(`${safeOrigin}${parsed.pathname}${parsed.search}${parsed.hash}`);
 	} catch {
 		return redactUrlSecrets(url);
 	}

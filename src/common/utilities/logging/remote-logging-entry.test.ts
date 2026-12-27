@@ -160,6 +160,10 @@ describe("remote logging entries", () => {
 
 	it("should keep navigation parameters and redact sensitive ones", () => {
 		expect(sanitizePageUrl("https://www.torn.com/factions.php?step=profile&ID=1")).toBe("https://www.torn.com/factions.php?step=profile&ID=1");
+		expect(sanitizePageUrl("https://test.torn.com/factions.php?ID=1")).toBe("https://<redacted>.torn.com/factions.php?ID=1");
+		expect(sanitizePageUrl("https://api.torn.com/user/?ID=1")).toBe("https://api.torn.com/user/?ID=1");
+		expect(sanitizePageUrl("https://api-playground.torn.com/user/?ID=1")).toBe("https://api-playground.torn.com/user/?ID=1");
+		expect(sanitizePageUrl("https://wiki.torn.com/page")).toBe("https://wiki.torn.com/page");
 		expect(sanitizePageUrl("https://www.torn.com/forums.php#/p=threads&f=67&t=123")).toBe("https://www.torn.com/forums.php#/p=threads&f=67&t=123");
 		expect(sanitizePageUrl("https://www.torn.com/page.php?sid=123&rfcv=abc&key=secret#/p=threads&token=xyz")).toBe(
 			"https://www.torn.com/page.php?sid=123&rfcv=[redacted]&key=[redacted]#/p=threads&token=[redacted]",

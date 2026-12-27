@@ -2346,3 +2346,7 @@ export function getUserActivity(element: ParentNode): UserActivityStatus | "" {
 export function getMoneyOnHand(): number {
 	return convertToNumber(findElement("#user-money").dataset.money);
 }
+
+export function isTornHostname(hostname: string): boolean {
+	return /\.torn\.com$/i.test(hostname);
+}

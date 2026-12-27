@@ -3,7 +3,7 @@ import type { FetchResponse } from "@common/utilities/context";
 import { getBadgeText, setBadge } from "@common/utilities/extension";
 import { logger } from "@common/utilities/logging/logger";
 import { api, loadDatabase, settings } from "@common/utilities/storage/database";
-import { getRFC } from "@common/utilities/torn";
+import { getRFC, isTornHostname } from "@common/utilities/torn";
 import { SCRIPT_TYPE, TO_MILLIS } from "@common/utilities/utilities";
 
 export const CUSTOM_API_ERROR = {
@@ -140,6 +140,7 @@ export function buildFetchRequest(location: FetchLocation, options: FetchOptions
 }
 
 function buildUrl(location: FetchLocation, options: FetchOptions): string {
+	let basePath: string = FETCH_PLATFORMS[location];
 	let path: string | undefined, pathSections: (string | number)[];
 	let key: string | undefined | null;
 
@@ -156,6 +157,7 @@ function buildUrl(location: FetchLocation, options: FetchOptions): string {
 
 			break;
 		case "torn_direct":
+			if (isTornHostname(window.location.hostname)) basePath = `${window.location.origin}/`;
 			path = options.action;
 
 			params.set("rfcv", getRFC());
@@ -208,7 +210,7 @@ function buildUrl(location: FetchLocation, options: FetchOptions): string {
 		}
 	}
 
-	return `${FETCH_PLATFORMS[location]}${path}${params.toString() ? `?${params}` : ""}`;
+	return `${basePath}${path}${params.toString() ? `?${params}` : ""}`;
 }
 
 function buildHeaders(location: FetchLocation, options: FetchOptions): Record<string, string> {

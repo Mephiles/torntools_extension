@@ -111,6 +111,38 @@ describe("api-fetcher", () => {
 			expect(request.url).toBe("https://www.tornstats.com/api/v2/k/user/5");
 		});
 
+		it("should build a torn_direct request on the current torn host", () => {
+			const originalWindow = (globalThis as any).window;
+			const originalDocument = (globalThis as any).document;
+			(globalThis as any).window = { location: { hostname: "test.torn.com", origin: "https://test.torn.com" } };
+			(globalThis as any).document = { cookie: "rfc_v=abc" };
+
+			try {
+				const request = buildFetchRequest("torn_direct", { ...BASE_OPTIONS, action: "factions.php" });
+
+				expect(request.url).toBe("https://test.torn.com/factions.php?rfcv=abc");
+			} finally {
+				(globalThis as any).window = originalWindow;
+				(globalThis as any).document = originalDocument;
+			}
+		});
+
+		it("should fall back to www.torn.com for torn_direct on a non-torn host", () => {
+			const originalWindow = (globalThis as any).window;
+			const originalDocument = (globalThis as any).document;
+			(globalThis as any).window = { location: { hostname: "example.com", origin: "https://example.com" } };
+			(globalThis as any).document = { cookie: "rfc_v=abc" };
+
+			try {
+				const request = buildFetchRequest("torn_direct", { ...BASE_OPTIONS, action: "factions.php" });
+
+				expect(request.url).toBe("https://www.torn.com/factions.php?rfcv=abc");
+			} finally {
+				(globalThis as any).window = originalWindow;
+				(globalThis as any).document = originalDocument;
+			}
+		});
+
 		it("should build an ffscouter request with the key param", () => {
 			const request = buildFetchRequest("ffscouter", {
 				...BASE_OPTIONS,
