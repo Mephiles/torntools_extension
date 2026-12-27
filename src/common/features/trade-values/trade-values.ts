@@ -1,6 +1,6 @@
 import "./trade-values.css";
 import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
@@ -11,14 +11,16 @@ import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 function initialiseListeners() {
-	addCustomListener(EVENT_CHANNELS.TRADE, async ({ step }) => {
-		if (!["view", "initiateTrade", "accept", "start"].includes(step)) return;
-
-		await addItemValues();
-	});
+	addCustomListener(EVENT_CHANNELS.TRADE, ({ step }) => addItemValues(step));
 }
 
-async function addItemValues() {
+function isValidStep(step: string) {
+	return ["view", "initiateTrade", "accept"].includes(step);
+}
+
+async function addItemValues(step = getHashParameters().get("step")!) {
+	if (!isValidStep(step)) return;
+
 	document.body.classList.add("tt-trade-values");
 	await requireElement(".cont .color1 .desc > li .name");
 	const localMappings: Record<string, string> = {};

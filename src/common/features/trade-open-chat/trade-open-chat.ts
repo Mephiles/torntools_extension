@@ -1,5 +1,5 @@
 import "./trade-open-chat.css";
-import { elementBuilder, executeScript } from "@common/utilities/dom/dom";
+import { elementBuilder, executeScript, getHashParameters } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
 import { requireElement } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
@@ -9,14 +9,16 @@ import { Feature } from "@features/feature";
 import { browser } from "wxt/browser";
 
 function initialiseListeners() {
-	addCustomListener(EVENT_CHANNELS.TRADE, async ({ step }) => {
-		if (!["view", "initiateTrade", "accept", "start"].includes(step)) return;
-
-		await addButton();
-	});
+	addCustomListener(EVENT_CHANNELS.TRADE, ({ step }) => addButton(step));
 }
 
-async function addButton() {
+function isValidStep(step: string) {
+	return ["view", "initiateTrade", "accept"].includes(step);
+}
+
+async function addButton(step = getHashParameters().get("step")!) {
+	if (!isValidStep(step)) return;
+
 	await requireElement(`#trade-container .log > li .desc a`);
 
 	if (!(await getTraderID())) return;
