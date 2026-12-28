@@ -1,5 +1,4 @@
 [test]
-root = "src"
 coverage = true
 coverageSkipTestFiles = true
 coverageExclude = ["**/*.d.ts"]
