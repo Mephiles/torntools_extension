@@ -1878,6 +1878,13 @@ export async function createTTTopLinks() {
 		return ttTopLinks;
 	}
 
+	const existingLinks = findElement(".tt-top-icons", true);
+	if (existingLinks) {
+		ttTopLinks = existingLinks;
+		ttTopLinksCreating = false;
+		return existingLinks;
+	}
+
 	ttTopLinksCreating = true;
 	const topLinks = elementBuilder({ type: "div", class: "tt-top-icons" });
 	ttTopLinks = topLinks;
