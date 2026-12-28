@@ -71,7 +71,8 @@ run the gate, and report what you did and what still needs a human.
       in `changelog.json` exactly.
 - [ ] `src/extension/assets/changelog.json`: add the entry to the end of the right section of the first unreleased version. Skip entirely if the change doesn't
       impact the browser extension (docs, tooling, CI, userscript).
-- [ ] Bump every affected userscript version.
+- [ ] Bump every affected userscript version. If a new userscript setting requires changing the settings userscript form under
+      `src/userscripts/entries/settings/`, also do a minor version bump of the settings userscript (`metadata.ts`).
 - [ ] Keep the change to the one thing it claims to do.
 
 Commits: one atomic change each, with a conventional-commit prefix (`feat:`, `fix:`, …). Body detail is welcome; the changelog carries the user-facing notes.
