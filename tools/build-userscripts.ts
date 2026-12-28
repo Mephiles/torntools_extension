@@ -64,6 +64,7 @@ async function buildUserscript(entryName: string, userscript: UserscriptMetadata
 			dev ? null : minifyGeneratedCode,
 			monkey({
 				entry: `src/userscripts/entries/${entryName}/${entryName}.user.ts`,
+				scriptFile: `${entryName}${fileSuffix}`,
 				userscript: {
 					name,
 					namespace,
@@ -77,12 +78,6 @@ async function buildUserscript(entryName: string, userscript: UserscriptMetadata
 					supportURL: "https://github.com/Mephiles/torntools_extension/issues",
 					contributionURL: "https://buymeacoffee.com/dekleinekobini",
 					connect: userscript.connect,
-				},
-				build: {
-					fileName: `${entryName}${fileSuffix}`,
-					metaFileName: false,
-					// Detect GM_* usage in the bundle and bake @grant lines in during this single build.
-					autoGrant: true,
 				},
 			}),
 		],
