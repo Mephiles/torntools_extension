@@ -14,6 +14,7 @@ import { Feature } from "@features/feature.ts";
 
 function initialiseAutocomplete() {
 	addCustomListener(EVENT_CHANNELS.CHAT_OPENED, ({ chat }) => addAutocomplete(chat));
+	addCustomListener(EVENT_CHANNELS.CHAT__RECONNECTED_TEXTAREA, ({ chat }) => addAutocomplete(chat));
 	addCustomListener(EVENT_CHANNELS.CHAT_RECONNECTED, readSettings);
 }
 

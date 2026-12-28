@@ -6,6 +6,7 @@ import { requireChatsLoaded, requireCondition, requireContent } from "@common/ut
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__BOX,
+	SELECTOR_CHAT_V3__BOX_CONTENT,
 	SELECTOR_CHAT_V3__BOX_SCROLLER,
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_CONTENT,
@@ -107,6 +108,16 @@ async function observeChat() {
 		} else if (!chatPanel.id) {
 			// Special panels have an id, normal chats don't.
 			triggerCustomListener(EVENT_CHANNELS.CHAT_OPENED, { chat: chat });
+
+			const content = findElement(SELECTOR_CHAT_V3__BOX_CONTENT, chat);
+			const initialTextarea = findElement("textarea", content, true);
+			new MutationObserver((_mutations, observer) => {
+				const textarea = findElement("textarea", content, true);
+				if (!textarea) return;
+
+				if (initialTextarea !== textarea) triggerCustomListener(EVENT_CHANNELS.CHAT__RECONNECTED_TEXTAREA, { chat: chat });
+				observer.disconnect();
+			}).observe(content, { childList: true });
 		}
 	}
 }

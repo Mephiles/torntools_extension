@@ -45,7 +45,8 @@
 					"message": "Resolve 'Alcohol Nerve' not taking the perks of a pub (not sure about other companies) into account.",
 					"contributor": "DeKleineKobini"
 				},
-				{ "message": "Avoid errors when opening the trade page.", "contributor": "DeKleineKobini" }
+				{ "message": "Avoid errors when opening the trade page.", "contributor": "DeKleineKobini" },
+				{ "message": "Better detection on chat textarea reappearing for some chat features.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },

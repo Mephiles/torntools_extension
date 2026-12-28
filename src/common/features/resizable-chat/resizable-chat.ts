@@ -16,6 +16,7 @@ export interface StoredResizableChats {
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.CHAT_OPENED, ({ chat }) => resizeInput(chat));
+	addCustomListener(EVENT_CHANNELS.CHAT__RECONNECTED_TEXTAREA, ({ chat }) => resizeInput(chat));
 	addCustomListener(EVENT_CHANNELS.CHAT_RECONNECTED, startFeature);
 }
 
