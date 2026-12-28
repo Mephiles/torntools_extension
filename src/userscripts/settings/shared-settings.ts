@@ -186,7 +186,7 @@ function migrateLegacyApiKey() {
 	}
 }
 
-function getScriptInfo(): { name: string; version: string; namespace?: string } {
+function getScriptInfo(): { name: string; version: string; namespace?: string | null } {
 	// Baked in at build time, because TornPDA exposes GM.info.script as an empty object.
 	if (typeof __TT_SCRIPT_NAME__ !== "undefined") {
 		return {
