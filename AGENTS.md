@@ -21,8 +21,8 @@ banned. Use the API through the existing client only. Reading already-downloaded
 ## Definition of done
 
 - Inner loop while editing: `bun run check:fix` and `bun test`.
-- Hard gate before you claim done or commit — this is exactly what CI blocks on: `oxlint --max-warnings 0`, `bun run format` (oxfmt, Markdown included — this
-  file too), `bun run types`, `bun run types:svelte`, `bun run build`, `bun test`.
+- Hard gate before you claim done or commit — this is exactly what CI blocks on: `oxlint --max-warnings 0`, `bun run format` (import extensions + oxfmt,
+  Markdown included — this file too), `bun run types`, `bun run types:svelte`, `bun run build`, `bun test`.
 - State which of these you actually ran. "Should pass" is not a result.
 
 Lint, formatting and types are enforced by oxlint/CI — don't restate or re-derive them, run them. The rules below are the ones nothing mechanical catches.

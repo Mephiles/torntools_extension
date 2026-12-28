@@ -27,6 +27,8 @@ jobs:
                       command: bun run types
                     - name: Svelte type check
                       command: bun run types:svelte
+                    - name: Format
+                      command: bun run format
 
         steps:
             - uses: actions/checkout@v7

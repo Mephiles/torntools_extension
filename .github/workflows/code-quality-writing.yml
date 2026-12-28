@@ -27,7 +27,7 @@ jobs:
               run: bun install --frozen-lockfile
 
             - name: Run Oxfmt + Oxlint with fixes
-              run: bun oxfmt && bun oxlint --fix
+              run: bun run check:fix
 
             - name: Add & Commit
               uses: EndBug/add-and-commit@v11

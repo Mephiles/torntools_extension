@@ -29,8 +29,8 @@ Useful commands:
 - `bun run dev:chrome` / `bun run dev:firefox`: start a development build with watch mode.
 - `bun run build`: build the extension for both Chrome and Firefox, includes type-checking.
 - `bun test`: run the automated tests.
-- `bun run lint` / `bun run format`: check linting and formatting.
-- `bun run check:fix`: automatically fix lint and formatting issues.
+- `bun run lint` / `bun run format`: check linting, import extensions, and formatting.
+- `bun run check:fix`: automatically fix lint, import extension, and formatting issues.
 
 Load the build output (`.output/chrome-mv3` or `.output/firefox-mv3` after building) into your browser:
 
@@ -77,6 +77,7 @@ conventions.
 - All code should be formatted using Oxfmt and linted using Oxlint.
     - Please note that HTML inside `.ts` files won't get automatically formatted. Please format it manually.
     - Although we have automated code formatting via GitHub Actions, maintain readable code in PRs.
+- Local file imports must include the file extension (e.g. `.ts`, `.svelte`, `.css`); `bun run check:fix` adds it automatically.
 - We also use some standard naming conventions.
     - Identifier names (variables and functions) start with a letter and use camelCase.
         - If they are global constants, use UPPERCASE.
