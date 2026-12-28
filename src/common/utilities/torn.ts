@@ -1784,11 +1784,11 @@ export function getUserDetails(): UserDetails {
 	let id: number, name: string;
 
 	if (!hasAPIData()) {
-		const script = findElement("script[uid][name]", true);
+		const script = findElement("script[uid][name], script[playerid][playername]", true);
 		if (!script) return { error: "Couldn't get details" };
 
-		id = parseInt(script.getAttribute("uid")!);
-		name = script.getAttribute("name")!;
+		id = parseInt(script.getAttribute("uid") ?? script.getAttribute("playerid")!);
+		name = script.getAttribute("name") ?? script.getAttribute("playername")!;
 	} else {
 		id = userdata.profile.id;
 		name = userdata.profile.name;

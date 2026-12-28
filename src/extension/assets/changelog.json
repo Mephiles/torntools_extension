@@ -55,7 +55,8 @@
 				{ "message": "Update the 'Bare Knuckle' mission hint to clarify what items are actually forbidden.", "contributor": "DeKleineKobini" },
 				{ "message": "Allow presets to be used for 'Stocks Filter'.", "contributor": "DeKleineKobini" },
 				{ "message": "Improved error logging for custom event listeners.", "contributor": "DeKleineKobini" },
-				{ "message": "Improve our way of adding links to the content wrapper so it's ready for userscripts.", "contributor": "DeKleineKobini" }
+				{ "message": "Improve our way of adding links to the content wrapper so it's ready for userscripts.", "contributor": "DeKleineKobini" },
+				{ "message": "Read your user details from the newer Torn script tag attributes.", "contributor": "DeKleineKobini" }
 			],
 			"removed": [],
 			"technical": [
