@@ -2114,7 +2114,10 @@ export const CUSTOM_LINKS_PRESET: Record<string, { link: string }> = {
 export const HIGHLIGHT_PLACEHOLDERS = [
 	{
 		name: "$player",
-		value: () => userdata?.profile?.name ?? null,
+		value: () => {
+			const details = getUserDetails();
+			return "name" in details ? details.name : null;
+		},
 		description: "Your player name.",
 	},
 ] as const;

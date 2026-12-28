@@ -48,7 +48,7 @@ function readSettings() {
 			for (const placeholder of HIGHLIGHT_PLACEHOLDERS) {
 				if (name !== placeholder.name) continue;
 
-				name = placeholder.value();
+				name = placeholder.value() ?? "";
 				break;
 			}
 
