@@ -1,6 +1,7 @@
 import { isCustomEvent } from "@common/utilities/dom/dom";
 import { EVENT_CHANNELS } from "@common/utilities/events";
 import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utilities/events";
+import { logger } from "@common/utilities/logging/logger.ts";
 
 const CUSTOM_LISTENERS: { [K in keyof EventPayloads]: CustomEventListener<K>[] } = (() => {
 	const listeners: Partial<{ [K in keyof EventPayloads]: CustomEventListener<K>[] }> = {};
@@ -15,7 +16,11 @@ const CUSTOM_LISTENERS: { [K in keyof EventPayloads]: CustomEventListener<K>[] }
 export const ExtensionEventHandler: EventHandler = {
 	triggerEvent<T extends keyof EventPayloads>(channel: T, payload?: EventPayloads[T]) {
 		for (const listener of CUSTOM_LISTENERS[channel]) {
-			listener(payload as EventPayloads[T]);
+			const result = listener(payload as EventPayloads[T]);
+
+			if (result instanceof Promise) {
+				result.catch((cause) => logger.error(`Failed to trigger a custom event listener for '${channel}'.`, cause));
+			}
 		}
 	},
 

@@ -180,7 +180,7 @@ export interface EventPayloads {
 	[EVENT_CHANNELS.GLOBAL__FACTION_MAPPING]: { userId: number; information: FactionInformation };
 }
 
-export type CustomEventListener<T extends keyof EventPayloads> = (payload: EventPayloads[T]) => void;
+export type CustomEventListener<T extends keyof EventPayloads> = ((payload: EventPayloads[T]) => void) | ((payload: EventPayloads[T]) => Promise<void>);
 
 const ANTI_SCRAPE_EVENTS = [
 	EVENT_CHANNELS.TRAVEL_ABROAD__SHOP_LOAD,
