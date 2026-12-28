@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { REVIVE_PROVIDERS } from "@common/utilities/connections/api-external-revives";
-	import { FETCH_PLATFORMS, getPermissionOrigin } from "@common/utilities/connections/api-fetcher";
-	import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
-	import { loadDatabase } from "@common/utilities/storage/database";
+	import { REVIVE_PROVIDERS } from "@common/utilities/connections/api-external-revives.ts";
+	import { FETCH_PLATFORMS, getPermissionOrigin } from "@common/utilities/connections/api-fetcher.ts";
+	import type { FetchLocation } from "@common/utilities/connections/api-fetcher.ts";
+	import { loadDatabase } from "@common/utilities/storage/database.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
 	import { browser } from "wxt/browser";
-	import { registerExtensionContext } from "@/runtime/extension-context";
+	import { registerExtensionContext } from "@/runtime/extension-context.ts";
 
 	interface PermissionOrigin {
 		label: string;

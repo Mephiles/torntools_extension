@@ -1,7 +1,7 @@
-import { getHashParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 
 export interface TornInternalSellPropertySuccess {
 	link: string;

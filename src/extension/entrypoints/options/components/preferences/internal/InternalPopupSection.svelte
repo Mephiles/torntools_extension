@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { settingsStore } from "../../../stores/database-store.svelte";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
 	import StorageSelect from "../StorageSelect.svelte";

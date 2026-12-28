@@ -1,12 +1,12 @@
 import "./sidebar-notes.css";
-import { ttStorage } from "@common/utilities/context";
-import { createContainer } from "@common/utilities/dom/containers";
-import { checkDevice, elementBuilder, findParent, isHTMLElement } from "@common/utilities/dom/dom";
-import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { notes, settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer } from "@common/utilities/dom/containers.ts";
+import { checkDevice, elementBuilder, findParent, isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { notes, settings } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showNotes() {
 	await requireSidebar();

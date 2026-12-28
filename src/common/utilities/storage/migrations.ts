@@ -1,11 +1,11 @@
-import { OFFLOAD_SERVICE, ttStorage } from "@common/utilities/context";
-import type { Database, DatabaseNotes } from "@common/utilities/storage/database";
-import type { FactionStakeoutEntry, StakeoutData, StoredUserdata } from "@common/utilities/storage/default-database";
-import { dedupeById, toNumericVersion, noop } from "@common/utilities/utilities";
-import type { SavedCustomLink } from "@features/custom-links/custom-links";
+import { OFFLOAD_SERVICE, ttStorage } from "@common/utilities/context.ts";
+import type { Database, DatabaseNotes } from "@common/utilities/storage/database.ts";
+import type { FactionStakeoutEntry, StakeoutData, StoredUserdata } from "@common/utilities/storage/default-database.ts";
+import { dedupeById, toNumericVersion, noop } from "@common/utilities/utilities.ts";
+import type { SavedCustomLink } from "@features/custom-links/custom-links.ts";
 import type { QuickItemId } from "@features/quick-items/shared/quick-items-common.ts";
 import { SPECIAL_MEDICAL_HOSPITAL, SPECIAL_MEDICAL_LIFE } from "@features/quick-items/shared/special-actions.ts";
-import type { UserAlias } from "@features/user-alias/alias";
+import type { UserAlias } from "@features/user-alias/alias.ts";
 import { browser } from "wxt/browser";
 
 export interface StoredMigration {

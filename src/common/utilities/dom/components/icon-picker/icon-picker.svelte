@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ALL_ICONS } from "@common/utilities/torn";
+	import { ALL_ICONS } from "@common/utilities/torn.ts";
 
 	interface IconPickerProps {
 		value: string[];

@@ -1,9 +1,9 @@
-import { setupMissionsPage } from "@common/pages/missions-page";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import MissionHintsFeature from "@features/mission-hints/mission-hints";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { setupMissionsPage } from "@common/pages/missions-page.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import MissionHintsFeature from "@features/mission-hints/mission-hints.ts";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

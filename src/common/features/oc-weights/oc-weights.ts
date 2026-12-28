@@ -1,15 +1,15 @@
-import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
-import { hasOC1Data } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { capitalizeText, formatNumber } from "@common/utilities/formatting";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasOC1Data } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { capitalizeText, formatNumber } from "@common/utilities/formatting.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./oc-weights.module.css";
 
 function initialiseListeners() {

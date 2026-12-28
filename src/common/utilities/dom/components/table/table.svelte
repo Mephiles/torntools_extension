@@ -1,5 +1,5 @@
 <script lang="ts" generics="T extends Record<string, any>">
-	import type { TableCells, TableColumn, TableSummary } from "./table.types";
+	import type { TableCells, TableColumn, TableSummary } from "./table.types.ts";
 	import styles from "./table.module.css";
 
 	interface TableProps {

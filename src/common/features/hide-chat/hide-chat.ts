@@ -1,11 +1,11 @@
 import "./hide-chat.css";
-import { ttStorage } from "@common/utilities/context";
-import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireChatsLoaded } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireChatsLoaded } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 function initializeListeners() {
 	addCustomListener(EVENT_CHANNELS.CHAT_SETTINGS_MENU_OPENED, ({ settingsPanel }) => showButton(settingsPanel));

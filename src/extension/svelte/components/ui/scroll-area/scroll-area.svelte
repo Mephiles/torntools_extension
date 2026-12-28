@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
-	import type { WithoutChild } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithoutChild } from "@svelte/utils.ts";
 	import { ScrollArea as ScrollAreaPrimitive } from "bits-ui";
-	import { Scrollbar } from "./index.js";
+	import { Scrollbar } from "./index.ts";
 
 	let {
 		ref = $bindable(null),

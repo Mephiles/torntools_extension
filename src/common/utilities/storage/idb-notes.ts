@@ -1,7 +1,7 @@
-import { logger } from "@common/utilities/logging/logger";
-import type { DatabaseNotes } from "@common/utilities/storage/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
-import { createIndexedDBStore } from "@common/utilities/storage/idb";
+import { logger } from "@common/utilities/logging/logger.ts";
+import type { DatabaseNotes } from "@common/utilities/storage/database.ts";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database.ts";
+import { createIndexedDBStore } from "@common/utilities/storage/idb.ts";
 import { browser } from "wxt/browser";
 
 const store = createIndexedDBStore("tt-notes", "notes", 1);

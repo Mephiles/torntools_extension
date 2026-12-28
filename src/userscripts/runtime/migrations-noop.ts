@@ -1,6 +1,6 @@
 // noinspection JSUnusedGlobalSymbols
 
-import type { Database } from "@common/utilities/storage/database";
+import type { Database } from "@common/utilities/storage/database.ts";
 
 /**
  * Userscript builds alias `@common/utilities/storage/migrations` to this module so the

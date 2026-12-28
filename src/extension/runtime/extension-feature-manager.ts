@@ -1,10 +1,10 @@
-import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireCondition, requireDOMContentLoaded, requireDOMInteractive, requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utilities/icons/phosphor-icons";
-import { logger as _logger } from "@common/utilities/logging/logger";
-import { getErrorEventContext } from "@common/utilities/logging/remote-logging-context";
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireCondition, requireDOMContentLoaded, requireDOMInteractive, requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { PHBoldCheck, PHBoldCopy, PHBoldSpinnerGap, PHQuestion, PHXCircle } from "@common/utilities/icons/phosphor-icons.ts";
+import { logger as _logger } from "@common/utilities/logging/logger.ts";
+import { getErrorEventContext } from "@common/utilities/logging/remote-logging-context.ts";
 import {
 	companydata,
 	factiondata,
@@ -16,14 +16,14 @@ import {
 	storageListeners,
 	userdata,
 	version,
-} from "@common/utilities/storage/database";
-import { CustomTornToolsError } from "@common/utilities/torntools-errors";
-import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utilities/utilities";
-import { SOURCE_SERVICE } from "@extension/services/proxy-services";
+} from "@common/utilities/storage/database.ts";
+import { CustomTornToolsError } from "@common/utilities/torntools-errors.ts";
+import { arraysEquals, noop, objectsEquals, toClipboard } from "@common/utilities/utilities.ts";
+import { SOURCE_SERVICE } from "@extension/services/proxy-services.ts";
 import "./extension-feature-manager.css";
-import { ExecutionTiming } from "@features/feature";
-import type { Feature } from "@features/feature";
-import type { FeatureManager } from "@features/feature-manager";
+import type { FeatureManager } from "@features/feature-manager.ts";
+import { ExecutionTiming } from "@features/feature.ts";
+import type { Feature } from "@features/feature.ts";
 
 const logger = _logger.withSection("FeatureManager");
 

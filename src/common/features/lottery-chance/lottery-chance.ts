@@ -1,10 +1,10 @@
 import { isLotteryData } from "@common/pages/lottery-page.ts";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
-import { lotteryTickets } from "./lottery-chance-calculation";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
+import { lotteryTickets } from "./lottery-chance-calculation.ts";
 import styles from "./lottery-chance.module.css";
 
 const LOTTERIES = ["daily-dime", "lucky-shot", "holy-grail"];

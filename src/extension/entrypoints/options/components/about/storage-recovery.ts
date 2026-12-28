@@ -1,8 +1,8 @@
-import type { DatabaseKey } from "@common/utilities/storage/database";
-import type { StorageProblem } from "@common/utilities/storage/recovery";
+import type { DatabaseKey } from "@common/utilities/storage/database.ts";
+import type { StorageProblem } from "@common/utilities/storage/recovery.ts";
 import { toast } from "svelte-sonner";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
-import { downloadExport } from "../export/export-data";
+import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
+import { downloadExport } from "../export/export-data.ts";
 
 export interface StorageRecoveryState {
 	repaired: StorageProblem[];

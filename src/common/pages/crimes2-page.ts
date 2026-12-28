@@ -1,7 +1,7 @@
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
 
 export function setupCrimesV2Page() {
 	addFetchListener(

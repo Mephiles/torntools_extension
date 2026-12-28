@@ -1,12 +1,12 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { getHashParameters, isElement } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { ttCache } from "@common/utilities/storage/cache";
-import { userdata } from "@common/utilities/storage/database";
-import { isIntNumber, TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { getHashParameters, isElement } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { userdata } from "@common/utilities/storage/database.ts";
+import { isIntNumber, TO_MILLIS } from "@common/utilities/utilities.ts";
 
 export const isOwnCompany = location.pathname === "/companies.php";
 

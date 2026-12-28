@@ -1,16 +1,16 @@
 import "./ranked-war-filter.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ttStorage } from "@common/utilities/context";
-import { checkboxesSection, createFilter, presetSection, radioSection, sliderSection, textSection } from "@common/utilities/dom/filters";
-import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { checkboxesSection, createFilter, presetSection, radioSection, sliderSection, textSection } from "@common/utilities/dom/filters.ts";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUsername } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 let interval: number | undefined;

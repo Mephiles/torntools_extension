@@ -1,15 +1,15 @@
-import { setRuntimeStorage, setTTStorage, ttStorage } from "@common/utilities/context";
-import type { RuntimeStorage, StorageChangeCallback } from "@common/utilities/context-interfaces";
-import { ttCache } from "@common/utilities/storage/cache";
-import type { DatabaseCache } from "@common/utilities/storage/cache";
-import { initializeDatabaseListener, migrateDatabase, setFilters, setLocaldata } from "@common/utilities/storage/database";
-import type { DatabaseFilters, DatabaseLocaldata } from "@common/utilities/storage/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
-import { noop } from "@common/utilities/utilities";
-import { PDAScriptStorage, SharedSettingsScriptStorage, TTScriptStorage } from "@userscripts/runtime/script-storage";
-import type { SettingsManifest } from "@userscripts/settings/settings-manifest";
-import { registerScript } from "@userscripts/settings/shared-settings";
-import { isPDA } from "@userscripts/utils/script-utils";
+import type { RuntimeStorage, StorageChangeCallback } from "@common/utilities/context-interfaces.ts";
+import { setRuntimeStorage, setTTStorage, ttStorage } from "@common/utilities/context.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import type { DatabaseCache } from "@common/utilities/storage/cache.ts";
+import { initializeDatabaseListener, migrateDatabase, setFilters, setLocaldata } from "@common/utilities/storage/database.ts";
+import type { DatabaseFilters, DatabaseLocaldata } from "@common/utilities/storage/database.ts";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { PDAScriptStorage, SharedSettingsScriptStorage, TTScriptStorage } from "@userscripts/runtime/script-storage.ts";
+import type { SettingsManifest } from "@userscripts/settings/settings-manifest.ts";
+import { registerScript } from "@userscripts/settings/shared-settings.ts";
+import { isPDA } from "@userscripts/utils/script-utils.ts";
 
 export async function registerDatabaseUserscriptContext(storagePrefix: string, manifest?: SettingsManifest) {
 	const base = isPDA() ? new PDAScriptStorage() : new TTScriptStorage(storagePrefix);

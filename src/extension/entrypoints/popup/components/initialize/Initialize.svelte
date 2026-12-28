@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
-	import { loadDatabase } from "@common/utilities/storage/database";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
-	import { sleep, TO_MILLIS } from "@common/utilities/utilities";
+	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key.ts";
+	import { loadDatabase } from "@common/utilities/storage/database.ts";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn.ts";
+	import { sleep, TO_MILLIS } from "@common/utilities/utilities.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";
 	import { Input } from "@svelte/components/ui/input";
 	import { replace } from "svelte-spa-router";
 	import { browser } from "wxt/browser";
-	import { settingsStore } from "../../stores/database-store.svelte";
-	import { getStartupPath } from "../../tabs";
+	import { settingsStore } from "../../stores/database-store.svelte.ts";
+	import { getStartupPath } from "../../tabs.ts";
 
 	let apiKey = $state("");
 	let error = $state("");

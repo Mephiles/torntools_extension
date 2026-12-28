@@ -1,10 +1,10 @@
 import "./update-notice.css";
-import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
-import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { settings, version } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { settings, version } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showNotice() {
 	await requireSidebar();

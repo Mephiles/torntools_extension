@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { exposeDebugObjects } from "@common/utilities/pages-debug";
-	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
+	import { exposeDebugObjects } from "@common/utilities/pages-debug.ts";
+	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services.ts";
 	import { Separator } from "@svelte/components/ui/separator";
 	import { Toaster } from "@svelte/components/ui/sonner";
 	import * as Tooltip from "@svelte/components/ui/tooltip";
@@ -9,8 +9,8 @@
 	import type { Snippet } from "svelte";
 	import { link } from "svelte-spa-router";
 	import active from "svelte-spa-router/active";
-	import { registerExtensionContext } from "@/runtime/extension-context";
-	import { initializeDatabaseStore, settingsStore } from "../stores/database-store.svelte";
+	import { registerExtensionContext } from "@/runtime/extension-context.ts";
+	import { initializeDatabaseStore, settingsStore } from "../stores/database-store.svelte.ts";
 
 	const { children }: { children: Snippet } = $props();
 

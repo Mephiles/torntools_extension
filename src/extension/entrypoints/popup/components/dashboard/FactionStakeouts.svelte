@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import type { DatabaseFactionStakeouts, DatabaseSettings } from "@common/utilities/storage/database";
-	import { factionStakeoutsStore, settingsStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import type { DatabaseFactionStakeouts, DatabaseSettings } from "@common/utilities/storage/database.ts";
+	import { factionStakeoutsStore, settingsStore } from "@extension/entrypoints/popup/stores/database-store.svelte.ts";
 	import { Badge } from "@svelte/components/ui/badge";
 	import { Button } from "@svelte/components/ui/button";
 	import CaretDownIcon from "phosphor-svelte/lib/CaretDownIcon";

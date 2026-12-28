@@ -1,6 +1,6 @@
 import "./hide-tutorials.css";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 async function applyStyle() {
 	document.documentElement.style.setProperty("--torntools-hide-tutorials", settings.pages.global.hideTutorials ? "none" : "flex");

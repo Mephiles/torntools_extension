@@ -1,12 +1,12 @@
 import "@common/utils/global/globalStyle.css";
 import "@common/utils/global/globalVariables.css";
-import { setEventHandler, setFeatureManager, setInformationRetriever, setRuntimeInformation } from "@common/utilities/context";
-import type { RuntimeInformation, TTWindow } from "@common/utilities/context-interfaces";
-import { isCustomEvent } from "@common/utilities/dom/dom";
-import { getStatusIcons } from "@common/utilities/dom/injecting/torn-injected";
-import type { InformationRetriever } from "@common/utilities/dom/injecting/torn-injected";
-import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utilities/events";
-import { ScriptFeatureManager } from "@userscripts/runtime/script-feature-manager";
+import type { RuntimeInformation, TTWindow } from "@common/utilities/context-interfaces.ts";
+import { setEventHandler, setFeatureManager, setInformationRetriever, setRuntimeInformation } from "@common/utilities/context.ts";
+import { isCustomEvent } from "@common/utilities/dom/dom.ts";
+import { getStatusIcons } from "@common/utilities/dom/injecting/torn-injected.ts";
+import type { InformationRetriever } from "@common/utilities/dom/injecting/torn-injected.ts";
+import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utilities/events.ts";
+import { ScriptFeatureManager } from "@userscripts/runtime/script-feature-manager.ts";
 import { isPDA } from "@userscripts/utils/script-utils.ts";
 
 export function registerCoreUserscriptContext() {

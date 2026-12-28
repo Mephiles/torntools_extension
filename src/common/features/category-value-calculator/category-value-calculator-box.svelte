@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { fetchData } from "@common/utilities/connections/api-fetcher";
-	import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
+	import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+	import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context.ts";
 	import Container from "@common/utilities/dom/components/container/container.svelte";
 	import Table from "@common/utilities/dom/components/table/table.svelte";
-	import type { TableColumn } from "@common/utilities/dom/components/table/table.types";
-	import { formatNumber, formatTime } from "@common/utilities/formatting";
-	import { ttCache } from "@common/utilities/storage/cache";
-	import { filters } from "@common/utilities/storage/database";
-	import { readableErrorMessage, TO_MILLIS } from "@common/utilities/utilities";
-	import type { OwnedItem, PriceMode, ValueResult, ValueRow } from "@features/category-value-calculator/category-value-calculation";
-	import { calculateCategoryValues } from "@features/category-value-calculator/category-value-calculation";
+	import type { TableColumn } from "@common/utilities/dom/components/table/table.types.ts";
+	import { formatNumber, formatTime } from "@common/utilities/formatting.ts";
+	import { ttCache } from "@common/utilities/storage/cache.ts";
+	import { filters } from "@common/utilities/storage/database.ts";
+	import { readableErrorMessage, TO_MILLIS } from "@common/utilities/utilities.ts";
+	import type { OwnedItem, PriceMode, ValueResult, ValueRow } from "@features/category-value-calculator/category-value-calculation.ts";
+	import { calculateCategoryValues } from "@features/category-value-calculator/category-value-calculation.ts";
 	import CategoryValueCalculatorControls from "@features/category-value-calculator/category-value-calculator-controls.svelte";
 	import type { UserInventoryItem, UserInventoryResponse } from "tornapi-typescript";
 	import styles from "./category-value-calculator.module.css";

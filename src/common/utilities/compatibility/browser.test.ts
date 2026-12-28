@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { usingFirefox } from "./browser";
+import { usingFirefox } from "./browser.ts";
 
 const realNavigator = globalThis.navigator;
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
+	import { ttStorage } from "@common/utilities/context.ts";
 	import { Switch } from "@svelte/components/ui/switch";
 	import { toast } from "svelte-sonner";
-	import { attackHistoryStore } from "../../stores/database-store.svelte";
+	import { attackHistoryStore } from "../../stores/database-store.svelte.ts";
 	import ResetAction from "../ResetAction.svelte";
 	import HistoryTable from "./HistoryTable.svelte";
 

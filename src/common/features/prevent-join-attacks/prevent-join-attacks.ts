@@ -1,14 +1,14 @@
-import { isAttackData, userId } from "@common/pages/attack-loader-page";
-import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
+import { isAttackData, userId } from "@common/pages/attack-loader-page.ts";
+import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
 import { getFactionInformation } from "@common/utilities/information/faction-mapping-information.ts";
-import { factiondata, settings } from "@common/utilities/storage/database";
-import { ATTACKABLE_NPCS, getPageStatus, isOwnProfile } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
-import { isFightingFaction } from "./war-matching";
+import { factiondata, settings } from "@common/utilities/storage/database.ts";
+import { ATTACKABLE_NPCS, getPageStatus, isOwnProfile } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
+import { isFightingFaction } from "./war-matching.ts";
 import styles from "./prevent-join-attacks.module.css";
 
 let confirmed = false;

@@ -1,12 +1,12 @@
-import type { TornInternalCrimeData, TornInternalCrimePlayerSlot, TornInternalOrganizedCrimeList } from "@common/pages/factions-page";
-import { isInternalFaction, isOrganizedCrimeList } from "@common/pages/factions-page";
-import { hasOC1Data } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { noop } from "@common/utilities/utilities";
-import { ExecutionTiming, Feature } from "@features/feature";
+import type { TornInternalCrimeData, TornInternalCrimePlayerSlot, TornInternalOrganizedCrimeList } from "@common/pages/factions-page.ts";
+import { isInternalFaction, isOrganizedCrimeList } from "@common/pages/factions-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasOC1Data } from "@common/utilities/connections/api.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addFetchListener(async ({ detail: { page, json, fetch } }) => {

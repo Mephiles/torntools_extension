@@ -1,12 +1,12 @@
-import { isInternalFaction } from "@common/pages/factions-page";
-import { getHashParameters, isHTMLElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { getHashParameters, isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUsername, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./clickable-balances.module.css";
 
 function initialiseListeners() {

@@ -1,13 +1,13 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getUserDetails, isPageWithSidebar, LINKS } from "@common/utilities/torn";
-import { getTimeUntilNextJobUpdate } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getUserDetails, isPageWithSidebar, LINKS } from "@common/utilities/torn.ts";
+import { getTimeUntilNextJobUpdate } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import type { CompanyEmployeesResponse, UserCompany } from "tornapi-typescript";
 
 async function showCompanyAddictionLevel() {

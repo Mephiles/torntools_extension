@@ -1,7 +1,7 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { PrometheusTravelResponse, TornIntelTravelResponse, YATATravelResponse } from "@common/utilities/connections/api.types";
-import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
-import { settings } from "@common/utilities/storage/database";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import type { PrometheusTravelResponse, TornIntelTravelResponse, YATATravelResponse } from "@common/utilities/connections/api.types.ts";
+import { executePriorityServices, PriorityService } from "@common/utilities/priority-services.ts";
+import { settings } from "@common/utilities/storage/database.ts";
 
 export type TravelStock = Record<
 	string,

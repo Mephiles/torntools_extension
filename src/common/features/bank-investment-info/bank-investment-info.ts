@@ -1,17 +1,17 @@
 import "./bank-investment-info.css";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { createContainer } from "@common/utilities/dom/containers";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import type { BaseElement } from "@common/utilities/dom/elements/base-element";
-import { createTable, stringCellRenderer } from "@common/utilities/dom/elements/table/table";
-import type { TableColumnDef, TableElement } from "@common/utilities/dom/elements/table/table";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber, roundNearest } from "@common/utilities/formatting";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, millisToNewDay } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { createContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import type { BaseElement } from "@common/utilities/dom/elements/base-element.d.ts";
+import { createTable, stringCellRenderer } from "@common/utilities/dom/elements/table/table.ts";
+import type { TableColumnDef, TableElement } from "@common/utilities/dom/elements/table/table.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber, roundNearest } from "@common/utilities/formatting.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, millisToNewDay } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import type { TornBank, TornBankResponse } from "tornapi-typescript";
 
 interface MoneyInfo {

@@ -1,8 +1,8 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { DisabledUntilNoticeFeature } from "@features/feature";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { DisabledUntilNoticeFeature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.TRADE, async ({ active }) => {

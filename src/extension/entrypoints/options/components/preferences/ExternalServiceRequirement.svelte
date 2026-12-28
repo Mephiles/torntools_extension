@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Badge } from "@svelte/components/ui/badge";
 	import * as Tooltip from "@svelte/components/ui/tooltip";
-	import { SERVICE_DETAILS } from "./external-service-requirement";
-	import type { ExternalService } from "./external-service-requirement";
+	import { SERVICE_DETAILS } from "./external-service-requirement.ts";
+	import type { ExternalService } from "./external-service-requirement.ts";
 
 	interface ExternalServiceRequirementProps {
 		services: readonly ExternalService[];

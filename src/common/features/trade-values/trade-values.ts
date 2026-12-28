@@ -1,14 +1,14 @@
 import "./trade-values.css";
-import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
-import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.TRADE, ({ step }) => addItemValues(step));

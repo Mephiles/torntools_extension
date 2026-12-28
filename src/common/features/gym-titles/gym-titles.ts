@@ -1,10 +1,10 @@
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { buildGymTitleHTML, parseGymTitleLabel } from "@features/gym-titles/gym-title-label";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { buildGymTitleHTML, parseGymTitleLabel } from "@features/gym-titles/gym-title-label.ts";
 import styles from "./gym-titles.module.css";
 
 const LOCKED_GYM_SELECTOR = "button[class*='gymButton_'][class*='locked_']";

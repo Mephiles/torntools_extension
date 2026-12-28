@@ -1,10 +1,10 @@
 import "./easter-eggs.css";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { isEventActive, TORN_EVENTS } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { isEventActive, TORN_EVENTS } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 const EGG_SELECTOR = "#easter-egg-hunt-root [class*='eggContainer__']";
 

@@ -1,6 +1,6 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getNextChainBonus } from "@common/utilities/torn";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getNextChainBonus } from "@common/utilities/torn.ts";
 
 let context: { canvas: OffscreenCanvas; canvasContext: OffscreenCanvasRenderingContext2D } | undefined;
 

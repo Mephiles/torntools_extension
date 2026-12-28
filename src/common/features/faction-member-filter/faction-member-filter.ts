@@ -1,9 +1,9 @@
 import "./faction-member-filter.css";
-import { getFactionSubpage, isDestroyed, isInternalFaction, readFactionDetails } from "@common/pages/factions-page";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { isHTMLElement } from "@common/utilities/dom/dom";
+import { getFactionSubpage, isDestroyed, isInternalFaction, readFactionDetails } from "@common/pages/factions-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { isHTMLElement } from "@common/utilities/dom/dom.ts";
 import {
 	checkboxesSection,
 	createFilter,
@@ -12,16 +12,16 @@ import {
 	presetSection,
 	selectSection,
 	sliderSection,
-} from "@common/utilities/dom/filters";
-import type { DuoCheckboxState, FilterController, SliderRange } from "@common/utilities/dom/filters";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { ttCache } from "@common/utilities/storage/cache";
-import { filters, settings } from "@common/utilities/storage/database";
-import { SPECIAL_FILTER_ICONS } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+} from "@common/utilities/dom/filters.ts";
+import type { DuoCheckboxState, FilterController, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { SPECIAL_FILTER_ICONS } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import type { FactionMembersResponse } from "tornapi-typescript";
 
 let filter: FilterController | undefined;

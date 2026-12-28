@@ -1,12 +1,12 @@
 import "./friendly-fire.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { isIntNumber } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { isIntNumber } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addWarning() {
 	if (findElement(".tt-ally-warning", true)) findElement(".tt-ally-warning").remove();

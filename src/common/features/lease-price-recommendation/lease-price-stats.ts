@@ -1,4 +1,4 @@
-import { arraysEquals } from "@common/utilities/utilities";
+import { arraysEquals } from "@common/utilities/utilities.ts";
 
 export interface RentalListingLike {
 	happy: number;

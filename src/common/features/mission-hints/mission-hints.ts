@@ -1,11 +1,11 @@
 import "./mission-hints.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { createInfoIcon } from "@common/utilities/dom/elements/info-icon/info-icon";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { createInfoIcon } from "@common/utilities/dom/elements/info-icon/info-icon.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialise() {
 	addCustomListener(EVENT_CHANNELS.MISSION_LOAD, showHints);

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Container from "@common/utilities/dom/components/container/container.svelte";
 	import IconPicker from "@common/utilities/dom/components/icon-picker/icon-picker.svelte";
-	import type { DatabaseApi, DatabaseSettings } from "@common/utilities/storage/database";
-	import { getPreferenceValue } from "@common/utilities/storage/preference-storage";
-	import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
-	import type { RegisteredScript, SettingControlType, SettingsManifestEntry } from "@userscripts/settings/settings-manifest";
-	import { buildSettingsLayout } from "@userscripts/settings/settings-sections";
+	import type { DatabaseApi, DatabaseSettings } from "@common/utilities/storage/database.ts";
+	import { getPreferenceValue } from "@common/utilities/storage/preference-storage.ts";
+	import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn.ts";
+	import type { RegisteredScript, SettingControlType, SettingsManifestEntry } from "@userscripts/settings/settings-manifest.ts";
+	import { buildSettingsLayout } from "@userscripts/settings/settings-sections.ts";
 	import {
 		deleteSharedPreference,
 		forgetScript,
@@ -14,8 +14,8 @@
 		getEffectiveSettings,
 		getRegisteredScripts,
 		updateSharedPreference,
-	} from "@userscripts/settings/shared-settings";
-	import { isPDA } from "@userscripts/utils/script-utils";
+	} from "@userscripts/settings/shared-settings.ts";
+	import { isPDA } from "@userscripts/utils/script-utils.ts";
 	import RaceCarTracks from "./race-car-tracks.svelte";
 	import styles from "./settings-page.module.css";
 

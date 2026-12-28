@@ -1,13 +1,13 @@
-import { CRIMES2 } from "@common/pages/crimes2-page";
-import { ttStorage } from "@common/utilities/context";
-import { createContainer, removeContainer } from "@common/utilities/dom/containers";
-import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { filters, settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
-import { parseChance, shouldDisable } from "./chance-rules";
+import { CRIMES2 } from "@common/pages/crimes2-page.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
+import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
+import { parseChance, shouldDisable } from "./chance-rules.ts";
 import styles from "./search-for-cash-chance-filter.module.css";
 
 const CONTAINER_ID = "tt-search-for-cash-chance-filter";

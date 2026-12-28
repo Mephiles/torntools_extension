@@ -1,8 +1,8 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { getSearchParameters } from "@common/utilities/dom/dom";
-import { settings } from "@common/utilities/storage/database";
-import { getUserDetails } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getUserDetails } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 import styles from "./hide-bazaar-banner.module.css";
 
 function applyHidingClass() {

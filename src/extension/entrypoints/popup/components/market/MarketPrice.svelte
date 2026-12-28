@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatNumber } from "@common/utilities/formatting";
+	import { formatNumber } from "@common/utilities/formatting.ts";
 	import * as Table from "@svelte/components/ui/table";
 
 	interface MarketPriceProps {

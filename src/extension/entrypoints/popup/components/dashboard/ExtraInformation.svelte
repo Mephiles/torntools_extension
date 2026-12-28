@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { formatNumber, formatTime } from "@common/utilities/formatting";
-	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database";
-	import { TO_MILLIS } from "@common/utilities/utilities";
-	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { formatNumber, formatTime } from "@common/utilities/formatting.ts";
+	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database.ts";
+	import { TO_MILLIS } from "@common/utilities/utilities.ts";
+	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte.ts";
 	import TemporaryMute from "@svelte/components/temporary-mute/TemporaryMute.svelte";
 	import { Button } from "@svelte/components/ui/button";
 	import BellIcon from "phosphor-svelte/lib/BellIcon";

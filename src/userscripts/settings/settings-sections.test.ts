@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { RegisteredScript } from "./settings-manifest";
-import { buildSettingsLayout, getHiddenSettingPaths } from "./settings-sections";
+import type { RegisteredScript } from "./settings-manifest.ts";
+import { buildSettingsLayout, getHiddenSettingPaths } from "./settings-sections.ts";
 
 function script(partial: Partial<RegisteredScript> & Pick<RegisteredScript, "id" | "name">): RegisteredScript {
 	return {

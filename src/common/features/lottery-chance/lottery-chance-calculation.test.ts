@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { InternalLotteryData } from "@common/pages/lottery-page";
-import { lotteryTickets } from "./lottery-chance-calculation";
+import type { InternalLotteryData } from "@common/pages/lottery-page.ts";
+import { lotteryTickets } from "./lottery-chance-calculation.ts";
 
 function lottery(templateClass: string, totalTickets: number): InternalLotteryData["DB"]["runningLotteries"][number] {
 	return {

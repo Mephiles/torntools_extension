@@ -1,9 +1,9 @@
-import { handleDeviceSizeClasses } from "@common/pages/global-page";
-import { RUNTIME_INFORMATION } from "@common/utilities/context";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import type { Feature } from "@features/feature";
-import type { FeatureManager } from "@features/feature-manager";
+import { handleDeviceSizeClasses } from "@common/pages/global-page.ts";
+import { RUNTIME_INFORMATION } from "@common/utilities/context.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import type { FeatureManager } from "@features/feature-manager.ts";
+import type { Feature } from "@features/feature.ts";
 
 declare global {
 	interface Window {

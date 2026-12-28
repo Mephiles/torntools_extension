@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { CustomTornToolsError } from "@common/utilities/torntools-errors";
-import { mapStackInLogEntry, redactRemoteLogEntry, sanitizePageUrl, serializeLogEntry } from "./remote-logging-entry";
+import { CustomTornToolsError } from "@common/utilities/torntools-errors.ts";
+import { mapStackInLogEntry, redactRemoteLogEntry, sanitizePageUrl, serializeLogEntry } from "./remote-logging-entry.ts";
 
 class FakeContextError extends CustomTornToolsError {
 	constructor(private readonly context: object) {

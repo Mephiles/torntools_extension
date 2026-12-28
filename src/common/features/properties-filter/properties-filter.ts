@@ -1,15 +1,15 @@
 import { COMMON_PROPERTY_TYPES } from "@common/constants/torn/properties.ts";
 import type { PropertiesPage } from "@common/pages/properties-page.ts";
-import { ttStorage } from "@common/utilities/context";
-import { getHashParameters } from "@common/utilities/dom/dom";
-import { createFilter, multiSelectSection, radioSection, sliderSection } from "@common/utilities/dom/filters";
-import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { getHashParameters } from "@common/utilities/dom/dom.ts";
+import { createFilter, multiSelectSection, radioSection, sliderSection } from "@common/utilities/dom/filters.ts";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 const SUPPORTED_ROUTES: PropertiesPage[] = ["all-properties", "spouse-properties", "your-properties"];
 

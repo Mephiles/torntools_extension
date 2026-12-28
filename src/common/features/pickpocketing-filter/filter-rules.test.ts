@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { getBuild, getMarkTier, hidesMark, PICKPOCKETING_BUILDS, PICKPOCKETING_TIERS } from "./filter-rules";
-import type { PickpocketingSelection } from "./filter-rules";
+import { getBuild, getMarkTier, hidesMark, PICKPOCKETING_BUILDS, PICKPOCKETING_TIERS } from "./filter-rules.ts";
+import type { PickpocketingSelection } from "./filter-rules.ts";
 
 const noSelection: PickpocketingSelection = { tiers: [], builds: [] };
 

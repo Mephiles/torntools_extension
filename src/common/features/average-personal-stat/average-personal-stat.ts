@@ -1,10 +1,10 @@
-import { mobile } from "@common/utilities/dom/dom";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { mobile } from "@common/utilities/dom/dom.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 import styles from "./average-personal-stat.module.css";
 
 interface TornInternalGraphDataResponse {

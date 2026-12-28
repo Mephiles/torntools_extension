@@ -1,5 +1,5 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ttStorage } from "@common/utilities/context";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
 import {
 	checkboxesSection,
 	createFilter,
@@ -8,15 +8,15 @@ import {
 	getSpecialIcons,
 	presetSection,
 	sliderSection,
-} from "@common/utilities/dom/filters";
-import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { extractFactionsFromPage, isAbroad, SPECIAL_FILTER_ICONS } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+} from "@common/utilities/dom/filters.ts";
+import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { extractFactionsFromPage, isAbroad, SPECIAL_FILTER_ICONS } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 

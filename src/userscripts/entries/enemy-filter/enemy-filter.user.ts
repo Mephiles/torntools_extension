@@ -1,7 +1,7 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import EnemyFilterFeature from "@features/enemy-filter/enemy-filter";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import EnemyFilterFeature from "@features/enemy-filter/enemy-filter.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

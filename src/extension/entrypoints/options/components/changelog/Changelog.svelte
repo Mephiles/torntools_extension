@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { readableChangelog, toDisplayableChangelogEntry } from "@extension/utils/changelog";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { readableChangelog, toDisplayableChangelogEntry } from "@extension/utils/changelog.ts";
 	import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@svelte/components/ui/accordion";
 	import { Badge } from "@svelte/components/ui/badge";
-	import { cn } from "@svelte/utils";
+	import { cn } from "@svelte/utils.ts";
 	import { onMount } from "svelte";
 	import ChangelogSection from "./ChangelogSection.svelte";
 	import ContributorList from "./ContributorList.svelte";

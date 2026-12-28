@@ -1,5 +1,5 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { OFFLOAD_SERVICE, ttStorage } from "@common/utilities/context";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { OFFLOAD_SERVICE, ttStorage } from "@common/utilities/context.ts";
 import type { UserBasicResponse } from "tornapi-typescript";
 
 export async function checkAPIPermission(key: string) {

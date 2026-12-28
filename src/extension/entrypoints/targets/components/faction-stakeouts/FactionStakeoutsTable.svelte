@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { factionStakeoutsStore } from "@extension/entrypoints/targets/stores/database-store.svelte";
-	import { columns } from "./columns";
-	import type { BooleanAlertKey, FactionStakeoutRow, NumberAlertKey } from "./columns";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { factionStakeoutsStore } from "@extension/entrypoints/targets/stores/database-store.svelte.ts";
+	import { columns } from "./columns.ts";
+	import type { BooleanAlertKey, FactionStakeoutRow, NumberAlertKey } from "./columns.ts";
 	import DataTable from "./data-table.svelte";
-	import { getFactionStakeoutRows, getStoredFactionStakeouts } from "./helpers";
+	import { getFactionStakeoutRows, getStoredFactionStakeouts } from "./helpers.ts";
 
 	const rows = $derived(getFactionStakeoutRows($factionStakeoutsStore));
 

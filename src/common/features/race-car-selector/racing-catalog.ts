@@ -1,7 +1,7 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttCache } from "@common/utilities/storage/cache";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import type { UpgradeCatalog } from "@features/race-car-selector/car-ranking";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import type { UpgradeCatalog } from "@features/race-car-selector/car-ranking.ts";
 import type { RaceCarUpgrade, RacingCarUpgradesResponse } from "tornapi-typescript";
 
 const CACHE_SECTION = "racingCarUpgrades";

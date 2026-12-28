@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { getPermissionOrigin } from "@common/utilities/connections/api-fetcher";
-	import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
-	import type { BooleanPreferenceStoragePath, StringPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
+	import { getPermissionOrigin } from "@common/utilities/connections/api-fetcher.ts";
+	import type { FetchLocation } from "@common/utilities/connections/api-fetcher.ts";
+	import type { BooleanPreferenceStoragePath, StringPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
 	import * as AlertDialog from "@svelte/components/ui/alert-dialog";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Field from "@svelte/components/ui/field";
@@ -12,7 +12,7 @@
 	import { toast } from "svelte-sonner";
 	import { browser } from "wxt/browser";
 	import { cantRequestPermissionsToast } from "@/entrypoints/options/utilities/toast-helper.ts";
-	import { apiStore, settingsStore } from "../../../stores/database-store.svelte";
+	import { apiStore, settingsStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import StorageText from "../StorageText.svelte";
 

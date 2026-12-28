@@ -1,17 +1,17 @@
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireChatsLoaded } from "@common/utilities/dom/requires";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireChatsLoaded } from "@common/utilities/dom/requires.ts";
 import {
 	SELECTOR_CHAT_V3__BOX_SCROLLER,
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_SELF,
 	SELECTOR_CHAT_V3__MESSAGE_SENDER,
 	SELECTOR_CHAT_V3__VARIOUS_ROOT,
-} from "@common/utilities/dom/selectors/chat-selectors";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { withoutEndPunctuation } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+} from "@common/utilities/dom/selectors/chat-selectors.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { withoutEndPunctuation } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getUserDetails, HIGHLIGHT_PLACEHOLDERS, is2FACheckPage } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 export interface SavedHighlight {
 	name: string;

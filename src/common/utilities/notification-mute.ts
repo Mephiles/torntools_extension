@@ -1,5 +1,5 @@
-import { formatTime } from "@common/utilities/formatting";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { formatTime } from "@common/utilities/formatting.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 
 export type MuteUnit = "hours" | "minutes";
 

@@ -1,7 +1,7 @@
-import { setRuntimeInformation } from "@common/utilities/context";
-import { DEFAULT_RUNTIME_INFORMATION } from "@common/utilities/context-interfaces";
-import { RequestListenerInjector } from "@common/utilities/dom/injecting/script-injector";
-import { getStatusIcons } from "@common/utilities/dom/injecting/torn-injected";
+import { DEFAULT_RUNTIME_INFORMATION } from "@common/utilities/context-interfaces.ts";
+import { setRuntimeInformation } from "@common/utilities/context.ts";
+import { RequestListenerInjector } from "@common/utilities/dom/injecting/script-injector.ts";
+import { getStatusIcons } from "@common/utilities/dom/injecting/torn-injected.ts";
 
 // noinspection JSUnusedGlobalSymbols
 export default defineUnlistedScript(() => {

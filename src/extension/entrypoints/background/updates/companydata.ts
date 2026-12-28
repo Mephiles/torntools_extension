@@ -1,9 +1,9 @@
-import { COMPANY_ACCESS } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { companydata, setCompanydata, userdata } from "@common/utilities/storage/database";
-import type { StoredCompanydata, StoredCompanydataBasic, StoredCompanydataNoAccess } from "@common/utilities/storage/default-database";
-import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { COMPANY_ACCESS } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { companydata, setCompanydata, userdata } from "@common/utilities/storage/database.ts";
+import type { StoredCompanydata, StoredCompanydataBasic, StoredCompanydataNoAccess } from "@common/utilities/storage/default-database.ts";
+import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities.ts";
 import type {
 	CompanyEmployeeExtended,
 	CompanyEmployeeFull,

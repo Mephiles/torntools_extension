@@ -1,4 +1,4 @@
-import { api, companydata, factiondata, userdata } from "@common/utilities/storage/database";
+import { api, companydata, factiondata, userdata } from "@common/utilities/storage/database.ts";
 import type { ApiError } from "tornapi-typescript";
 
 export const FACTION_ACCESS = {

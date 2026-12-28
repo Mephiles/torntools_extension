@@ -1,10 +1,10 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { logger } from "@common/utilities/logging/logger";
-import { factionStakeouts, loadDatabase, notifications, settings } from "@common/utilities/storage/database";
-import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { factionStakeouts, loadDatabase, notifications, settings } from "@common/utilities/storage/database.ts";
+import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities.ts";
 import type { FactionBasicResponse, FactionOngoingChainResponse, FactionWarsResponse } from "tornapi-typescript";
-import { dispatchNotification, newNotification } from "../notifications";
+import { dispatchNotification, newNotification } from "../notifications.ts";
 
 const UPDATE_JITTER = 1_000;
 

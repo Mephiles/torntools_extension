@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { buildGymTitleHTML, parseGymTitleLabel } from "./gym-title-label";
+import { buildGymTitleHTML, parseGymTitleLabel } from "./gym-title-label.ts";
 
 describe("parseGymTitleLabel", () => {
 	it("parses the canonical label", () => {

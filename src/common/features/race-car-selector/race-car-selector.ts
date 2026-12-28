@@ -1,15 +1,15 @@
 import { TRACKS } from "@common/pages/racing-page.ts";
 import type { TrackData } from "@common/pages/racing-page.ts";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { findRecommendedCar, findTrackNamedCar, getRecommendedModelCars } from "@features/race-car-selector/car-ranking";
-import { getUpgradeCatalog } from "@features/race-car-selector/racing-catalog";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { findRecommendedCar, findTrackNamedCar, getRecommendedModelCars } from "@features/race-car-selector/car-ranking.ts";
+import { getUpgradeCatalog } from "@features/race-car-selector/racing-catalog.ts";
 import type { UserRaceCarDetails } from "tornapi-typescript";
 import styles from "./race-car-selector.module.css";
 

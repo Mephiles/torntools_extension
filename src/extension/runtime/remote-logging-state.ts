@@ -1,4 +1,4 @@
-import { ttStorage } from "@common/utilities/context";
+import { ttStorage } from "@common/utilities/context.ts";
 import {
 	REMOTE_LOGGING_ORIGIN,
 	ensureRemoteLoggingInstallId as ensureInstallId,
@@ -6,9 +6,9 @@ import {
 	normalizeRemoteLoggingState,
 	revokeRemoteLoggingSession as revokeSession,
 	startRemoteLoggingSession as startSession,
-} from "@common/utilities/logging/remote-logging";
-import type { RemoteLoggingState } from "@common/utilities/logging/remote-logging";
-import { updatePreferenceValue } from "@common/utilities/storage/preference-storage";
+} from "@common/utilities/logging/remote-logging.ts";
+import type { RemoteLoggingState } from "@common/utilities/logging/remote-logging.ts";
+import { updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
 import { browser } from "wxt/browser";
 
 interface DataCollectionPermissions {

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
-	import type { WithoutChild } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithoutChild } from "@svelte/utils.ts";
 	import { ScrollArea as ScrollAreaPrimitive } from "bits-ui";
 
 	let {

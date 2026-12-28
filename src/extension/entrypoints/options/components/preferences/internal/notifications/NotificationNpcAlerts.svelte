@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { settingsStore, npcsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
+	import { settingsStore, npcsStore } from "@extension/entrypoints/options/stores/database-store.svelte.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon";
@@ -8,8 +8,8 @@
 	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../../PreferenceSettingGroup.svelte";
 	import StorageSwitch from "../../StorageSwitch.svelte";
-	import type { NotificationTypes } from "./notification-storage";
-	import { updateNotificationType } from "./notification-storage";
+	import type { NotificationTypes } from "./notification-storage.ts";
+	import { updateNotificationType } from "./notification-storage.ts";
 	import NotificationListInput from "./NotificationListInput.svelte";
 
 	type NpcAlert = NotificationTypes["npcs"][number];

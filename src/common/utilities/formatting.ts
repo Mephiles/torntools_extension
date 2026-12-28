@@ -1,5 +1,5 @@
-import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { settings } from "@common/utilities/storage/database.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 
 const REGEXES = {
 	convertToNumber: /-?[\d,]+(\.\d+)?/,

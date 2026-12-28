@@ -1,12 +1,12 @@
-import { CSVExport } from "@common/utilities/csv";
-import { createContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { PHFillTable } from "@common/utilities/icons/phosphor-icons";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { CSVExport } from "@common/utilities/csv.ts";
+import { createContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { PHFillTable } from "@common/utilities/icons/phosphor-icons.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUsername } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./csv-war-report.module.css";
 
 async function addCSVContainer() {

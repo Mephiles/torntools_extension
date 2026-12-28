@@ -1,4 +1,4 @@
-import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadata";
+import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadata.ts";
 
 const metadata: UserscriptMetadata = {
 	name: "Travel Cooldown",

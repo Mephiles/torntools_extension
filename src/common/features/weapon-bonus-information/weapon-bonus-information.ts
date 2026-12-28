@@ -1,12 +1,12 @@
 import "./weapon-bonus-information.css";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { PHFillInfo } from "@common/utilities/icons/phosphor-icons";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { PHFillInfo } from "@common/utilities/icons/phosphor-icons.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 interface Bonus {
 	weapons: { id: number; name: string }[];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { shouldBypassOutsideLinkConfirm } from "./outside-link-alert";
+import { shouldBypassOutsideLinkConfirm } from "./outside-link-alert.ts";
 
 describe("shouldBypassOutsideLinkConfirm", () => {
 	it("bypasses the outside link warning", () => {

@@ -1,7 +1,7 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./clean-flight.module.css";
 
 async function addCleanFlight() {

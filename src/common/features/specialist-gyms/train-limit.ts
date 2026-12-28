@@ -1,11 +1,11 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, torndata, userdata } from "@common/utilities/storage/database";
-import { getUserBar } from "@common/utilities/torn";
-import { estimateGymGains, gymPerkMultiplier } from "@features/gym-gain-estimate/gym-gain-calculation";
-import { battleStats } from "./models/battle-stat";
-import type { BattleStat } from "./models/battle-stat";
-import type { SpecialGymsCalcResult } from "./stats-calculations";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, torndata, userdata } from "@common/utilities/storage/database.ts";
+import { getUserBar } from "@common/utilities/torn.ts";
+import { estimateGymGains, gymPerkMultiplier } from "@features/gym-gain-estimate/gym-gain-calculation.ts";
+import { battleStats } from "./models/battle-stat.ts";
+import type { BattleStat } from "./models/battle-stat.ts";
+import type { SpecialGymsCalcResult } from "./stats-calculations.ts";
 
 type StatKey = "strength" | "defense" | "speed" | "dexterity";
 

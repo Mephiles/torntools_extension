@@ -1,11 +1,11 @@
 import "./item-market-fill-max.css";
-import { mobile, tablet } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getMoneyOnHand, getPageStatus, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getMoneyOnHand, getPageStatus, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function addListener() {
 	document.addEventListener("click", (event) => {

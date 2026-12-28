@@ -1,5 +1,5 @@
-import { SCRIPT_INJECTOR } from "@common/utilities/context";
-import type { FetchDetails, XHRDetails } from "@common/utilities/dom/injecting/script-injector";
+import { SCRIPT_INJECTOR } from "@common/utilities/context.ts";
+import type { FetchDetails, XHRDetails } from "@common/utilities/dom/injecting/script-injector.ts";
 
 export const EVENT_CHANNEL_FETCH = "tt-fetch";
 export const EVENT_CHANNEL_XHR = "tt-xhr";

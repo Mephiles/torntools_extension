@@ -1,5 +1,5 @@
 import { CustomTornToolsError } from "@common/utilities/torntools-errors.ts";
-import type { LogSinkEvent } from "./logger";
+import type { LogSinkEvent } from "./logger.ts";
 
 export interface SerializedLogEntry {
 	level: "warn" | "error";

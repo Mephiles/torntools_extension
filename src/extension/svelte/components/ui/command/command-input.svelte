@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as InputGroup from "@svelte/components/ui/input-group/index.js";
-	import { cn } from "@svelte/utils.js";
+	import * as InputGroup from "@svelte/components/ui/input-group/index.ts";
+	import { cn } from "@svelte/utils.ts";
 	import { Command as CommandPrimitive } from "bits-ui";
 	import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlass";
 

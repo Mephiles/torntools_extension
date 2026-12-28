@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation";
+import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation.ts";
 
 describe("estimateGymGains", () => {
 	it("calculates a low-stat train using gym dots", () => {

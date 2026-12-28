@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Dialog from "@svelte/components/ui/dialog/index.js";
-	import { cn } from "@svelte/utils.js";
-	import type { WithoutChildrenOrChild } from "@svelte/utils.js";
+	import * as Dialog from "@svelte/components/ui/dialog/index.ts";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithoutChildrenOrChild } from "@svelte/utils.ts";
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from "bits-ui";
 	import type { Snippet } from "svelte";
 	import Command from "./command.svelte";

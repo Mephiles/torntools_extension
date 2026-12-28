@@ -1,6 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import type { UserStock } from "tornapi-typescript";
-import { getCostToNextStockBlock, getNextChainBonus, getRequiredStocks, getStockBoughtPrice, getStockIncrement, getStockReward, isDividendStock } from "./torn";
+import {
+	getCostToNextStockBlock,
+	getNextChainBonus,
+	getRequiredStocks,
+	getStockBoughtPrice,
+	getStockIncrement,
+	getStockReward,
+	isDividendStock,
+} from "./torn.ts";
 
 describe("torn", () => {
 	describe("getNextChainBonus", () => {

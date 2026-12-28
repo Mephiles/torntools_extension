@@ -1,17 +1,17 @@
-import { setupFactionsPage } from "@common/pages/factions-page";
-import { setupItemPage } from "@common/pages/item-page";
-import { setupItemMarketPage } from "@common/pages/itemmarket-page";
-import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page";
-import { setupTravelHomePage } from "@common/pages/travel-home-page";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import { getPage } from "@common/utilities/torn";
-import DrugDetailsFeature from "@features/drug-details/drug-details";
-import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
+import { setupFactionsPage } from "@common/pages/factions-page.ts";
+import { setupItemPage } from "@common/pages/item-page.ts";
+import { setupItemMarketPage } from "@common/pages/itemmarket-page.ts";
+import { setupTravelAbroadPage } from "@common/pages/travel-abroad-page.ts";
+import { setupTravelHomePage } from "@common/pages/travel-home-page.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import { getPage } from "@common/utilities/torn.ts";
+import DrugDetailsFeature from "@features/drug-details/drug-details.ts";
+import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch.ts";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

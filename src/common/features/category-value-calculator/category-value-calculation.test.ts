@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { ItemValues, OwnedItem } from "./category-value-calculation";
-import { calculateCategoryValues } from "./category-value-calculation";
+import type { ItemValues, OwnedItem } from "./category-value-calculation.ts";
+import { calculateCategoryValues } from "./category-value-calculation.ts";
 
 const values: Record<number, ItemValues> = {
 	1: { image: "one.png", marketValue: 100, sellPrice: 50 },

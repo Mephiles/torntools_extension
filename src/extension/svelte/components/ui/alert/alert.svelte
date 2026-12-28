@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { alertVariants } from "@svelte/components/ui/alert/helper";
-	import type { AlertVariant } from "@svelte/components/ui/alert/helper";
-	import { cn } from "@svelte/utils.js";
-	import type { WithElementRef } from "@svelte/utils.js";
+	import { alertVariants } from "@svelte/components/ui/alert/helper.ts";
+	import type { AlertVariant } from "@svelte/components/ui/alert/helper.ts";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithElementRef } from "@svelte/utils.ts";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

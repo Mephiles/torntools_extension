@@ -1,12 +1,12 @@
-import { checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
-import { ttStorage } from "@common/utilities/context";
-import { createContainer, removeContainer } from "@common/utilities/dom/containers";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { api } from "@common/utilities/storage/database";
-import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
-import { isPDA } from "@userscripts/utils/script-utils";
+import { checkAPIPermission } from "@common/utilities/connections/torn-api/api-key.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { api } from "@common/utilities/storage/database.ts";
+import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { isPDA } from "@userscripts/utils/script-utils.ts";
 import styles from "./script-fetch.module.css";
 
 export const PDA_KEY = "###PDA-APIKEY###";

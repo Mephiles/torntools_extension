@@ -1,6 +1,6 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import { registerExtensionContext } from "@/runtime/extension-context";
-import { scriptManager } from "@/runtime/script-manager";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import { registerExtensionContext } from "@/runtime/extension-context.ts";
+import { scriptManager } from "@/runtime/script-manager.ts";
 
 // noinspection JSUnusedGlobalSymbols
 export default defineContentScript({

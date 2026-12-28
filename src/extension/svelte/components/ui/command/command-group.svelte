@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import { Command as CommandPrimitive, useId } from "bits-ui";
 
 	let {

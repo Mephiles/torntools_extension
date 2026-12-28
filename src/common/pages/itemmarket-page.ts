@@ -1,8 +1,8 @@
-import { checkDevice, getHashParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { checkDevice, getHashParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 
 export async function setupItemMarketPage() {
 	await requireDOMContentLoaded();

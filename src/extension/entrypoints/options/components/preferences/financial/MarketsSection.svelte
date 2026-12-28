@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
+	import { ttStorage } from "@common/utilities/context.ts";
 	import * as Field from "@svelte/components/ui/field";
 	import { Input } from "@svelte/components/ui/input";
-	import { settingsStore } from "../../../stores/database-store.svelte";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";

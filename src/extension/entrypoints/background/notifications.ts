@@ -1,12 +1,12 @@
-import { hasInteractionSupport, hasSilentSupport } from "@common/utilities/compatibility/browser";
-import { ttStorage } from "@common/utilities/context";
-import { logger } from "@common/utilities/logging/logger";
-import { isMuteActive } from "@common/utilities/notification-mute";
-import { ttCache } from "@common/utilities/storage/cache";
-import { setNotificationHistory, settings } from "@common/utilities/storage/database";
-import type { TTFullNotification, TTNotification } from "@common/utilities/storage/default-database";
-import { isSpeechSynthesisAvailable, sleep, speakText, TO_MILLIS, noop } from "@common/utilities/utilities";
-import type { OffscreenMessage } from "@extension/entrypoints/offscreen/offscreen";
+import { hasInteractionSupport, hasSilentSupport } from "@common/utilities/compatibility/browser.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { isMuteActive } from "@common/utilities/notification-mute.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { setNotificationHistory, settings } from "@common/utilities/storage/database.ts";
+import type { TTFullNotification, TTNotification } from "@common/utilities/storage/default-database.ts";
+import { isSpeechSynthesisAvailable, sleep, speakText, TO_MILLIS, noop } from "@common/utilities/utilities.ts";
+import type { OffscreenMessage } from "@extension/entrypoints/offscreen/offscreen.ts";
 
 class AudioPlayer {
 	private _src = "";

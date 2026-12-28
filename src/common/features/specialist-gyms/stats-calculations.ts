@@ -1,6 +1,6 @@
-import { toRecord } from "@common/utilities/utilities";
-import { BattleStat } from "./models/battle-stat";
-import { SpecialGym } from "./models/special-gym";
+import { toRecord } from "@common/utilities/utilities.ts";
+import { BattleStat } from "./models/battle-stat.ts";
+import { SpecialGym } from "./models/special-gym.ts";
 
 enum SpecialGymType {
 	SINGLE_STAT = "singleStat",

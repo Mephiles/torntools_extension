@@ -1,4 +1,4 @@
-import type { WithElementRef } from "@svelte/utils.js";
+import type { WithElementRef } from "@svelte/utils.ts";
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 import { tv } from "tailwind-variants";
 import type { VariantProps } from "tailwind-variants";

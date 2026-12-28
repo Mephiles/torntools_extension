@@ -1,15 +1,15 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { countdownTimers } from "@common/utilities/dom/timers";
-import { formatDate, formatTime } from "@common/utilities/formatting";
-import type { FormatTimeOptions } from "@common/utilities/formatting";
-import { factiondata, settings, userdata } from "@common/utilities/storage/database";
-import { isPageWithSidebar, LINKS } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
-import type { FetchedFactiondataBasic } from "@/entrypoints/background/updates/factiondata";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { addInformationSection, checkDevice, elementBuilder, showInformationSection } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { countdownTimers } from "@common/utilities/dom/timers.ts";
+import { formatDate, formatTime } from "@common/utilities/formatting.ts";
+import type { FormatTimeOptions } from "@common/utilities/formatting.ts";
+import { factiondata, settings, userdata } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar, LINKS } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
+import type { FetchedFactiondataBasic } from "@/entrypoints/background/updates/factiondata.ts";
 
 async function showTimer() {
 	if (factiondata.access === "none") return;

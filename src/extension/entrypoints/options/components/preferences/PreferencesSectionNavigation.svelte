@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { link } from "svelte-spa-router";
-	import type { PreferenceGroupId, PreferenceSection } from "./configuration";
-	import { getPreferenceSectionRoute } from "./preferences";
+	import type { PreferenceGroupId, PreferenceSection } from "./configuration.ts";
+	import { getPreferenceSectionRoute } from "./preferences.ts";
 
 	interface PreferencesSectionNavigationProps {
 		groupId: PreferenceGroupId;

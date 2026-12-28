@@ -1,5 +1,5 @@
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./fast-hunting.module.css";
 
 export default class FastHuntingFeature extends Feature {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { FactionWars } from "tornapi-typescript";
-import { isFightingFaction } from "./war-matching";
+import { isFightingFaction } from "./war-matching.ts";
 
 const NOW = 1_700_000_000_000;
 const NOW_SECONDS = NOW / 1000;

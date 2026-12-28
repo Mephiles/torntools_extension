@@ -3,7 +3,7 @@ import type { Dirent } from "node:fs";
 import { rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadata";
+import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadata.ts";
 import { build, minify } from "vite";
 import monkey from "vite-plugin-monkey";
 

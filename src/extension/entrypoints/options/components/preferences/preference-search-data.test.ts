@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { PREFERENCE_SEARCH_DATA, getPreferenceSearchKeywords, preferenceSearchFilter } from "./preference-search-data";
+import { PREFERENCE_SEARCH_DATA, getPreferenceSearchKeywords, preferenceSearchFilter } from "./preference-search-data.ts";
 
 function search(query: string) {
 	return PREFERENCE_SEARCH_DATA.map((item) => ({

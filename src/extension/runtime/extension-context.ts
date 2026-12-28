@@ -1,7 +1,8 @@
-import { usingFirefox } from "@common/utilities/compatibility/browser";
-import { hasAPIData } from "@common/utilities/connections/api";
-import type { FetchLocation } from "@common/utilities/connections/api-fetcher";
-import type { FullItem, ItemResolver, StaticItem } from "@common/utilities/connections/torn-api/items.types";
+import { usingFirefox } from "@common/utilities/compatibility/browser.ts";
+import type { FetchLocation } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import type { FullItem, ItemResolver, StaticItem } from "@common/utilities/connections/torn-api/items.types.ts";
+import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utilities/context-interfaces.ts";
 import {
 	setDataFetcher,
 	setEventHandler,
@@ -13,21 +14,20 @@ import {
 	setRuntimeStorage,
 	setStaticItemResolver,
 	setTTStorage,
-} from "@common/utilities/context";
-import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context";
-import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utilities/context-interfaces";
-import { executeScript } from "@common/utilities/dom/dom";
-import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
-import { torndata } from "@common/utilities/storage/database";
-import { SCRIPT_TYPE } from "@common/utilities/utilities";
+} from "@common/utilities/context.ts";
+import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context.ts";
+import { executeScript } from "@common/utilities/dom/dom.ts";
+import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector.ts";
+import { torndata } from "@common/utilities/storage/database.ts";
+import { SCRIPT_TYPE } from "@common/utilities/utilities.ts";
 import { browser } from "wxt/browser";
-import { ExtensionEventHandler } from "@/runtime/extension-event-handler";
-import { ExtensionFeatureManager } from "@/runtime/extension-feature-manager";
-import { ExtensionInformationRetriever } from "@/runtime/extension-information-retriever";
-import { TTExtensionStorage } from "@/runtime/extension-storage";
-import { registerRemoteLoggingSink } from "@/runtime/remote-logging";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
-import { STATIC_ITEM_MAP, STATIC_ITEMS } from "@/utils/static-data/static-items";
+import { ExtensionEventHandler } from "@/runtime/extension-event-handler.ts";
+import { ExtensionFeatureManager } from "@/runtime/extension-feature-manager.ts";
+import { ExtensionInformationRetriever } from "@/runtime/extension-information-retriever.ts";
+import { TTExtensionStorage } from "@/runtime/extension-storage.ts";
+import { registerRemoteLoggingSink } from "@/runtime/remote-logging.ts";
+import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
+import { STATIC_ITEM_MAP, STATIC_ITEMS } from "@/utils/static-data/static-items.ts";
 
 const BLACKLISTED_SCRIPT_TYPES: (typeof SCRIPT_TYPE)[] = ["BACKGROUND", "POPUP", "INTERNAL_CONTENT"];
 

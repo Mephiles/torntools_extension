@@ -1,11 +1,11 @@
-import { createContainer } from "@common/utilities/dom/containers";
-import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
-import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireContent } from "@common/utilities/dom/requires";
-import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { createContainer } from "@common/utilities/dom/containers.ts";
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireContent } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./effective-battle-stats.module.css";
 
 async function showEffectiveBattleStats() {

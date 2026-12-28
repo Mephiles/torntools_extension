@@ -1,6 +1,6 @@
-import { getHashParameters } from "@common/utilities/dom/dom";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { getHashParameters } from "@common/utilities/dom/dom.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 
 export function setupTradePage() {
 	addXHRListener(({ detail: { page, xhr } }) => {

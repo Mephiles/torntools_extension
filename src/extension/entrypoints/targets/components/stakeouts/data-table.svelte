@@ -4,12 +4,12 @@
 	import type { DataTableFeatures } from "@svelte/components/ui/data-table";
 	import { Input } from "@svelte/components/ui/input";
 	import * as Table from "@svelte/components/ui/table";
-	import { cn } from "@svelte/utils";
+	import { cn } from "@svelte/utils.ts";
 	import { createTable, FlexRender } from "@tanstack/svelte-table";
 	import type { ColumnDef } from "@tanstack/svelte-table";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
 	import AlertCheckbox from "./AlertCheckbox.svelte";
-	import type { BooleanAlertKey, NumberAlertKey, StakeoutInfo, StakeoutRow } from "./columns";
+	import type { BooleanAlertKey, NumberAlertKey, StakeoutInfo, StakeoutRow } from "./columns.ts";
 
 	interface DataTableProps {
 		data: StakeoutRow[];

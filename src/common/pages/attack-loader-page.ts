@@ -1,5 +1,5 @@
-import { getSearchParameters } from "@common/utilities/dom/dom";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
+import { getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
 import { saveFactionMapping } from "@common/utilities/information/faction-mapping-information.ts";
 
 export let userId: number | undefined;

@@ -1,14 +1,14 @@
 import "./shop-filters.css";
 import { isRecyclingCenter } from "@common/pages/shops-page.ts";
-import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
-import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
-import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list/checkbox-list";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list/checkbox-list.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 type ShopFilterId = "hideLoss" | "hideUnder100";
 

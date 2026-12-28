@@ -38,9 +38,9 @@ mock.module("wxt/browser", () => ({
 	browser: { storage: { local: localStorage }, runtime: { getManifest: () => ({ version: "9.9.9" }) } },
 }));
 
-import { setRuntimeInformation, setTTStorage } from "@common/utilities/context";
-import { TTExtensionStorage } from "@/runtime/extension-storage";
-import { getExportData } from "./export-data";
+import { setRuntimeInformation, setTTStorage } from "@common/utilities/context.ts";
+import { TTExtensionStorage } from "@/runtime/extension-storage.ts";
+import { getExportData } from "./export-data.ts";
 
 const realNavigator = globalThis.navigator;
 

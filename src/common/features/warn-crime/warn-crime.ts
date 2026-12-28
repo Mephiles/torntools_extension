@@ -1,14 +1,14 @@
 import "./warn-crime.css";
-import { getFactionSubpage, isInternalFaction, isOrganizedCrimeList } from "@common/pages/factions-page";
-import { hasOC1Data } from "@common/utilities/connections/api";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getUserDetails } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { getFactionSubpage, isInternalFaction, isOrganizedCrimeList } from "@common/pages/factions-page.ts";
+import { hasOC1Data } from "@common/utilities/connections/api.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getUserDetails } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 const scenarioInformation: { [scenario: string]: { [slot: string]: { hasItem: boolean | null; successChance: number } } } = {};
 

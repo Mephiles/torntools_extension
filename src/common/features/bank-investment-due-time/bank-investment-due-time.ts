@@ -1,11 +1,11 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatDate, formatTime } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatDate, formatTime } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 function createBankInvestmentFacade(investmentTimeLeftElement: Element) {
 	if (userdata.money.city_bank === null) return { dispose: noop };

@@ -1,10 +1,10 @@
 import "./highlight-properties.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad, isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addHighlight() {
 	await requireSidebar();

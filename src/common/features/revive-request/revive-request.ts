@@ -1,15 +1,15 @@
 import "./revive-request.css";
-import { calculateRevivePrice, doRequestRevive } from "@common/utilities/connections/api-external-revives";
-import { checkDevice, elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { capitalizeText } from "@common/utilities/formatting";
-import { PHFillStethoscope } from "@common/utilities/icons/phosphor-icons";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { calculateRevivePrice, doRequestRevive } from "@common/utilities/connections/api-external-revives.ts";
+import { checkDevice, elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { capitalizeText } from "@common/utilities/formatting.ts";
+import { PHFillStethoscope } from "@common/utilities/icons/phosphor-icons.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getFactionName, getPage, getUserDetails, isFlying } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 let observer: MutationObserver;
 let page: string;

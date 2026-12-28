@@ -1,16 +1,16 @@
 import { DRUG_INFORMATION } from "@common/constants/torn/items.ts";
 import type { DrugDetail } from "@common/constants/torn/items.ts";
-import { extractArmorySubcategory, isInternalFaction } from "@common/pages/factions-page";
-import { elementBuilder, isElement, isHTMLElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPage, getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { extractArmorySubcategory, isInternalFaction } from "@common/pages/factions-page.ts";
+import { elementBuilder, isElement, isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPage, getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./drug-details.module.css";
 
 interface DrugDetailsOptions {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { toast } from "svelte-sonner";
-	import { downloadExport, importExportData, parseImportText } from "../export-data";
-	import type { ExportData } from "../export-data";
+	import { downloadExport, importExportData, parseImportText } from "../export-data.ts";
+	import type { ExportData } from "../export-data.ts";
 	import ExportMethod from "../ExportMethod.svelte";
 
 	let fileInput: HTMLInputElement | null = null;

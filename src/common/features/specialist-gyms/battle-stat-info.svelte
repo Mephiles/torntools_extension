@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatNumber } from "@common/utilities/formatting";
-	import type { BattleStat } from "./models/battle-stat";
-	import type { SpecialGymsCalcResult } from "./stats-calculations";
+	import { formatNumber } from "@common/utilities/formatting.ts";
+	import type { BattleStat } from "./models/battle-stat.ts";
+	import type { SpecialGymsCalcResult } from "./stats-calculations.ts";
 
 	interface BattleStatInfoProps {
 		gymsData: SpecialGymsCalcResult;

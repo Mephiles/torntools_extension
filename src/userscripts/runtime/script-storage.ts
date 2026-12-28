@@ -1,10 +1,10 @@
-import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache";
-import type { Database, DatabaseApi, DatabaseKey, DatabaseSettings, RecursivePartial, Writable } from "@common/utilities/storage/database";
-import { DEFAULT_STORAGE } from "@common/utilities/storage/default-database";
-import { TornToolsStorage } from "@common/utilities/storage/storage";
-import { UserscriptRuntimeStorage } from "@userscripts/runtime/context/script-database-context";
+import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache.ts";
+import type { Database, DatabaseApi, DatabaseKey, DatabaseSettings, RecursivePartial, Writable } from "@common/utilities/storage/database.ts";
+import { DEFAULT_STORAGE } from "@common/utilities/storage/default-database.ts";
+import { TornToolsStorage } from "@common/utilities/storage/storage.ts";
+import { UserscriptRuntimeStorage } from "@userscripts/runtime/context/script-database-context.ts";
 import type { SettingsManifest } from "@userscripts/settings/settings-manifest.ts";
-import { applyApiPatch, applySettingsPatch, getEffectiveApi, getEffectiveSettings } from "@userscripts/settings/shared-settings";
+import { applyApiPatch, applySettingsPatch, getEffectiveApi, getEffectiveSettings } from "@userscripts/settings/shared-settings.ts";
 
 export class TTScriptStorage extends TornToolsStorage {
 	constructor(private readonly prefix: string) {

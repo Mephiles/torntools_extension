@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { logger } from "@common/utilities/logging/logger";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { logger } from "@common/utilities/logging/logger.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon";
 	import { toast } from "svelte-sonner";
-	import { factionStakeoutsStore } from "../../stores/database-store.svelte";
+	import { factionStakeoutsStore } from "../../stores/database-store.svelte.ts";
 	import ResetAction from "../ResetAction.svelte";
 	import FactionStakeoutsTable from "./FactionStakeoutsTable.svelte";
-	import { getAlerts } from "./helpers";
+	import { getAlerts } from "./helpers.ts";
 
 	const amountOfRows = $derived($factionStakeoutsStore?.list?.length ?? 0);
 	let factionId = $state<number | null>(null);

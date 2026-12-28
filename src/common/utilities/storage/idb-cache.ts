@@ -1,5 +1,5 @@
-import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache";
-import { createIndexedDBStore } from "@common/utilities/storage/idb";
+import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache.ts";
+import { createIndexedDBStore } from "@common/utilities/storage/idb.ts";
 import { browser } from "wxt/browser";
 
 const store = createIndexedDBStore("tt-cache", "cache", 2);

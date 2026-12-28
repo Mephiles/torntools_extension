@@ -47,7 +47,7 @@ mock.module("@common/utilities/connections/api-fetcher", () => ({
 	},
 }));
 
-const { apiSelections, canonicalRequestKey } = await import("./script-api-selections");
+const { apiSelections, canonicalRequestKey } = await import("./script-api-selections.ts");
 
 const PERKS: any = { perks: { faction: ["faction perk"] } };
 const MERITS: any = { merits: { points: 3 } };

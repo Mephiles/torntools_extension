@@ -1,8 +1,8 @@
 import "./hide-level-upgrade.css";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { requireContent, requireDOMInteractive } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { requireContent, requireDOMInteractive } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 function applyStyle() {
 	document.documentElement.style.setProperty("--torntools-hide-upgrade-button", settings.pages.global.hideLevelUpgrade ? "none" : "block");

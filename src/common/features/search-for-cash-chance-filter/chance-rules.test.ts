@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { parseChance, shouldDisable } from "./chance-rules";
+import { parseChance, shouldDisable } from "./chance-rules.ts";
 
 describe("parseChance", () => {
 	it("reads the percentage from the chance label", () => {

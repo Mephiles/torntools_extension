@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { noop } from "@common/utilities/utilities";
-import { RequireElementConditionError, requireCondition } from "./requires";
+import { noop } from "@common/utilities/utilities.ts";
+import { RequireElementConditionError, requireCondition } from "./requires.ts";
 
 const FIREFOX_UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0";
 const CHROME_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36";

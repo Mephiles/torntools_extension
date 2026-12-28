@@ -1,11 +1,11 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { textToTime } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { isTabFocused, TO_MILLIS } from "@common/utilities/utilities";
-import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
-import { Feature } from "@features/feature";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { textToTime } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { isTabFocused, TO_MILLIS } from "@common/utilities/utilities.ts";
+import { BACKGROUND_SERVICE } from "@extension/services/proxy-services.ts";
+import { Feature } from "@features/feature.ts";
 
 let observer: MutationObserver | undefined;
 let hasSentNotification = false;

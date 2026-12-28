@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { TRACKS } from "@common/pages/racing-page.ts";
-import { getGuideSetup, getRecommendation } from "./racing-recommendations";
+import { getGuideSetup, getRecommendation } from "./racing-recommendations.ts";
 
 describe("race recommendations", () => {
 	it("has a recommendation for every track", () => {

@@ -1,4 +1,4 @@
-import { speakText } from "@common/utilities/utilities";
+import { speakText } from "@common/utilities/utilities.ts";
 
 export type OffscreenMessage = ({ offscreen: "audio" } & PlayAudioOptions) | ({ offscreen: "tts" } & PlayTTSOptions);
 

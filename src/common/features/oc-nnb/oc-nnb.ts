@@ -1,17 +1,17 @@
 import "./oc-nnb.css";
-import { isInternalFaction } from "@common/pages/factions-page";
-import { hasAPIData, hasOC1Data } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { TornstatsFactionCrimes, YATAFactionMembers } from "@common/utilities/connections/api.types";
-import { elementBuilder, mobile } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData, hasOC1Data } from "@common/utilities/connections/api.ts";
+import type { TornstatsFactionCrimes, YATAFactionMembers } from "@common/utilities/connections/api.types.ts";
+import { elementBuilder, mobile } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 interface NNBMap {
 	[id: string]: NNBInformation;

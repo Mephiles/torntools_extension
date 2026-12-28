@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ITEM_TYPES } from "@common/constants/torn/items.ts";
-	import { PHBoldInfo } from "@common/utilities/icons/phosphor-icons";
-	import type { PriceMode } from "@features/category-value-calculator/category-value-calculation";
+	import { PHBoldInfo } from "@common/utilities/icons/phosphor-icons.ts";
+	import type { PriceMode } from "@features/category-value-calculator/category-value-calculation.ts";
 	import styles from "./category-value-calculator-controls.module.css";
 
 	interface CategoryValueCalculatorControlsProps {

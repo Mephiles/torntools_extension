@@ -1,13 +1,13 @@
 import "./stacking-mode.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { PHX } from "@common/utilities/icons/phosphor-icons";
-import { settings } from "@common/utilities/storage/database";
-import { getPage, isOwnProfile } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { PHX } from "@common/utilities/icons/phosphor-icons.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPage, isOwnProfile } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let currentPage: string;
 

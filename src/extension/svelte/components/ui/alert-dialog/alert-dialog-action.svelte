@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { buttonVariants } from "@svelte/components/ui/button/index.js";
-	import type { ButtonVariant, ButtonSize } from "@svelte/components/ui/button/index.js";
-	import { cn } from "@svelte/utils.js";
+	import { buttonVariants } from "@svelte/components/ui/button/index.ts";
+	import type { ButtonVariant, ButtonSize } from "@svelte/components/ui/button/index.ts";
+	import { cn } from "@svelte/utils.ts";
 	import { AlertDialog as AlertDialogPrimitive } from "bits-ui";
 
 	let {

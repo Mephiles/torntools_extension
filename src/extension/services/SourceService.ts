@@ -1,5 +1,5 @@
-import { logger } from "@common/utilities/logging/logger";
-import type { FrameContext } from "@common/utilities/logging/remote-logging-transport";
+import { logger } from "@common/utilities/logging/logger.ts";
+import type { FrameContext } from "@common/utilities/logging/remote-logging-transport.ts";
 import { SourceMapConsumer } from "source-map";
 import type { BasicSourceMapConsumer, NullableMappedPosition, RawSourceMap } from "source-map";
 

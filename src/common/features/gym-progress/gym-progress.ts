@@ -1,11 +1,11 @@
 import "./gym-progress.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
-import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, dropDecimals, formatNumber } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addProgress() {
 	const gymNotification = await requireElement("#gymroot [class*='notificationText__']");

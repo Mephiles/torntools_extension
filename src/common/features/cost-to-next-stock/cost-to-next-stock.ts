@@ -1,12 +1,12 @@
 import "./cost-to-next-stock.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, stockdata, userdata } from "@common/utilities/storage/database";
-import { getCostToNextStockBlock, getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, stockdata, userdata } from "@common/utilities/storage/database.ts";
+import { getCostToNextStockBlock, getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showCostToNext() {
 	await requireElement("#stockmarketroot [class*='stockMarket__'] > ul[class*='stock___'][id]");

@@ -1,9 +1,9 @@
 import "./highlight-nerve-refill.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 function applyStyle() {
 	if (!userdata.refills.nerve && settings.pages.sidebar.highlightNerve) document.documentElement.classList.add("tt-highlight-nerve-refill");

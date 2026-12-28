@@ -1,10 +1,10 @@
-import { isElement } from "@common/utilities/dom/dom";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 let observer: MutationObserver | undefined;
 

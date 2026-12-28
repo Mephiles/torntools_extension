@@ -1,14 +1,14 @@
 import "./user-alias.css";
-import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPage } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { getUserAliasById } from "@features/user-alias/alias";
+import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page.ts";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPage } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { getUserAliasById } from "@features/user-alias/alias.ts";
 
 const SCOPES_LIST = {
 	factions: "faction",

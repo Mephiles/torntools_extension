@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Spinner } from "@svelte/components/ui/spinner";
-	import { isStoresInitialized } from "../../stores/database-store.svelte";
-	import type { PreferenceGroupId } from "./configuration";
+	import { isStoresInitialized } from "../../stores/database-store.svelte.ts";
+	import type { PreferenceGroupId } from "./configuration.ts";
 	import ConnectionsGroup from "./connections/ConnectionsGroup.svelte";
 	import FinancialGroup from "./financial/FinancialGroup.svelte";
 	import GlobalGroup from "./global/GlobalGroup.svelte";

@@ -1,10 +1,10 @@
 import "./museum-market-link.css";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isSellable } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isSellable } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let observer: MutationObserver | undefined;
 

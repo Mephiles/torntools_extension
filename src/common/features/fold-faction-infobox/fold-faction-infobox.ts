@@ -1,14 +1,14 @@
 import "./fold-faction-infobox.css";
-import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page";
-import { ttStorage } from "@common/utilities/context";
-import { getSearchParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.FACTION_INFO, foldInfobox);

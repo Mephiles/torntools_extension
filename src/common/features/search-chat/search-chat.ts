@@ -1,7 +1,7 @@
 import "./search-chat.css";
-import { elementBuilder, isElementOfTag } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireChatsLoaded } from "@common/utilities/dom/requires";
+import { elementBuilder, isElementOfTag } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireChatsLoaded } from "@common/utilities/dom/requires.ts";
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__BOX,
@@ -9,10 +9,10 @@ import {
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_CONTENT,
 	SELECTOR_CHAT_V3__MESSAGE_SENDER,
-} from "@common/utilities/dom/selectors/chat-selectors";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+} from "@common/utilities/dom/selectors/chat-selectors.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseSearchChat() {
 	addCustomListener(EVENT_CHANNELS.CHAT_OPENED, ({ chat }) => addChatSearch(chat));

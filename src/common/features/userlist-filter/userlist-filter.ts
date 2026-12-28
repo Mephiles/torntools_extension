@@ -1,13 +1,13 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ttStorage } from "@common/utilities/context";
-import { createFilter, duoCheckboxesSection, getSpecialIcons, presetSection, sliderSection } from "@common/utilities/dom/filters";
-import type { DuoCheckboxState, FilterController, FilterSectionDef, SliderRange } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireCondition, requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus, HOSPITALIZATION_REASONS, SPECIAL_FILTER_ICONS } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createFilter, duoCheckboxesSection, getSpecialIcons, presetSection, sliderSection } from "@common/utilities/dom/filters.ts";
+import type { DuoCheckboxState, FilterController, FilterSectionDef, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireCondition, requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, HOSPITALIZATION_REASONS, SPECIAL_FILTER_ICONS } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 

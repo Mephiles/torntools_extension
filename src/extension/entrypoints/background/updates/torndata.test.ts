@@ -20,7 +20,7 @@ mock.module("@common/utilities/connections/api-fetcher", () => ({
 	},
 }));
 
-const { getTorndataUpdateMode, updateTorndata } = await import("./torndata");
+const { getTorndataUpdateMode, updateTorndata } = await import("./torndata.ts");
 
 const STATS = { currency: { points_average_cost: 1234 } };
 const FRESH_STATS = { currency: { points_average_cost: 5678 } };

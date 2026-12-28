@@ -1,8 +1,8 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { api, settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { api, settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./war-report-highlight.module.css";
 
 async function highlightName() {

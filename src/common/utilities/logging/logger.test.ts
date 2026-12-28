@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, mock, spyOn } from "bun:test";
-import { noop } from "@common/utilities/utilities";
-import { getLogLevel, isLogLevel, logger, setLogLevel, setLogSink } from "./logger";
-import type { LogSinkEvent } from "./logger";
+import { noop } from "@common/utilities/utilities.ts";
+import { getLogLevel, isLogLevel, logger, setLogLevel, setLogSink } from "./logger.ts";
+import type { LogSinkEvent } from "./logger.ts";
 
 function captureConsole() {
 	return {

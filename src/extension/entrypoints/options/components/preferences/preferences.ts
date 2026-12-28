@@ -1,5 +1,5 @@
-import { DEFAULT_GROUP_ID, PREFERENCE_GROUPS } from "@extension/entrypoints/options/components/preferences/configuration";
-import type { PreferenceGroup, PreferenceGroupId, PreferenceSection } from "@extension/entrypoints/options/components/preferences/configuration";
+import { DEFAULT_GROUP_ID, PREFERENCE_GROUPS } from "@extension/entrypoints/options/components/preferences/configuration.ts";
+import type { PreferenceGroup, PreferenceGroupId, PreferenceSection } from "@extension/entrypoints/options/components/preferences/configuration.ts";
 
 function getPreferenceGroup(id?: string | null): PreferenceGroup {
 	return PREFERENCE_GROUPS.find((group) => group.id === id) ?? PREFERENCE_GROUPS[0];

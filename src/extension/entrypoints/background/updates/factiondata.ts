@@ -1,11 +1,11 @@
-import { FACTION_ACCESS, hasFactionAPIAccess } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { FactionV1CrimesResponse } from "@common/utilities/connections/torn-api/api-v1.types";
-import { ttStorage } from "@common/utilities/context";
-import { factiondata, setFactiondata, userdata } from "@common/utilities/storage/database";
-import type { StoredFactiondata, StoredFactiondataBasic, StoredFactiondataNoAccess } from "@common/utilities/storage/default-database";
-import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
-import { calculateOC } from "@extension/entrypoints/background/updates-helper";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { FACTION_ACCESS, hasFactionAPIAccess } from "@common/utilities/connections/api.ts";
+import type { FactionV1CrimesResponse } from "@common/utilities/connections/torn-api/api-v1.types.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { factiondata, setFactiondata, userdata } from "@common/utilities/storage/database.ts";
+import type { StoredFactiondata, StoredFactiondataBasic, StoredFactiondataNoAccess } from "@common/utilities/storage/default-database.ts";
+import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities.ts";
+import { calculateOC } from "@extension/entrypoints/background/updates-helper.ts";
 import type { FactionBasicResponse, FactionMembersResponse, FactionRankedWarResponse, FactionWarsResponse } from "tornapi-typescript";
 
 export type FetchedFactiondataBasic = FactionBasicResponse & FactionRankedWarResponse & FactionWarsResponse & FactionMembersResponse;

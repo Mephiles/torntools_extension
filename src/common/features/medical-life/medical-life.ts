@@ -1,13 +1,13 @@
 import "./medical-life.css";
-import { isInternalFaction } from "@common/pages/factions-page";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber, roundNearest } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPage } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, roundNearest } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPage } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 const page = getPage();
 

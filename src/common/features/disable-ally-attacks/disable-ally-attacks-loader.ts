@@ -1,12 +1,12 @@
-import { isAttackData } from "@common/pages/attack-loader-page";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isOwnProfile } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { isAttackData } from "@common/pages/attack-loader-page.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isOwnProfile } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 import styles from "./disable-ally-attacks.module.css";
 
 let closedOption = false;

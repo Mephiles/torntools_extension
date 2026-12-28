@@ -1,6 +1,6 @@
 import "./item-market-left-bar.css";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 export default class ItemMarketLeftBarFeature extends Feature {
 	constructor() {

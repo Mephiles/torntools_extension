@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
+	import { ttStorage } from "@common/utilities/context.ts";
 	import IconPicker from "@common/utilities/dom/components/icon-picker/icon-picker.svelte";
 	import { Badge } from "@svelte/components/ui/badge";
 	import Reminders from "@/entrypoints/options/components/preferences/global/Reminders.svelte";
-	import { settingsStore } from "../../../stores/database-store.svelte";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
 	import StorageNumber from "../StorageNumber.svelte";

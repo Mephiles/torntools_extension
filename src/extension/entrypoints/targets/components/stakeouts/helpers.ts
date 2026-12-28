@@ -1,5 +1,5 @@
-import type { StakeoutData, StoredStakeouts } from "@common/utilities/storage/default-database";
-import type { StakeoutAlerts, StakeoutRow } from "./columns";
+import type { StakeoutData, StoredStakeouts } from "@common/utilities/storage/default-database.ts";
+import type { StakeoutAlerts, StakeoutRow } from "./columns.ts";
 
 export function getStakeoutRows(source: StoredStakeouts | undefined): StakeoutRow[] {
 	return [...(source?.list ?? [])].sort((a, b) => a.order - b.order).map((entry) => getStakeoutRow(entry.id, entry));

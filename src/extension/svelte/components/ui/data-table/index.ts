@@ -1,1 +1,1 @@
-export { features, type DataTableFeatures } from "./features";
+export { features, type DataTableFeatures } from "./features.ts";

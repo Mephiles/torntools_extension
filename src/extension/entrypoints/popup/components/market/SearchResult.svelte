@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { FETCH_PLATFORMS, fetchData } from "@common/utilities/connections/api-fetcher";
-	import type { TornW3BResult } from "@common/utilities/connections/api.types";
-	import { fetchTornW3B } from "@common/utilities/connections/external-fetcher";
-	import { formatNumber } from "@common/utilities/formatting";
-	import { ttCache } from "@common/utilities/storage/cache";
-	import { isSellable } from "@common/utilities/torn";
-	import { readableErrorMessage, TO_MILLIS } from "@common/utilities/utilities";
+	import { FETCH_PLATFORMS, fetchData } from "@common/utilities/connections/api-fetcher.ts";
+	import type { TornW3BResult } from "@common/utilities/connections/api.types.ts";
+	import { fetchTornW3B } from "@common/utilities/connections/external-fetcher.ts";
+	import { formatNumber } from "@common/utilities/formatting.ts";
+	import { ttCache } from "@common/utilities/storage/cache.ts";
+	import { isSellable } from "@common/utilities/torn.ts";
+	import { readableErrorMessage, TO_MILLIS } from "@common/utilities/utilities.ts";
 	import MarketPrice from "@extension/entrypoints/popup/components/market/MarketPrice.svelte";
 	import { Alert, AlertDescription, AlertTitle } from "@svelte/components/ui/alert";
 	import { Badge } from "@svelte/components/ui/badge";
 	import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@svelte/components/ui/card";
 	import { Separator } from "@svelte/components/ui/separator";
 	import { Spinner } from "@svelte/components/ui/spinner";
-	import { cn } from "@svelte/utils";
+	import { cn } from "@svelte/utils.ts";
 	import type { MarketItemMarketResponse, TornItem } from "tornapi-typescript";
-	import { settingsStore } from "../../stores/database-store.svelte";
+	import { settingsStore } from "../../stores/database-store.svelte.ts";
 
 	interface SearchResultProps {
 		selectedItem: TornItem | null;

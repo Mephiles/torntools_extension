@@ -1,13 +1,13 @@
 import "./oc-times.css";
-import { isInternalFaction } from "@common/pages/factions-page";
-import { hasAPIData, hasOC1Data } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatDate, formatTime } from "@common/utilities/formatting";
-import { factiondata, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { hasAPIData, hasOC1Data } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatDate, formatTime } from "@common/utilities/formatting.ts";
+import { factiondata, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.FACTION_CRIMES, showTimes);

@@ -1,7 +1,7 @@
 import "./abroad-energy-warning.css";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad } from "@common/utilities/torn";
-import { DisabledUntilNoticeFeature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad } from "@common/utilities/torn.ts";
+import { DisabledUntilNoticeFeature } from "@features/feature.ts";
 
 export default class AbroadEnergyWarningFeature extends DisabledUntilNoticeFeature {
 	constructor() {

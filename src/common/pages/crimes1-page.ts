@@ -1,5 +1,5 @@
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 
 export function setupCrimesV1Page() {
 	addXHRListener(({ detail: { page, ...detail } }) => {

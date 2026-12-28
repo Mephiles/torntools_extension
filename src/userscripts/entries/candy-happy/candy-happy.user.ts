@@ -1,16 +1,16 @@
 import { BACKUP_CALENDAR_2026 } from "@common/constants/fallback/backup-calendar.ts";
-import { setupItemPage } from "@common/pages/item-page";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import { setTorndata, torndata } from "@common/utilities/storage/database";
-import type { DatabaseTorndata } from "@common/utilities/storage/database";
-import CandyHappyFeature from "@features/candy-happy/candy-happy";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { apiSelections } from "@userscripts/runtime/script-api-selections";
-import { requiresAPIKey } from "@userscripts/runtime/script-fetch";
-import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
+import { setupItemPage } from "@common/pages/item-page.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import { setTorndata, torndata } from "@common/utilities/storage/database.ts";
+import type { DatabaseTorndata } from "@common/utilities/storage/database.ts";
+import CandyHappyFeature from "@features/candy-happy/candy-happy.ts";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { apiSelections } from "@userscripts/runtime/script-api-selections.ts";
+import { requiresAPIKey } from "@userscripts/runtime/script-fetch.ts";
+import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

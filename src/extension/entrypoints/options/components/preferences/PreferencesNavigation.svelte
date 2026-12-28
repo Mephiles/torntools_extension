@@ -3,9 +3,9 @@
 	import * as Kbd from "@svelte/components/ui/kbd";
 	import MagnifyingGlassIcon from "phosphor-svelte/lib/MagnifyingGlassIcon";
 	import { link } from "svelte-spa-router";
-	import type { PreferenceGroupId } from "./configuration";
-	import { PREFERENCE_GROUPS } from "./configuration";
-	import { getPreferenceGroupRoute } from "./preferences";
+	import type { PreferenceGroupId } from "./configuration.ts";
+	import { PREFERENCE_GROUPS } from "./configuration.ts";
+	import { getPreferenceGroupRoute } from "./preferences.ts";
 	import PreferenceSearch from "./PreferenceSearch.svelte";
 
 	interface PreferencesNavigationProps {

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { DEFAULT_REMOTE_LOGGING_STATE } from "@common/utilities/logging/remote-logging";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
+	import { DEFAULT_REMOTE_LOGGING_STATE } from "@common/utilities/logging/remote-logging.ts";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn.ts";
 	import ArrowSquareOutIcon from "phosphor-svelte/lib/ArrowSquareOutIcon";
 	import { toast } from "svelte-sonner";
-	import { settingsStore } from "../../../stores/database-store.svelte";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceNote from "../PreferenceNote.svelte";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import RemoteLoggingSession from "./RemoteLoggingSession.svelte";

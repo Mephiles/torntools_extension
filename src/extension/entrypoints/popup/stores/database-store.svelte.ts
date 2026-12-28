@@ -1,5 +1,5 @@
-import { ttStorage } from "@common/utilities/context";
-import { initializeDatabase, storageListeners } from "@common/utilities/storage/database";
+import { ttStorage } from "@common/utilities/context.ts";
+import { initializeDatabase, storageListeners } from "@common/utilities/storage/database.ts";
 import type {
 	DatabaseApi,
 	DatabaseFactionStakeouts,
@@ -10,7 +10,7 @@ import type {
 	DatabaseStockdata,
 	DatabaseTorndata,
 	DatabaseUserdata,
-} from "@common/utilities/storage/database";
+} from "@common/utilities/storage/database.ts";
 import { writable } from "svelte/store";
 
 let storesInitialized = $state(false);

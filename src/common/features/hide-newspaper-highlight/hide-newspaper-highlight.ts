@@ -1,6 +1,6 @@
 import "./hide-newspaper-highlight.css";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 function hideChats() {
 	document.documentElement.classList.add("tt-hide-newspaper-highlight");

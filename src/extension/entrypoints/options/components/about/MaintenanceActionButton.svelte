@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Button } from "@svelte/components/ui/button";
 	import { Spinner } from "@svelte/components/ui/spinner";
-	import { runMaintenanceAction } from "./maintenance";
-	import type { MaintenanceAction } from "./maintenance";
+	import { runMaintenanceAction } from "./maintenance.ts";
+	import type { MaintenanceAction } from "./maintenance.ts";
 
 	let {
 		action,

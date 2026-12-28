@@ -1,4 +1,4 @@
-import type { JQuery } from "@common/utilities/type-helper";
+import type { JQuery } from "@common/utilities/type-helper.ts";
 
 declare const $: (selector: string) => JQuery;
 

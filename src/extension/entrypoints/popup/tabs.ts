@@ -1,4 +1,4 @@
-import type { DatabaseSettings } from "@common/utilities/storage/database";
+import type { DatabaseSettings } from "@common/utilities/storage/database.ts";
 
 export type PopupTabKey = "dashboard" | "marketSearch" | "calculator" | "stocksOverview" | "notifications";
 

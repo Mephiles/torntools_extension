@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { formatNumber } from "@common/utilities/formatting";
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
-	import type { NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import { formatNumber } from "@common/utilities/formatting.ts";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
+	import type { NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
 	import * as Field from "@svelte/components/ui/field";
 	import type { FieldOrientation } from "@svelte/components/ui/field/helper.ts";
 	import { Input } from "@svelte/components/ui/input";
-	import { apiStore, settingsStore } from "../../stores/database-store.svelte";
+	import { apiStore, settingsStore } from "../../stores/database-store.svelte.ts";
 
 	interface StorageCurrencyProps {
 		path: NumberPreferenceStoragePath;

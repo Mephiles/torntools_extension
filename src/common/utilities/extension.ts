@@ -1,4 +1,4 @@
-import { SCRIPT_TYPE } from "@common/utilities/utilities";
+import { SCRIPT_TYPE } from "@common/utilities/utilities.ts";
 
 interface BadgeOptions {
 	events: number;

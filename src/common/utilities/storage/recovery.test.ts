@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import type { Database, DatabaseKey } from "@common/utilities/storage/database";
-import { filterAppliedMigrations, readStorage, recoverStorage } from "@common/utilities/storage/recovery";
-import type { StorageProblem } from "@common/utilities/storage/recovery";
+import type { Database, DatabaseKey } from "@common/utilities/storage/database.ts";
+import { filterAppliedMigrations, readStorage, recoverStorage } from "@common/utilities/storage/recovery.ts";
+import type { StorageProblem } from "@common/utilities/storage/recovery.ts";
 
 const CORRUPTED_STORAGE_ERROR = "An unexpected error occurred";
 

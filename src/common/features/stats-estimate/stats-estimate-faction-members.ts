@@ -1,12 +1,12 @@
-import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { StatsEstimate } from "./stats-estimate";
+import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUsername } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { StatsEstimate } from "./stats-estimate.ts";
 
 const statsEstimate = new StatsEstimate("Faction Members", true);
 

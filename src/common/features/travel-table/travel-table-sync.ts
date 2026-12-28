@@ -1,11 +1,11 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { RUNTIME_INFORMATION } from "@common/utilities/context";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { RUNTIME_INFORMATION } from "@common/utilities/context.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 export interface SyncItem {
 	id: number;

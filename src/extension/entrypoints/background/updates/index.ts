@@ -1,18 +1,18 @@
-import { isExpectedTornApiError, isTemporaryTornApiError, isTornApiError } from "@common/utilities/connections/api";
-import { CUSTOM_API_ERROR } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import { api, companydata, factiondata, initializeDatabase, stockdata, torndata } from "@common/utilities/storage/database";
-import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
-import { updateCompanydata } from "@extension/entrypoints/background/updates/companydata";
-import { updateFactionStakeouts } from "@extension/entrypoints/background/updates/faction-stakeouts";
-import { updateFactiondata } from "@extension/entrypoints/background/updates/factiondata";
-import { updateNPCs } from "@extension/entrypoints/background/updates/npcs";
-import { updateStakeouts } from "@extension/entrypoints/background/updates/stakeouts";
-import { updateStocks } from "@extension/entrypoints/background/updates/stockdata";
-import { getTorndataUpdateMode, updateTorndata } from "@extension/entrypoints/background/updates/torndata";
-import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
+import { CUSTOM_API_ERROR } from "@common/utilities/connections/api-fetcher.ts";
+import { isExpectedTornApiError, isTemporaryTornApiError, isTornApiError } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { api, companydata, factiondata, initializeDatabase, stockdata, torndata } from "@common/utilities/storage/database.ts";
+import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities.ts";
+import { updateCompanydata } from "@extension/entrypoints/background/updates/companydata.ts";
+import { updateFactionStakeouts } from "@extension/entrypoints/background/updates/faction-stakeouts.ts";
+import { updateFactiondata } from "@extension/entrypoints/background/updates/factiondata.ts";
+import { updateNPCs } from "@extension/entrypoints/background/updates/npcs.ts";
+import { updateStakeouts } from "@extension/entrypoints/background/updates/stakeouts.ts";
+import { updateStocks } from "@extension/entrypoints/background/updates/stockdata.ts";
+import { getTorndataUpdateMode, updateTorndata } from "@extension/entrypoints/background/updates/torndata.ts";
+import { updateUserdata } from "@extension/entrypoints/background/updates/userdata.ts";
 
 let lockTimedUpdates = false;
 

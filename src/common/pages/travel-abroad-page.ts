@@ -1,10 +1,10 @@
-import { isHTMLElement } from "@common/utilities/dom/dom";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { isAbroad } from "@common/utilities/torn";
-import type { SyncItem } from "@features/travel-table/travel-table-sync";
+import { isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { isAbroad } from "@common/utilities/torn.ts";
+import type { SyncItem } from "@features/travel-table/travel-table-sync.ts";
 
 interface InternalTornTravelDataShop {
 	country: string;

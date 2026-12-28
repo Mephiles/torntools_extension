@@ -1,11 +1,11 @@
 import "./preference-settings.css";
-import { changeAPIKey } from "@common/utilities/connections/torn-api/api-key";
-import { createContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, getHashParameters, getSearchParameters } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { api } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { changeAPIKey } from "@common/utilities/connections/torn-api/api-key.ts";
+import { createContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, getHashParameters, getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { api } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 async function executeFeature() {
 	const searchParams = getSearchParameters();

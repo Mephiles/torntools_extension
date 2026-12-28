@@ -1,11 +1,11 @@
-import { ttStorage } from "@common/utilities/context";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { requireElementOptionally } from "@common/utilities/dom/requires";
-import { localdata, settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { localdata, settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import { isElement } from "@floating-ui/utils/dom";
-import { captureHash, getListFromHref, isOwnHash, LIST_TYPES } from "./list-hash";
-import type { ListType } from "./list-hash";
+import { captureHash, getListFromHref, isOwnHash, LIST_TYPES } from "./list-hash.ts";
+import type { ListType } from "./list-hash.ts";
 
 const LIST_LINK_SELECTORS: Record<ListType, string> = {
 	friends: '[id="nav-friends_list"] a[href*="type=friends"]',

@@ -1,14 +1,14 @@
-import { ttStorage } from "@common/utilities/context";
-import { isElement } from "@common/utilities/dom/dom";
-import { createFilter, presetSection, sliderSection } from "@common/utilities/dom/filters";
-import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { isElement } from "@common/utilities/dom/dom.ts";
+import { createFilter, presetSection, sliderSection } from "@common/utilities/dom/filters.ts";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 let listObserver: MutationObserver;

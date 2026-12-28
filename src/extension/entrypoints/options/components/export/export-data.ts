@@ -1,11 +1,11 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ttStorage } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { loadDatabase, userdata } from "@common/utilities/storage/database";
-import type { Database } from "@common/utilities/storage/database";
-import { getStorageValues } from "@common/utilities/storage/storage";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { loadDatabase, userdata } from "@common/utilities/storage/database.ts";
+import type { Database } from "@common/utilities/storage/database.ts";
+import { getStorageValues } from "@common/utilities/storage/storage.ts";
 import { browser } from "wxt/browser";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
+import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
 
 export const MAX_IMPORT_SIZE = 5 * 1024 * 1024;
 

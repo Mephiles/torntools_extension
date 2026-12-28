@@ -3,7 +3,7 @@ import Description from "./alert-description.svelte";
 import Title from "./alert-title.svelte";
 import Root from "./alert.svelte";
 
-export { type AlertVariant, alertVariants } from "./helper";
+export { type AlertVariant, alertVariants } from "./helper.ts";
 
 export {
 	Root,

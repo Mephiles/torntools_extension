@@ -1,11 +1,11 @@
 import "./colored-chat.css";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireChatsLoaded } from "@common/utilities/dom/requires";
-import { SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { CHAT_TITLE_COLORS, is2FACheckPage } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireChatsLoaded } from "@common/utilities/dom/requires.ts";
+import { SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { CHAT_TITLE_COLORS, is2FACheckPage } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function initialiseColoredChats() {
 	await requireChatsLoaded();

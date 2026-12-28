@@ -1,14 +1,14 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder, getSearchParameters, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import type { PersonalStatsCrimesV1, PersonalStatsCrimesV2 } from "tornapi-typescript";
-import { StatsEstimate } from "./stats-estimate";
+import { StatsEstimate } from "./stats-estimate.ts";
 
 const statsEstimate = new StatsEstimate("Attacks", false);
 

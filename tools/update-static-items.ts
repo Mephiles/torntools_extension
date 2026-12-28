@@ -4,7 +4,7 @@ import { writeFile } from "node:fs/promises";
 import * as process from "node:process";
 import { createInterface } from "node:readline/promises";
 import { promisify } from "node:util";
-import type { AmmoName, StaticItem, StaticItemMap, StaticItems, Vendor } from "@common/utilities/connections/torn-api/items.types";
+import type { AmmoName, StaticItem, StaticItemMap, StaticItems, Vendor } from "@common/utilities/connections/torn-api/items.types.ts";
 import type { TornItem, TornItemArmorDetails, TornItemsResponse, TornItemWeaponDetails } from "tornapi-typescript";
 
 const WORKING_DIRECTORY = "src/extension/utils/static-data";

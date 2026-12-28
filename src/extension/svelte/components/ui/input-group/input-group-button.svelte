@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Button } from "@svelte/components/ui/button/index.js";
+	import { Button } from "@svelte/components/ui/button/index.ts";
 	import { inputGroupButtonVariants } from "@svelte/components/ui/input-group/button-helper.ts";
 	import type { InputGroupButtonSize } from "@svelte/components/ui/input-group/button-helper.ts";
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import type { ComponentProps } from "svelte";
 
 	let {

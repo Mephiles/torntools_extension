@@ -1,11 +1,11 @@
 import "./user-alias.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
-import { getUserAliasById } from "@features/user-alias/alias";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
+import { getUserAliasById } from "@features/user-alias/alias.ts";
 
 async function addAlias() {
 	removeAlias();

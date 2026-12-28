@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import SpinnerIcon from "phosphor-svelte/lib/Spinner";
 	import type { SVGAttributes } from "svelte/elements";
 

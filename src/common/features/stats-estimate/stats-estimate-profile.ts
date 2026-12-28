@@ -1,11 +1,11 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder, isTextNode } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isOwnProfile } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { StatsEstimate } from "./stats-estimate";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder, isTextNode } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isOwnProfile } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { StatsEstimate } from "./stats-estimate.ts";
 
 const statsEstimate = new StatsEstimate("Profile", false);
 

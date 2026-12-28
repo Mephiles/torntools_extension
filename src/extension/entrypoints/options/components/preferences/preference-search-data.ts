@@ -1,5 +1,5 @@
-import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage";
-import type { PreferenceGroupId } from "./configuration";
+import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
+import type { PreferenceGroupId } from "./configuration.ts";
 
 export interface SearchablePreference {
 	path: PreferenceStoragePath;

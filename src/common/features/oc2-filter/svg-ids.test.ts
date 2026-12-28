@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { remapUrlReferences } from "./svg-ids";
+import { remapUrlReferences } from "./svg-ids.ts";
 
 describe("oc2 reward svg ids", () => {
 	it("rewrites whole url(#id) references only", () => {

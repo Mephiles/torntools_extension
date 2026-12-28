@@ -1,14 +1,14 @@
-import { displayAlert } from "@common/utilities/dom/alerts";
-import { getHashParameters, getSearchParameters } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getMoneyOnHand, getPage, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import type { ParsedAmount } from "./url-fill-amounts";
-import { limitDeposit, limitWithdraw, parseAmount } from "./url-fill-amounts";
+import { displayAlert } from "@common/utilities/dom/alerts.ts";
+import { getHashParameters, getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getMoneyOnHand, getPage, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import type { ParsedAmount } from "./url-fill-amounts.ts";
+import { limitDeposit, limitWithdraw, parseAmount } from "./url-fill-amounts.ts";
 
 interface VaultInputs {
 	deposit: HTMLInputElement;

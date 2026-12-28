@@ -1,15 +1,15 @@
 import "./forum-menu.css";
-import { ttStorage } from "@common/utilities/context";
-import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { applyPlural, convertToNumber } from "@common/utilities/formatting";
-import { torntools } from "@common/utilities/icons/torntools";
-import { localdata, settings } from "@common/utilities/storage/database";
-import { getUsername } from "@common/utilities/torn";
-import { toClipboard } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { applyPlural, convertToNumber } from "@common/utilities/formatting.ts";
+import { torntools } from "@common/utilities/icons/torntools.ts";
+import { localdata, settings } from "@common/utilities/storage/database.ts";
+import { getUsername } from "@common/utilities/torn.ts";
+import { toClipboard } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 type ForumsPreference = "hideThreads" | "hidePosts" | "highlightThreads" | "highlightPosts" | "ignoredThreads";
 

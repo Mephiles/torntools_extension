@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { SourceService } from "./SourceService";
+import { SourceService } from "./SourceService.ts";
 
 const location = {
 	rawPath: "../extension/features/example.ts",

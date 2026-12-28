@@ -1,10 +1,10 @@
 import "./blackjack-strategy.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { settings } from "@common/utilities/storage/database";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { settings } from "@common/utilities/storage/database.ts";
 import { SUGGESTIONS } from "@features/blackjack-strategy/blackjack-suggestions.ts";
-import { Feature } from "@features/feature";
+import { Feature } from "@features/feature.ts";
 
 const ACTIONS: Record<string, string> = {
 	H: "Hit",

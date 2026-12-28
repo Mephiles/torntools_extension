@@ -1,10 +1,10 @@
-import { createContainer, removeContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, findParent, hasSidebar } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { ALL_AREAS, CUSTOM_LINKS_PRESET, getSidebarArea, isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, findParent, hasSidebar } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ALL_AREAS, CUSTOM_LINKS_PRESET, getSidebarArea, isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import "./custom-links.css";
 
 interface BaseCustomLink {

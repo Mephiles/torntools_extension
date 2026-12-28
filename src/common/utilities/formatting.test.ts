@@ -14,7 +14,7 @@ import {
 	toMultipleDigits,
 	toSeconds,
 	withoutEndPunctuation,
-} from "./formatting";
+} from "./formatting.ts";
 
 describe("formatting", () => {
 	describe("convertToNumber", () => {

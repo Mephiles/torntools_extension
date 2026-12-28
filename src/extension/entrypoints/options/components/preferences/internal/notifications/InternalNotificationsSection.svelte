@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
+	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte.ts";
 	import TemporaryMute from "@svelte/components/temporary-mute/TemporaryMute.svelte";
 	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../../PreferenceSettingGroup.svelte";

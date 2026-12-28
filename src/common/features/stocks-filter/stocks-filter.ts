@@ -1,13 +1,13 @@
 import "./stocks-filter.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ttStorage } from "@common/utilities/context";
-import { createFilter, duoCheckboxesSection, textSection } from "@common/utilities/dom/filters";
-import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { filters, settings, stockdata, userdata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createFilter, duoCheckboxesSection, textSection } from "@common/utilities/dom/filters.ts";
+import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { filters, settings, stockdata, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 

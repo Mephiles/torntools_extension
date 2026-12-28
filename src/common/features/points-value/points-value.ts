@@ -1,13 +1,13 @@
 import "./points-value.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { checkDevice, executeScript, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings, torndata } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { checkDevice, executeScript, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings, torndata } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function setTitleAttributes() {
 	findAllElements(".tt-points-value > span").forEach((element) => {

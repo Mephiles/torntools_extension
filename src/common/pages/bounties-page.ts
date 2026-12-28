@@ -1,5 +1,5 @@
-import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { requireDOMContentLoaded, requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 
 export async function setupBountiesPage() {
 	await requireDOMContentLoaded();

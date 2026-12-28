@@ -1,10 +1,10 @@
 import "./bar-links.css";
-import { checkDevice } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { isInCountry, isPageWithSidebar } from "@common/utilities/torn";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { checkDevice } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { isInCountry, isPageWithSidebar } from "@common/utilities/torn.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 const BAR_LINKS: Record<string, () => string> = {
 	"[class*='bar__'][class*='energy__']": () => {

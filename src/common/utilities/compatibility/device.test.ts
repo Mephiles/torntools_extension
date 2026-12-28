@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getDeviceInfo, parseDeviceInfo } from "./device";
+import { getDeviceInfo, parseDeviceInfo } from "./device.ts";
 
 const UAS = {
 	chromeDesktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.122 Safari/537.36",

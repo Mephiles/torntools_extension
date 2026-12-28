@@ -1,11 +1,11 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { sleep } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement, requireSidebar } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { sleep } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addJobPointsTooltip() {
 	await requireSidebar();

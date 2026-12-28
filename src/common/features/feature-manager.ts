@@ -1,4 +1,4 @@
-import type { Feature } from "@features/feature";
+import type { Feature } from "@features/feature.ts";
 
 export interface FeatureManager {
 	createPopup(): void;

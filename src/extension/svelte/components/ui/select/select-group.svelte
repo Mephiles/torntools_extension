@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import { Select as SelectPrimitive } from "bits-ui";
 
 	let { ref = $bindable(null), class: className, ...restProps }: SelectPrimitive.GroupProps = $props();

@@ -1,17 +1,17 @@
 import "./bazaar-worth.css";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { UserV1BazaarItem, UserV1BazaarResponse } from "@common/utilities/connections/torn-api/api-v1.types";
-import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { getUserDetails } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { DisabledUntilNoticeFeature, ExecutionTiming } from "@features/feature";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import type { UserV1BazaarItem, UserV1BazaarResponse } from "@common/utilities/connections/torn-api/api-v1.types.ts";
+import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getUserDetails } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { DisabledUntilNoticeFeature, ExecutionTiming } from "@features/feature.ts";
 
 interface BazaarFetchItem {
 	amount: number;

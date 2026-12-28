@@ -1,5 +1,5 @@
-import { svgImport } from "@common/utilities/icons/svg-helper";
-import type { SVGFactory } from "@common/utilities/icons/svg-helper";
+import { svgImport } from "@common/utilities/icons/svg-helper.ts";
+import type { SVGFactory } from "@common/utilities/icons/svg-helper.ts";
 import PHBoldArrowBendUpLeftData from "@phosphor-icons/core/bold/arrow-bend-up-left-bold.svg";
 import PHBoldArrowClockwiseData from "@phosphor-icons/core/bold/arrow-clockwise-bold.svg";
 import PHBoldArrowDownData from "@phosphor-icons/core/bold/arrow-down-bold.svg";

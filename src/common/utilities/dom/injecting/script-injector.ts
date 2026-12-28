@@ -1,6 +1,6 @@
-import { RUNTIME_INFORMATION } from "@common/utilities/context";
-import { capitalizeText } from "@common/utilities/formatting";
-import { isIntNumber } from "@common/utilities/utilities";
+import { RUNTIME_INFORMATION } from "@common/utilities/context.ts";
+import { capitalizeText } from "@common/utilities/formatting.ts";
+import { isIntNumber } from "@common/utilities/utilities.ts";
 
 export interface ScriptInjector {
 	injectFetch(): void;

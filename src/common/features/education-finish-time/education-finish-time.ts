@@ -1,10 +1,10 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatDate, formatTime } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatDate, formatTime } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showEducationFinishTime() {
 	if (!userdata.education.current) return;

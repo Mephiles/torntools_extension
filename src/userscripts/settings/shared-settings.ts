@@ -1,8 +1,8 @@
-import { logger } from "@common/utilities/logging/logger";
-import type { DatabaseApi, DatabaseSettings, RecursivePartial } from "@common/utilities/storage/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
-import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage";
-import type { RegisteredScript, SettingsManifest, SettingsManifestOverride } from "@userscripts/settings/settings-manifest";
+import { logger } from "@common/utilities/logging/logger.ts";
+import type { DatabaseApi, DatabaseSettings, RecursivePartial } from "@common/utilities/storage/database.ts";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database.ts";
+import type { PreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
+import type { RegisteredScript, SettingsManifest, SettingsManifestOverride } from "@userscripts/settings/settings-manifest.ts";
 
 const SHARED_SETTINGS_KEY = "tt_shared_settings";
 const REGISTRATION_KEY_PREFIX = "tt_script_registration_";

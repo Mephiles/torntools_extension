@@ -1,6 +1,6 @@
-import { PHBoldCheckCircle, PHBoldInfo, PHBoldWarningCircle, PHBoldXCircle, PHX } from "@common/utilities/icons/phosphor-icons";
-import { elementBuilder } from "./dom";
-import { findElement } from "./find-elements";
+import { PHBoldCheckCircle, PHBoldInfo, PHBoldWarningCircle, PHBoldXCircle, PHX } from "@common/utilities/icons/phosphor-icons.ts";
+import { elementBuilder } from "./dom.ts";
+import { findElement } from "./find-elements.ts";
 import styles from "./alerts.module.css";
 
 interface AlertOptions {

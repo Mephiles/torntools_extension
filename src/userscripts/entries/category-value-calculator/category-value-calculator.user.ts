@@ -1,12 +1,12 @@
-import { setupItemPage } from "@common/pages/item-page";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import CategoryValueCalculatorFeature from "@features/category-value-calculator/category-value-calculator";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { requiresAPIKey } from "@userscripts/runtime/script-fetch";
-import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
+import { setupItemPage } from "@common/pages/item-page.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import CategoryValueCalculatorFeature from "@features/category-value-calculator/category-value-calculator.ts";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { requiresAPIKey } from "@userscripts/runtime/script-fetch.ts";
+import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

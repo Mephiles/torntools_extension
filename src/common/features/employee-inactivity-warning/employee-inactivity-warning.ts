@@ -1,10 +1,10 @@
 import "./employee-inactivity-warning.css";
-import { isOwnCompany } from "@common/pages/company-page";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { isOwnCompany } from "@common/pages/company-page.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 let lastActionState: boolean;
 

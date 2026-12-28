@@ -1,9 +1,9 @@
-import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./highlight-own-faction-row.module.css";
 
 const MEMBER_ROW = ".faction-info-wrap .members-list .table-body > .table-row";

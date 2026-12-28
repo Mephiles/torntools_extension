@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { buttonVariants } from "@svelte/components/ui/button/helper";
-	import type { ButtonProps } from "@svelte/components/ui/button/helper";
-	import { cn } from "@svelte/utils";
+	import { buttonVariants } from "@svelte/components/ui/button/helper.ts";
+	import type { ButtonProps } from "@svelte/components/ui/button/helper.ts";
+	import { cn } from "@svelte/utils.ts";
 
 	let {
 		class: className,

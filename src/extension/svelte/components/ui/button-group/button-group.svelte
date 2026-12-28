@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { buttonGroupVariants } from "@svelte/components/ui/button-group/helper";
-	import type { ButtonGroupOrientation } from "@svelte/components/ui/button-group/helper";
-	import { cn } from "@svelte/utils.js";
-	import type { WithElementRef } from "@svelte/utils.js";
+	import { buttonGroupVariants } from "@svelte/components/ui/button-group/helper.ts";
+	import type { ButtonGroupOrientation } from "@svelte/components/ui/button-group/helper.ts";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithElementRef } from "@svelte/utils.ts";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

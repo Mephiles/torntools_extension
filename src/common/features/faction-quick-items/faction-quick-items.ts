@@ -1,16 +1,16 @@
 import "./faction-quick-items.css";
-import { isInternalFaction } from "@common/pages/factions-page";
-import type { TornInternalArmouryTabContent } from "@common/pages/factions-page";
-import type { TornInternalUseItem } from "@common/pages/item-page";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { findContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, findParent, mobile, tablet } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { quick, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import type { TornInternalArmouryTabContent } from "@common/pages/factions-page.ts";
+import type { TornInternalUseItem } from "@common/pages/item-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { findContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, findParent, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { quick, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import {
 	buildResponseLinks,
 	createQuickDragHandlers,

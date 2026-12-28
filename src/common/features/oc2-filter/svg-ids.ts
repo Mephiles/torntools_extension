@@ -1,4 +1,4 @@
-import { findAllElements } from "@common/utilities/dom/find-elements";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
 
 /**
  * Torn gives every crime row's reward SVGs the same ids. Firefox resolves `url(#id)` to the first

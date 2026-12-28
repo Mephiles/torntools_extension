@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import type { RaceCarUpgrade, UserRaceCarDetails } from "tornapi-typescript";
-import type { UpgradeCatalog } from "./car-ranking";
+import type { UpgradeCatalog } from "./car-ranking.ts";
 import {
 	buildMatchesRecommendation,
 	carNameMatchesTrack,
@@ -9,8 +9,8 @@ import {
 	findRecommendedCar,
 	findTrackNamedCar,
 	getRecommendedModelCars,
-} from "./car-ranking";
-import { getRecommendation } from "./racing-recommendations";
+} from "./car-ranking.ts";
+import { getRecommendation } from "./racing-recommendations.ts";
 
 function car(partial: Partial<UserRaceCarDetails> & Pick<UserRaceCarDetails, "id">): UserRaceCarDetails {
 	return {

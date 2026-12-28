@@ -1,8 +1,8 @@
-import { logger } from "@common/utilities/logging/logger";
-import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache";
-import { api } from "@common/utilities/storage/database";
-import type { Database, DatabaseKey, DatabaseNotes } from "@common/utilities/storage/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
+import { logger } from "@common/utilities/logging/logger.ts";
+import type { CacheEntry, DatabaseCache } from "@common/utilities/storage/cache.ts";
+import { api } from "@common/utilities/storage/database.ts";
+import type { Database, DatabaseKey, DatabaseNotes } from "@common/utilities/storage/database.ts";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database.ts";
 import {
 	bumpCacheVersion,
 	CACHE_VERSION_KEY,
@@ -10,13 +10,20 @@ import {
 	getCache,
 	removeCacheEntries,
 	setCacheEntries as idbSetCacheEntries,
-} from "@common/utilities/storage/idb-cache";
-import { bumpNotesVersion, FALLBACK_NOTES_KEY, getNotes, NOTES_VERSION_KEY, removeNotes, setNotes as idbSetNotes } from "@common/utilities/storage/idb-notes";
-import { TornToolsStorage } from "@common/utilities/storage/storage";
-import { SCRIPT_TYPE } from "@common/utilities/utilities";
+} from "@common/utilities/storage/idb-cache.ts";
+import {
+	bumpNotesVersion,
+	FALLBACK_NOTES_KEY,
+	getNotes,
+	NOTES_VERSION_KEY,
+	removeNotes,
+	setNotes as idbSetNotes,
+} from "@common/utilities/storage/idb-notes.ts";
+import { TornToolsStorage } from "@common/utilities/storage/storage.ts";
+import { SCRIPT_TYPE } from "@common/utilities/utilities.ts";
 import { browser } from "wxt/browser";
-import { getRemoteLoggingState } from "@/runtime/remote-logging-state";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
+import { getRemoteLoggingState } from "@/runtime/remote-logging-state.ts";
+import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
 
 const isContentScript = SCRIPT_TYPE === "CONTENT";
 

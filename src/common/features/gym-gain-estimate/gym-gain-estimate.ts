@@ -1,13 +1,13 @@
 import { hasAPIData } from "@common/utilities/connections/api.ts";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, torndata, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, getUserBar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, torndata, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUserBar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { estimateGymGains, gymPerkMultiplier } from "./gym-gain-calculation.ts";
 import styles from "./gym-gain-estimate.module.css";
 
 const STATS = ["strength", "defense", "speed", "dexterity"] as const;

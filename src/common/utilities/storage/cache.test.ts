@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { ttCache } from "./cache";
+import { ttCache } from "./cache.ts";
 
 describe("TTCache", () => {
 	it("preserves pending changes when syncing an external cache", () => {

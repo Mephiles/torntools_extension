@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { apiStore } from "../../stores/database-store.svelte";
+	import { apiStore } from "../../stores/database-store.svelte.ts";
 	import MaintenanceActionCard from "./MaintenanceActionButton.svelte";
 
 	const hasApiKey = $derived(!!$apiStore?.torn?.key);

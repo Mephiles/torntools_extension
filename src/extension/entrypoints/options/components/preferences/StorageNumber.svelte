@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
-	import type { NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
+	import type { NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
 	import * as Field from "@svelte/components/ui/field";
 	import type { FieldOrientation } from "@svelte/components/ui/field/helper.ts";
 	import { Input } from "@svelte/components/ui/input";
-	import { apiStore, settingsStore } from "../../stores/database-store.svelte";
+	import { apiStore, settingsStore } from "../../stores/database-store.svelte.ts";
 
 	interface StorageNumberProps {
 		path: NumberPreferenceStoragePath;

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator";
+	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator.ts";
 	import CalculatorInput from "@extension/entrypoints/popup/components/calculator/CalculatorInput.svelte";
 	import ItemList from "@extension/entrypoints/popup/components/calculator/ItemList.svelte";
-	import { localdataStore } from "../../stores/database-store.svelte";
+	import { localdataStore } from "../../stores/database-store.svelte.ts";
 
 	let selectedItems = $state<CalculatorItem[]>([]);
 

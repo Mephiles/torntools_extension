@@ -1,6 +1,6 @@
-import { isCustomEvent } from "@common/utilities/dom/dom";
-import { EVENT_CHANNELS } from "@common/utilities/events";
-import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utilities/events";
+import { isCustomEvent } from "@common/utilities/dom/dom.ts";
+import { EVENT_CHANNELS } from "@common/utilities/events.ts";
+import type { CustomEventListener, EventHandler, EventPayloads } from "@common/utilities/events.ts";
 import { logger } from "@common/utilities/logging/logger.ts";
 
 const CUSTOM_LISTENERS: { [K in keyof EventPayloads]: CustomEventListener<K>[] } = (() => {

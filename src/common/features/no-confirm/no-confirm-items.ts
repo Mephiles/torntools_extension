@@ -1,7 +1,7 @@
-import { SCRIPT_INJECTOR } from "@common/utilities/context";
-import { executeScript } from "@common/utilities/dom/dom";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { SCRIPT_INJECTOR } from "@common/utilities/context.ts";
+import { executeScript } from "@common/utilities/dom/dom.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 function injectAdjustments() {
 	SCRIPT_INJECTOR.injectXHR();

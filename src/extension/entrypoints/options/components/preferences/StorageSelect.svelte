@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
-	import type { StringPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
+	import type { StringPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
 	import * as Field from "@svelte/components/ui/field";
-	import { apiStore, settingsStore } from "../../stores/database-store.svelte";
+	import { apiStore, settingsStore } from "../../stores/database-store.svelte.ts";
 	import ItemSelect from "./ItemSelect.svelte";
 
 	interface StorageSelectProps {

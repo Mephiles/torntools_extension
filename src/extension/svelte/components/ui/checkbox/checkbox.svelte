@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
-	import type { WithoutChildrenOrChild } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithoutChildrenOrChild } from "@svelte/utils.ts";
 	import { Checkbox as CheckboxPrimitive } from "bits-ui";
 	import CheckIcon from "phosphor-svelte/lib/Check";
 	import MinusIcon from "phosphor-svelte/lib/Minus";

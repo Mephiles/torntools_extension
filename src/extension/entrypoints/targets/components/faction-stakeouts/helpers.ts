@@ -1,5 +1,5 @@
-import type { FactionStakeoutEntry, StoredFactionStakeouts } from "@common/utilities/storage/default-database";
-import type { FactionStakeoutAlerts, FactionStakeoutRow } from "./columns";
+import type { FactionStakeoutEntry, StoredFactionStakeouts } from "@common/utilities/storage/default-database.ts";
+import type { FactionStakeoutAlerts, FactionStakeoutRow } from "./columns.ts";
 
 export function getFactionStakeoutRows(source: StoredFactionStakeouts | undefined): FactionStakeoutRow[] {
 	return [...(source?.list ?? [])].sort((a, b) => a.order - b.order).map(getFactionStakeoutRow);

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Label } from "@svelte/components/ui/label/index.js";
-	import { cn } from "@svelte/utils.js";
+	import { Label } from "@svelte/components/ui/label/index.ts";
+	import { cn } from "@svelte/utils.ts";
 	import type { ComponentProps } from "svelte";
 
 	let { ref = $bindable(null), class: className, children, ...restProps }: ComponentProps<typeof Label> = $props();

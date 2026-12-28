@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { captureHash, getListFromHref, isOwnHash } from "./list-hash";
+import { captureHash, getListFromHref, isOwnHash } from "./list-hash.ts";
 
 describe("getListFromHref", () => {
 	const origin = "https://www.torn.com";

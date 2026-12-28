@@ -1,12 +1,12 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber } from "@common/utilities/formatting";
-import { PHX } from "@common/utilities/icons/phosphor-icons";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isOwnProfile } from "@common/utilities/torn";
-import { isIntNumber } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { PHX } from "@common/utilities/icons/phosphor-icons.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isOwnProfile } from "@common/utilities/torn.ts";
+import { isIntNumber } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./disable-ally-attacks.module.css";
 
 async function startObserver() {

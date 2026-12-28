@@ -1,6 +1,6 @@
-import { settings } from "@common/utilities/storage/database";
-import { isAbroad } from "@common/utilities/torn";
-import { DisabledUntilNoticeFeature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { isAbroad } from "@common/utilities/torn.ts";
+import { DisabledUntilNoticeFeature } from "@features/feature.ts";
 
 export default class NoConfirmAbroadBuyFeature extends DisabledUntilNoticeFeature {
 	constructor() {

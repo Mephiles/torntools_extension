@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Input } from "@svelte/components/ui/input/index.js";
-	import { cn } from "@svelte/utils.js";
+	import { Input } from "@svelte/components/ui/input/index.ts";
+	import { cn } from "@svelte/utils.ts";
 	import type { ComponentProps } from "svelte";
 
 	let { ref = $bindable(null), value = $bindable(), class: className, ...props }: ComponentProps<typeof Input> = $props();

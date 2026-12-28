@@ -1,13 +1,13 @@
-import { ttStorage } from "@common/utilities/context";
-import { checkboxSection, createFilter, defaultFactionsItems, presetSection, sliderSection } from "@common/utilities/dom/filters";
-import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { extractFactionsFromPage, getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { checkboxSection, createFilter, defaultFactionsItems, presetSection, sliderSection } from "@common/utilities/dom/filters.ts";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { extractFactionsFromPage, getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 

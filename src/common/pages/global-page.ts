@@ -1,8 +1,8 @@
-import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utilities/context";
-import { checkDevice, elementBuilder, getSearchParameters, isElement, isHTMLElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
+import { FEATURE_MANAGER, SCRIPT_INJECTOR } from "@common/utilities/context.ts";
+import { checkDevice, elementBuilder, getSearchParameters, isElement, isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
 import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
-import { requireChatsLoaded, requireCondition, requireContent } from "@common/utilities/dom/requires";
+import { requireChatsLoaded, requireCondition, requireContent } from "@common/utilities/dom/requires.ts";
 import {
 	SELECTOR_CHAT_ROOT,
 	SELECTOR_CHAT_V3__BOX,
@@ -10,14 +10,14 @@ import {
 	SELECTOR_CHAT_V3__MESSAGE,
 	SELECTOR_CHAT_V3__MESSAGE_CONTENT,
 	SELECTOR_CHAT_V3__VARIOUS_ROOT,
-} from "@common/utilities/dom/selectors/chat-selectors";
-import { updateTimers } from "@common/utilities/dom/timers";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+} from "@common/utilities/dom/selectors/chat-selectors.ts";
+import { updateTimers } from "@common/utilities/dom/timers.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 import { saveFactionMapping } from "@common/utilities/information/faction-mapping-information.ts";
-import { logger } from "@common/utilities/logging/logger";
-import { loadDatabase, settings, storageListeners } from "@common/utilities/storage/database";
-import { getPage } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { loadDatabase, settings, storageListeners } from "@common/utilities/storage/database.ts";
+import { getPage } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
 
 export function handleDeviceSizeClasses() {
 	checkDevice().then(({ mobile, tablet }) => {

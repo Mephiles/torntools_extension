@@ -1,17 +1,17 @@
-import { isInternalFaction, readFactionDetails } from "@common/pages/factions-page";
+import { isInternalFaction, readFactionDetails } from "@common/pages/factions-page.ts";
 import "./show-faction-spy.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { TornstatsFactionSpyResponse, YATASpyResponse } from "@common/utilities/connections/api.types";
-import { elementBuilder, mobile } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber, formatTime } from "@common/utilities/formatting";
-import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import type { TornstatsFactionSpyResponse, YATASpyResponse } from "@common/utilities/connections/api.types.ts";
+import { elementBuilder, mobile } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber, formatTime } from "@common/utilities/formatting.ts";
+import { executePriorityServices, PriorityService } from "@common/utilities/priority-services.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 interface FactionSpyData {
 	strength: number;

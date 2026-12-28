@@ -1,9 +1,9 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import ShopProfitsFeature from "@features/shop-profits/shop-profits";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import ShopProfitsFeature from "@features/shop-profits/shop-profits.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

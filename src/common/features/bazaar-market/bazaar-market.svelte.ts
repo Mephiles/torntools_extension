@@ -1,9 +1,9 @@
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { getHashParameters } from "@common/utilities/dom/dom";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { getHashParameters } from "@common/utilities/dom/dom.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import { mount, unmount } from "svelte";
 import BazaarMarketBox from "./bazaar-market-box.svelte";
 

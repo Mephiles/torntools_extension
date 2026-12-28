@@ -1,15 +1,15 @@
 import "./bounty-filter.css";
-import { ttStorage } from "@common/utilities/context";
-import { createContainer, findContainer } from "@common/utilities/dom/containers";
-import { checkDevice, elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
-import { createStatistics } from "@common/utilities/dom/filters";
-import type { StatisticsResult } from "@common/utilities/dom/filters";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { filters, settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer, findContainer } from "@common/utilities/dom/containers.ts";
+import { checkDevice, elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox.ts";
+import { createStatistics } from "@common/utilities/dom/filters.ts";
+import type { StatisticsResult } from "@common/utilities/dom/filters.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListener() {
 	new MutationObserver(addFilter).observe(findElement(".content-wrapper"), { childList: true });

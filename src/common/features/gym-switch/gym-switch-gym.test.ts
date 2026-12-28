@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { findBetterGym } from "./gym-switch-gym";
-import type { AvailableGym } from "./gym-switch-gym";
+import { findBetterGym } from "./gym-switch-gym.ts";
+import type { AvailableGym } from "./gym-switch-gym.ts";
 
 function gym(id: number, energyCost: number, dots: Partial<Record<"strength" | "defense" | "speed" | "dexterity", number>>): AvailableGym {
 	return { id, name: `Gym ${id}`, energyCost, dots: { strength: 0, defense: 0, speed: 0, dexterity: 0, ...dots } };

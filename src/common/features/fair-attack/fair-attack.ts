@@ -1,11 +1,11 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { attackHistory, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder, getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { attackHistory, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showFF() {
 	await requireElement("div[class*='textEntries___']");

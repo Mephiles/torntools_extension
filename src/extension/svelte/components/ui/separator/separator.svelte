@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import { Separator as SeparatorPrimitive } from "bits-ui";
 
 	let { ref = $bindable(null), class: className, "data-slot": dataSlot = "separator", ...restProps }: SeparatorPrimitive.RootProps = $props();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { calculateMissingStat, calculateMugPercentages } from "./company-specials-calculations";
+import { calculateMissingStat, calculateMugPercentages } from "./company-specials-calculations.ts";
 
 describe("calculateMugPercentages", () => {
 	it("uses the base range without merits or a reduced target", () => {

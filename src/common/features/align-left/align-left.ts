@@ -1,5 +1,5 @@
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 import "./align-left.css";
 
 export default class AlignLeftFeature extends Feature {

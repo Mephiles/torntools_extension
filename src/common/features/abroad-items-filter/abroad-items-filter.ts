@@ -1,15 +1,15 @@
-import { markTravelTableColumns } from "@common/pages/travel-abroad-page";
-import { FEATURE_MANAGER, RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context";
-import { checkboxesSection, checkboxSection, createFilter, selectorExemption } from "@common/utilities/dom/filters";
-import type { FilterController } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, TAX_RATES } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import TravelItemProfitsFeature from "@features/travel-item-profits/travel-item-profits";
+import { markTravelTableColumns } from "@common/pages/travel-abroad-page.ts";
+import { FEATURE_MANAGER, RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context.ts";
+import { checkboxesSection, checkboxSection, createFilter, selectorExemption } from "@common/utilities/dom/filters.ts";
+import type { FilterController } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad, TAX_RATES } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import TravelItemProfitsFeature from "@features/travel-item-profits/travel-item-profits.ts";
 import travelItemProfitsStyles from "@features/travel-item-profits/travel-item-profits.module.css";
 
 const SALES_TAX = TAX_RATES.salesTaxPercentage;

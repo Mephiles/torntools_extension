@@ -1,7 +1,7 @@
-import { requireElementOptionally } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.AUCTION_SWITCH_TYPE, movePagination);

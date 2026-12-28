@@ -1,18 +1,18 @@
 import "./achievements.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { createContainer, removeContainer } from "@common/utilities/dom/containers";
-import { checkDevice, elementBuilder, mobile, tablet } from "@common/utilities/dom/dom";
-import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
-import { countTimers } from "@common/utilities/dom/timers";
-import { formatNumber, formatTime } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings, torndata, userdata } from "@common/utilities/storage/database";
-import { getPage, isPageWithSidebar } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { ACHIEVEMENTS } from "@features/achievements/achievement-list";
-import type { Achievement } from "@features/achievements/achievement-list";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
+import { checkDevice, elementBuilder, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireElement, requireSidebar } from "@common/utilities/dom/requires.ts";
+import { countTimers } from "@common/utilities/dom/timers.ts";
+import { formatNumber, formatTime } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings, torndata, userdata } from "@common/utilities/storage/database.ts";
+import { getPage, isPageWithSidebar } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { ACHIEVEMENTS } from "@features/achievements/achievement-list.ts";
+import type { Achievement } from "@features/achievements/achievement-list.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 interface EnrichedGoal {
 	score: number;

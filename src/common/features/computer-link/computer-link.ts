@@ -1,11 +1,11 @@
 import "./computer-link.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { checkDevice, elementBuilder, mobile } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireContent } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { createTTTopLinks, isAbroad, isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { checkDevice, elementBuilder, mobile } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireContent } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { createTTTopLinks, isAbroad, isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showComputer() {
 	await requireContent();

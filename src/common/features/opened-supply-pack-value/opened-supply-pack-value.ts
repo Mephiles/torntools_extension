@@ -1,15 +1,15 @@
 import "./opened-supply-pack-value.css";
-import { isUseItem } from "@common/pages/item-page";
-import type { TornInternalUseItemSuccess } from "@common/pages/item-page";
-import { FEATURE_MANAGER, ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { sleep, TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { isUseItem } from "@common/pages/item-page.ts";
+import type { TornInternalUseItemSuccess } from "@common/pages/item-page.ts";
+import { FEATURE_MANAGER, ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { sleep, TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 const SUPPLY_PACK_ITEMS = [
 	364, 365, 370, 588, 815, 817, 818, 1035, 1057, 1078, 1079, 1080, 1081, 1082, 1083, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1120, 1121, 1122, 1293,

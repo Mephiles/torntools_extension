@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { DatabaseKey } from "@common/utilities/storage/database";
-	import { TORNTOOLS_STORAGE_RECOVERY_DOC } from "@common/utilities/torn";
+	import type { DatabaseKey } from "@common/utilities/storage/database.ts";
+	import { TORNTOOLS_STORAGE_RECOVERY_DOC } from "@common/utilities/torn.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { Spinner } from "@svelte/components/ui/spinner";
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
-	import { checkStorage, discardStorageKey, getStorageLabel, reportStorageRecoveryFailure, resetStorage } from "./storage-recovery";
-	import type { StorageRecoveryState } from "./storage-recovery";
+	import { checkStorage, discardStorageKey, getStorageLabel, reportStorageRecoveryFailure, resetStorage } from "./storage-recovery.ts";
+	import type { StorageRecoveryState } from "./storage-recovery.ts";
 
 	type PendingAction = { kind: "discard"; key: DatabaseKey } | { kind: "reset" };
 

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { capitalizeText } from "@common/utilities/formatting";
-	import { CASINO_GAMES } from "@common/utilities/torn";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { capitalizeText } from "@common/utilities/formatting.ts";
+	import { CASINO_GAMES } from "@common/utilities/torn.ts";
 	import * as Field from "@svelte/components/ui/field";
 	import { Switch } from "@svelte/components/ui/switch";
 	import ArrowSquareOutIcon from "phosphor-svelte/lib/ArrowSquareOutIcon";
-	import { settingsStore, stockdataStore } from "../../../stores/database-store.svelte";
+	import { settingsStore, stockdataStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";

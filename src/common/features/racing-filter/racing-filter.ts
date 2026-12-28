@@ -1,13 +1,13 @@
-import { ttStorage } from "@common/utilities/context";
-import { getSearchParameters, isTextNode } from "@common/utilities/dom/dom";
-import { checkboxesSection, createFilter, multiSelectSection, sliderSection, textSection } from "@common/utilities/dom/filters";
-import type { FilterController, SliderRange } from "@common/utilities/dom/filters";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { getSearchParameters, isTextNode } from "@common/utilities/dom/dom.ts";
+import { checkboxesSection, createFilter, multiSelectSection, sliderSection, textSection } from "@common/utilities/dom/filters.ts";
+import type { FilterController, SliderRange } from "@common/utilities/dom/filters.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 

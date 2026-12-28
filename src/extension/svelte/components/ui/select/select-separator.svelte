@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Separator } from "@svelte/components/ui/separator/index.js";
-	import { cn } from "@svelte/utils.js";
+	import { Separator } from "@svelte/components/ui/separator/index.ts";
+	import { cn } from "@svelte/utils.ts";
 	import type { Separator as SeparatorPrimitive } from "bits-ui";
 
 	let { ref = $bindable(null), class: className, ...restProps }: SeparatorPrimitive.RootProps = $props();

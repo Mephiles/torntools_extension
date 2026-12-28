@@ -1,5 +1,5 @@
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { settings } from "@common/utilities/storage/database";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { settings } from "@common/utilities/storage/database.ts";
 
 export class CSVExport {
 	private readonly title: string;

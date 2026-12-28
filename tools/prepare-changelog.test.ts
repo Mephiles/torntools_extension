@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { prepareChangelog } from "./prepare-changelog";
+import { prepareChangelog } from "./prepare-changelog.ts";
 
 describe("prepareChangelog", () => {
 	it("closes off the beta entry and prepends an entry for the next version", () => {

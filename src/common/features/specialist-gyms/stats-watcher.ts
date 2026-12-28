@@ -1,8 +1,8 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { observeChain } from "@common/utilities/dom/requires";
-import { toRecord } from "@common/utilities/utilities";
-import { battleStats } from "./models/battle-stat";
-import type { BattleStat } from "./models/battle-stat";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { observeChain } from "@common/utilities/dom/requires.ts";
+import { toRecord } from "@common/utilities/utilities.ts";
+import { battleStats } from "./models/battle-stat.ts";
+import type { BattleStat } from "./models/battle-stat.ts";
 
 export function createStatsWatcher() {
 	type ChangeCallback = (statsExist: boolean) => void;

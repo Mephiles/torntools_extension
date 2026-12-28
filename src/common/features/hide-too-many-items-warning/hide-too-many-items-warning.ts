@@ -1,7 +1,7 @@
-import { isHTMLElement } from "@common/utilities/dom/dom";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function hideMessage() {
 	const tooManyItemsWarning = document.evaluate(

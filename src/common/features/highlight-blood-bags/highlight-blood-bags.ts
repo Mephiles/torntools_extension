@@ -1,15 +1,15 @@
 import "./highlight-blood-bags.css";
 import { ALLOWED_BLOOD } from "@common/constants/torn/items.ts";
-import { isInternalFaction } from "@common/pages/factions-page";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireContent, requireElement, requireItemsLoaded } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getBloodType, getPage, getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireContent, requireElement, requireItemsLoaded } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getBloodType, getPage, getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 const page = getPage();
 

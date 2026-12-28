@@ -1,11 +1,11 @@
-import { CUSTOM_API_ERROR, fetchData } from "@common/utilities/connections/api-fetcher";
-import type { TornstatsSpy, YATASpyResponse } from "@common/utilities/connections/api.types";
-import { formatTime } from "@common/utilities/formatting";
-import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
-import type { ServiceError } from "@common/utilities/priority-services";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { CUSTOM_API_ERROR, fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import type { TornstatsSpy, YATASpyResponse } from "@common/utilities/connections/api.types.ts";
+import { formatTime } from "@common/utilities/formatting.ts";
+import { executePriorityServices, PriorityService } from "@common/utilities/priority-services.ts";
+import type { ServiceError } from "@common/utilities/priority-services.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 
 export interface SpyResult {
 	defense: number;

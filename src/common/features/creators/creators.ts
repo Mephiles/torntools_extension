@@ -1,11 +1,11 @@
 import "./creators.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { torntools } from "@common/utilities/icons/torntools";
-import { CORE_TEAM } from "@common/utilities/team";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { torntools } from "@common/utilities/icons/torntools.ts";
+import { CORE_TEAM } from "@common/utilities/team.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showCreators() {
 	const id = parseInt(

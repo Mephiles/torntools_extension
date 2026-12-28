@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { BooleanPreferenceStoragePath, NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
+	import type { BooleanPreferenceStoragePath, NumberPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
 	import { buttonVariants } from "@svelte/components/ui/button";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { Input } from "@svelte/components/ui/input";
 	import { Switch } from "@svelte/components/ui/switch";
 	import GearSixIcon from "phosphor-svelte/lib/GearSixIcon";
-	import { apiStore, settingsStore } from "@/entrypoints/options/stores/database-store.svelte";
+	import { apiStore, settingsStore } from "@/entrypoints/options/stores/database-store.svelte.ts";
 
 	interface ServiceDef {
 		name: string;

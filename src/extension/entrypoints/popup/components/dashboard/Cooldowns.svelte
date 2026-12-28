@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { formatTime } from "@common/utilities/formatting";
-	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database";
-	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte";
-	import { cn } from "@svelte/utils";
+	import { formatTime } from "@common/utilities/formatting.ts";
+	import type { DatabaseSettings, DatabaseUserdata } from "@common/utilities/storage/database.ts";
+	import { settingsStore, userdataStore } from "@extension/entrypoints/popup/stores/database-store.svelte.ts";
+	import { cn } from "@svelte/utils.ts";
 
 	interface Cooldown {
 		id: string;

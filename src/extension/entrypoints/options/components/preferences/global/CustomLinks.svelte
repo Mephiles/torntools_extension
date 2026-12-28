@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { ALL_AREAS, CUSTOM_LINKS_PRESET } from "@common/utilities/torn";
-	import type { SavedCustomLink } from "@features/custom-links/custom-links";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { ALL_AREAS, CUSTOM_LINKS_PRESET } from "@common/utilities/torn.ts";
+	import type { SavedCustomLink } from "@features/custom-links/custom-links.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import { Label } from "@svelte/components/ui/label";
@@ -10,7 +10,7 @@
 	import ArrowUpIcon from "phosphor-svelte/lib/ArrowUpIcon";
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon";
 	import TrashIcon from "phosphor-svelte/lib/TrashIcon";
-	import { settingsStore } from "../../../stores/database-store.svelte";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
 	import ItemSelect from "../ItemSelect.svelte";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 

@@ -1,5 +1,5 @@
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
 import styles from "./profile-page.module.css";
 
 function buildProfileTitleBar() {

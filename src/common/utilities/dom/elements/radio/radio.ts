@@ -1,5 +1,5 @@
 import "./radio.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
 
 interface RadioOptions {
 	description: string | Node;

@@ -1,17 +1,17 @@
 import "./npc-loot-times.css";
-import { ttStorage } from "@common/utilities/context";
-import { createContainer } from "@common/utilities/dom/containers";
-import { checkDevice, elementBuilder, findParent, isElement } from "@common/utilities/dom/dom";
-import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { countdownTimers } from "@common/utilities/dom/timers";
-import { dropDecimals, formatTime } from "@common/utilities/formatting";
-import type { FormatTimeOptions } from "@common/utilities/formatting";
-import { PHFillBell, PHFillBellSlash } from "@common/utilities/icons/phosphor-icons";
-import { npcs, settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer } from "@common/utilities/dom/containers.ts";
+import { checkDevice, elementBuilder, findParent, isElement } from "@common/utilities/dom/dom.ts";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { countdownTimers } from "@common/utilities/dom/timers.ts";
+import { dropDecimals, formatTime } from "@common/utilities/formatting.ts";
+import type { FormatTimeOptions } from "@common/utilities/formatting.ts";
+import { PHFillBell, PHFillBellSlash } from "@common/utilities/icons/phosphor-icons.ts";
+import { npcs, settings } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showNPCs() {
 	await requireSidebar();

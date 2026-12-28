@@ -1,12 +1,12 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { LootRangersLoot, TornstatsLoot, YATALoot } from "@common/utilities/connections/api.types";
-import { ttStorage } from "@common/utilities/context";
-import { formatNumber, formatTime } from "@common/utilities/formatting";
-import { notifications, npcs, settings } from "@common/utilities/storage/database";
-import type { StoredNpc, StoredNpcs } from "@common/utilities/storage/default-database";
-import { TO_MILLIS } from "@common/utilities/utilities";
-import { dispatchNotification, newNotification } from "../notifications";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import type { LootRangersLoot, TornstatsLoot, YATALoot } from "@common/utilities/connections/api.types.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { formatNumber, formatTime } from "@common/utilities/formatting.ts";
+import { notifications, npcs, settings } from "@common/utilities/storage/database.ts";
+import type { StoredNpc, StoredNpcs } from "@common/utilities/storage/default-database.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
+import { dispatchNotification, newNotification } from "../notifications.ts";
 
 let npcUpdater: number | undefined;
 

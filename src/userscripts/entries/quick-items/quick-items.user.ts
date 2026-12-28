@@ -1,8 +1,8 @@
 import { createOverlay } from "@common/pages/global-page.ts";
 import { setupItemPage } from "@common/pages/item-page.ts";
-import { FEATURE_MANAGER } from "@common/utilities/context";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
 import QuickItemsFeature from "@features/quick-items/quick-items.ts";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";

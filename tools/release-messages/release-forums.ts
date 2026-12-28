@@ -2,7 +2,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import process from "node:process";
-import type { ChangelogEntry } from "@/utils/changelog";
+import type { ChangelogEntry } from "@/utils/changelog.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const CHANGELOG_PATH = resolve(ROOT, "src/extension/assets/changelog.json");

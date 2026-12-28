@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { fieldVariants } from "@svelte/components/ui/field/helper.ts";
 	import type { FieldOrientation } from "@svelte/components/ui/field/helper.ts";
-	import { cn } from "@svelte/utils.js";
-	import type { WithElementRef } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithElementRef } from "@svelte/utils.ts";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

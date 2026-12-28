@@ -1,12 +1,12 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { dropDecimals } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { loadDatabase, notifications, settings, stakeouts } from "@common/utilities/storage/database";
-import { getHospitalizationReason } from "@common/utilities/torn";
-import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { dropDecimals } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { loadDatabase, notifications, settings, stakeouts } from "@common/utilities/storage/database.ts";
+import { getHospitalizationReason } from "@common/utilities/torn.ts";
+import { hasTimePassed, TO_MILLIS } from "@common/utilities/utilities.ts";
 import type { UserProfileResponse } from "tornapi-typescript";
-import { dispatchNotification, newNotification } from "../notifications";
+import { dispatchNotification, newNotification } from "../notifications.ts";
 
 const UPDATE_JITTER = 1_000;
 

@@ -1,6 +1,6 @@
 import Root from "./button.svelte";
-import { buttonVariants } from "./helper";
-import type { ButtonProps, ButtonSize, ButtonVariant } from "./helper";
+import { buttonVariants } from "./helper.ts";
+import type { ButtonProps, ButtonSize, ButtonVariant } from "./helper.ts";
 
 export {
 	Root,

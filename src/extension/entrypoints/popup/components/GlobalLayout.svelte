@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { exposeDebugObjects } from "@common/utilities/pages-debug";
-	import { Button } from "@svelte/components/ui/button/index";
+	import { exposeDebugObjects } from "@common/utilities/pages-debug.ts";
+	import { Button } from "@svelte/components/ui/button/index.ts";
 	import { Toaster } from "@svelte/components/ui/sonner";
 	import * as Tooltip from "@svelte/components/ui/tooltip";
 	import { ModeWatcher, setMode } from "mode-watcher";
@@ -8,10 +8,10 @@
 	import { link, router } from "svelte-spa-router";
 	import active from "svelte-spa-router/active";
 	import { browser } from "wxt/browser";
-	import { registerExtensionContext } from "@/runtime/extension-context";
+	import { registerExtensionContext } from "@/runtime/extension-context.ts";
 	import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
-	import { apiStore, settingsStore } from "../stores/database-store.svelte";
-	import { getEnabledPopupTabs } from "../tabs";
+	import { apiStore, settingsStore } from "../stores/database-store.svelte.ts";
+	import { getEnabledPopupTabs } from "../tabs.ts";
 
 	const { children }: { children: Snippet } = $props();
 

@@ -1,6 +1,6 @@
 import "./checkbox.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { getUUID } from "@common/utilities/utilities";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { getUUID } from "@common/utilities/utilities.ts";
 
 interface CheckboxOptions {
 	description: string | Node;

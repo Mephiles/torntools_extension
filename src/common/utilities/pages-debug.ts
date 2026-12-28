@@ -1,9 +1,9 @@
-import { ttStorage } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { ttCache } from "@common/utilities/storage/cache";
-import type { Database } from "@common/utilities/storage/database";
-import { getStorageValues } from "@common/utilities/storage/storage";
-import type { BackgroundService } from "@extension/services/BackgroundService";
+import { ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import type { Database } from "@common/utilities/storage/database.ts";
+import { getStorageValues } from "@common/utilities/storage/storage.ts";
+import type { BackgroundService } from "@extension/services/BackgroundService.ts";
 import type { ProxyService } from "@webext-core/proxy-service";
 
 type BGService = BackgroundService | ProxyService<BackgroundService>;

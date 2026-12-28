@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatDate, formatTime } from "@common/utilities/formatting";
-	import type { TTFullNotification } from "@common/utilities/storage/default-database";
-	import { isToday } from "@common/utilities/utilities";
+	import { formatDate, formatTime } from "@common/utilities/formatting.ts";
+	import type { TTFullNotification } from "@common/utilities/storage/default-database.ts";
+	import { isToday } from "@common/utilities/utilities.ts";
 	import { Card, CardContent } from "@svelte/components/ui/card";
 
 	const { notification }: { notification: TTFullNotification } = $props();

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { stakeoutsStore } from "@extension/entrypoints/targets/stores/database-store.svelte";
-	import { columns } from "./columns";
-	import type { BooleanAlertKey, NumberAlertKey, StakeoutRow } from "./columns";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { stakeoutsStore } from "@extension/entrypoints/targets/stores/database-store.svelte.ts";
+	import { columns } from "./columns.ts";
+	import type { BooleanAlertKey, NumberAlertKey, StakeoutRow } from "./columns.ts";
 	import DataTable from "./data-table.svelte";
-	import { getStakeoutRows, getStoredStakeouts } from "./helpers";
+	import { getStakeoutRows, getStoredStakeouts } from "./helpers.ts";
 
 	const rows = $derived(getStakeoutRows($stakeoutsStore));
 

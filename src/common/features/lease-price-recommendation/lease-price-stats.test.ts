@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { RentalListingLike } from "./lease-price-stats";
+import type { RentalListingLike } from "./lease-price-stats.ts";
 import {
 	computeDailyRateStats,
 	computeLeasePriceStats,
@@ -9,7 +9,7 @@ import {
 	filterByRentalPeriod,
 	median,
 	recommendedFromCosts,
-} from "./lease-price-stats";
+} from "./lease-price-stats.ts";
 
 function listing(partial: Partial<RentalListingLike> & Pick<RentalListingLike, "cost" | "rental_period">): RentalListingLike {
 	return {

@@ -1,21 +1,21 @@
-import { hasAPIData } from "@common/utilities/connections/api";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
 import "./travel-table.css";
-import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
-import { createContainer, findContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, mobile, resortTable, sortTable } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber, dropDecimals, formatNumber, formatTime } from "@common/utilities/formatting";
-import { PHFillAirplane, PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons";
-import { logger } from "@common/utilities/logging/logger";
-import { filters, settings, userdata } from "@common/utilities/storage/database";
-import { createTTTopLinks, getPage, isAbroad, isCaptcha, isFlying, TAX_RATES } from "@common/utilities/torn";
-import type { TravelCountry, TravelType } from "@common/utilities/torn";
-import { toCorrectType } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
-import { fetchTravelData } from "@features/travel-table/travel-data-fetcher";
-import type { TravelData } from "@features/travel-table/travel-data-fetcher";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context.ts";
+import { createContainer, findContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, mobile, resortTable, sortTable } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber, dropDecimals, formatNumber, formatTime } from "@common/utilities/formatting.ts";
+import { PHFillAirplane, PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { filters, settings, userdata } from "@common/utilities/storage/database.ts";
+import { createTTTopLinks, getPage, isAbroad, isCaptcha, isFlying, TAX_RATES } from "@common/utilities/torn.ts";
+import type { TravelCountry, TravelType } from "@common/utilities/torn.ts";
+import { toCorrectType } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
+import { fetchTravelData } from "@features/travel-table/travel-data-fetcher.ts";
+import type { TravelData } from "@features/travel-table/travel-data-fetcher.ts";
 import type { TornItemTypeEnum, TornItemWeaponTypeEnum } from "tornapi-typescript";
 
 interface CountryInformation {

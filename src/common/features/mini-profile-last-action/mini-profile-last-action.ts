@@ -1,9 +1,9 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatTime } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatTime } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseMiniProfile() {
 	addFetchListener(async (event) => {

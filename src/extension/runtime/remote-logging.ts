@@ -1,15 +1,15 @@
-import { getDeviceInfo } from "@common/utilities/compatibility/device";
-import { RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context";
-import { setLogSink } from "@common/utilities/logging/logger";
-import type { LogSinkEvent } from "@common/utilities/logging/logger";
-import { REMOTE_LOGGING_DSN, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging";
-import { mapStackInLogEntry, sanitizePageUrl, serializeLogEntry } from "@common/utilities/logging/remote-logging-entry";
-import type { SerializedLogEntry } from "@common/utilities/logging/remote-logging-entry";
-import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "@common/utilities/logging/remote-logging-transport";
-import type { FrameContextProvider, RemoteLogEnvironment } from "@common/utilities/logging/remote-logging-transport";
-import { api } from "@common/utilities/storage/database";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
-import { getRemoteLoggingState } from "./remote-logging-state";
+import { getDeviceInfo } from "@common/utilities/compatibility/device.ts";
+import { RUNTIME_INFORMATION, ttStorage } from "@common/utilities/context.ts";
+import { setLogSink } from "@common/utilities/logging/logger.ts";
+import type { LogSinkEvent } from "@common/utilities/logging/logger.ts";
+import { mapStackInLogEntry, sanitizePageUrl, serializeLogEntry } from "@common/utilities/logging/remote-logging-entry.ts";
+import type { SerializedLogEntry } from "@common/utilities/logging/remote-logging-entry.ts";
+import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "@common/utilities/logging/remote-logging-transport.ts";
+import type { FrameContextProvider, RemoteLogEnvironment } from "@common/utilities/logging/remote-logging-transport.ts";
+import { REMOTE_LOGGING_DSN, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging.ts";
+import { api } from "@common/utilities/storage/database.ts";
+import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
+import { getRemoteLoggingState } from "./remote-logging-state.ts";
 
 const MAX_QUEUE_SIZE = 20;
 const MAX_BATCH_SIZE = 10;

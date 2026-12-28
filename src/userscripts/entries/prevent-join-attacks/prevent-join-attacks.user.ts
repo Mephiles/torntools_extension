@@ -1,14 +1,14 @@
 import { setupAttackLoaderPage } from "@common/pages/attack-loader-page.ts";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import { setFactiondata } from "@common/utilities/storage/database";
-import type { DatabaseFactiondata } from "@common/utilities/storage/database";
-import PreventJoinAttacksFeature from "@features/prevent-join-attacks/prevent-join-attacks";
-import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { apiSelections } from "@userscripts/runtime/script-api-selections";
-import { requiresAPIKey } from "@userscripts/runtime/script-fetch";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import { setFactiondata } from "@common/utilities/storage/database.ts";
+import type { DatabaseFactiondata } from "@common/utilities/storage/database.ts";
+import PreventJoinAttacksFeature from "@features/prevent-join-attacks/prevent-join-attacks.ts";
+import { registerFetchInjector } from "@userscripts/runtime/context/injectors/fetch.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { apiSelections } from "@userscripts/runtime/script-api-selections.ts";
+import { requiresAPIKey } from "@userscripts/runtime/script-fetch.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

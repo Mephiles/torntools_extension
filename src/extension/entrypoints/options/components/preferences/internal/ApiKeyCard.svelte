@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
+	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Field from "@svelte/components/ui/field";
 	import { Input } from "@svelte/components/ui/input";
 	import { toast } from "svelte-sonner";
-	import { apiStore } from "../../../stores/database-store.svelte";
+	import { apiStore } from "../../../stores/database-store.svelte.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 
 	let apiKey = $state($apiStore.torn.key ?? "");

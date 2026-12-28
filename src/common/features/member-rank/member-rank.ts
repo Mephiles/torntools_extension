@@ -1,11 +1,11 @@
 import "./member-rank.css";
-import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages/factions-page.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 function addListener() {
 	if (isInternalFaction) {

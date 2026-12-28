@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { replace, router } from "svelte-spa-router";
-	import { getPreferenceSections, resolvePreferenceRoute } from "./preferences";
+	import { getPreferenceSections, resolvePreferenceRoute } from "./preferences.ts";
 	import PreferencesContent from "./PreferencesContent.svelte";
 	import PreferencesNavigation from "./PreferencesNavigation.svelte";
 	import PreferencesSectionNavigation from "./PreferencesSectionNavigation.svelte";

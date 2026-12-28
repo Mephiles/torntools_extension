@@ -1,11 +1,11 @@
 import "./age-to-words.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { applyPlural, convertToNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { calculateDatePeriod, TO_MILLIS } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { applyPlural, convertToNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { calculateDatePeriod, TO_MILLIS } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addWords() {
 	const boxValue = await requireElement(".box-info.age .box-value");

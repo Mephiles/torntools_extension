@@ -1,10 +1,10 @@
-import { ttStorage } from "@common/utilities/context";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireChatsLoaded, requireElement } from "@common/utilities/dom/requires";
-import { SELECTOR_CHAT_ROOT, SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { localdata, settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireChatsLoaded, requireElement } from "@common/utilities/dom/requires.ts";
+import { SELECTOR_CHAT_ROOT, SELECTOR_CHAT_V3__BOX, SELECTOR_CHAT_V3__VARIOUS_ROOT } from "@common/utilities/dom/selectors/chat-selectors.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { localdata, settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./resizable-chat.module.css";
 
 const MIN_HEIGHT = 26;

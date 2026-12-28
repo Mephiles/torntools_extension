@@ -1,15 +1,15 @@
 import "./missing-sets.css";
 import { SETS } from "@common/constants/torn/items.ts";
 import type { SetItem } from "@common/constants/torn/items.ts";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder, mobile } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder, mobile } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseFlowers() {
 	addCustomListener(EVENT_CHANNELS.ITEM_SWITCH_TAB, async ({ tab }) => {

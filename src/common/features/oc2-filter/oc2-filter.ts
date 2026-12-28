@@ -1,15 +1,15 @@
-import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page";
-import { hasOC1Data } from "@common/utilities/connections/api";
-import { ttStorage } from "@common/utilities/context";
-import { checkboxesSection, createFilter } from "@common/utilities/dom/filters";
-import type { FilterController } from "@common/utilities/dom/filters";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
-import { uniquifyRowSvgIds } from "./svg-ids";
+import { getFactionSubpage, isInternalFaction } from "@common/pages/factions-page.ts";
+import { hasOC1Data } from "@common/utilities/connections/api.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { checkboxesSection, createFilter } from "@common/utilities/dom/filters.ts";
+import type { FilterController } from "@common/utilities/dom/filters.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
+import { uniquifyRowSvgIds } from "./svg-ids.ts";
 
 let filter: FilterController | undefined;
 let uniqueSvgIdPrefix = 0;

@@ -1,12 +1,12 @@
-import { ttStorage } from "@common/utilities/context";
-import { createContainer, removeContainer } from "@common/utilities/dom/containers";
-import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox";
-import type { CheckboxObject } from "@common/utilities/dom/elements/checkbox/checkbox";
-import { requireElementOptionally } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
+import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox.ts";
+import type { CheckboxObject } from "@common/utilities/dom/elements/checkbox/checkbox.ts";
+import { requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./hide-crime-flavour-text.module.css";
 
 const CONTAINER_ID = "tt-crime-flavour-text";

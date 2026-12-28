@@ -1,12 +1,12 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import { logger } from "@common/utilities/logging/logger";
-import CityItemsFeature from "@features/city-items/city-items";
-import { registerCityItemsMapInjector } from "@userscripts/runtime/context/injectors/city-items-map";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import CityItemsFeature from "@features/city-items/city-items.ts";
+import { registerCityItemsMapInjector } from "@userscripts/runtime/context/injectors/city-items-map.ts";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

@@ -1,13 +1,13 @@
 import { markTravelTableColumns } from "@common/pages/travel-abroad-page.ts";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber, dropDecimals } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber, dropDecimals } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./fill-max.module.css";
 
 function initialiseListeners() {

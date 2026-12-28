@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { HealthStatus } from "./data-health";
+	import type { HealthStatus } from "./data-health.ts";
 
 	let {
 		label,

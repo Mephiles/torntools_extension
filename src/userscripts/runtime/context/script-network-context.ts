@@ -1,9 +1,9 @@
-import { FETCH_PLATFORMS } from "@common/utilities/connections/api-fetcher";
-import { setDataFetcher, setOffloadService, setStaticItemResolver } from "@common/utilities/context";
-import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context";
+import { FETCH_PLATFORMS } from "@common/utilities/connections/api-fetcher.ts";
+import { setDataFetcher, setOffloadService, setStaticItemResolver } from "@common/utilities/context.ts";
+import type { DataFetcher, FetchResponse, OffloadService } from "@common/utilities/context.ts";
 import { isTornHostname } from "@common/utilities/torn.ts";
-import { getUUID } from "@common/utilities/utilities";
-import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";
+import { getUUID } from "@common/utilities/utilities.ts";
+import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver.ts";
 
 export function registerNetworkUserscriptContext() {
 	setOffloadService(ScriptOffloadService);

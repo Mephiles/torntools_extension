@@ -1,4 +1,4 @@
-import type { RegisteredScript, SettingsManifestEntry } from "@userscripts/settings/settings-manifest";
+import type { RegisteredScript, SettingsManifestEntry } from "@userscripts/settings/settings-manifest.ts";
 
 export interface SharedSettingsEntry {
 	entry: SettingsManifestEntry;

@@ -1,20 +1,20 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { toRecord } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { toRecord } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import { mount, unmount } from "svelte";
 import BattleStatInfo from "./battle-stat-info.svelte";
-import type { BattleStat } from "./models/battle-stat";
-import { battleStats } from "./models/battle-stat";
-import type { SpecialGym } from "./models/special-gym";
+import type { BattleStat } from "./models/battle-stat.ts";
+import { battleStats } from "./models/battle-stat.ts";
+import type { SpecialGym } from "./models/special-gym.ts";
 import SpecialistGymsBox from "./specialist-gyms-box.svelte";
-import type { SpecialGymsCalcResult } from "./stats-calculations";
-import { calculateSpecialGymsData } from "./stats-calculations";
-import type { StatsWatcher } from "./stats-watcher";
-import { createStatsWatcher } from "./stats-watcher";
-import type { TrainLimitGuard } from "./train-limit";
-import { createTrainLimitGuard } from "./train-limit";
+import type { SpecialGymsCalcResult } from "./stats-calculations.ts";
+import { calculateSpecialGymsData } from "./stats-calculations.ts";
+import type { StatsWatcher } from "./stats-watcher.ts";
+import { createStatsWatcher } from "./stats-watcher.ts";
+import type { TrainLimitGuard } from "./train-limit.ts";
+import { createTrainLimitGuard } from "./train-limit.ts";
 
 function createGymContentManager(gymsDataFn: () => SpecialGymsCalcResult) {
 	const propertiesContainer = findElement('[class*="gymContent___"] > [class*="properties___"]');

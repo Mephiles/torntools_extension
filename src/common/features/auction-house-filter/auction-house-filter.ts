@@ -1,14 +1,14 @@
-import { ARMOR_SETS, ITEM_TYPES } from "@common/constants/torn/items";
-import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context";
-import { createFilter, createWeaponBonusSection, selectSection, textSection } from "@common/utilities/dom/filters";
-import type { FilterController, FilterSectionDef } from "@common/utilities/dom/filters";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { convertToNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import type { WeaponBonusFilter } from "@common/utilities/storage/default-database";
-import { Feature } from "@features/feature";
+import { ARMOR_SETS, ITEM_TYPES } from "@common/constants/torn/items.ts";
+import { ITEM_RESOLVER, ttStorage } from "@common/utilities/context.ts";
+import { createFilter, createWeaponBonusSection, selectSection, textSection } from "@common/utilities/dom/filters.ts";
+import type { FilterController, FilterSectionDef } from "@common/utilities/dom/filters.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import type { WeaponBonusFilter } from "@common/utilities/storage/default-database.ts";
+import { Feature } from "@features/feature.ts";
 
 let filter: FilterController | undefined;
 let filterItemType = "";

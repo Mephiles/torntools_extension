@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { calculateRevivePrice, REVIVE_PROVIDERS } from "@common/utilities/connections/api-external-revives";
+	import { calculateRevivePrice, REVIVE_PROVIDERS } from "@common/utilities/connections/api-external-revives.ts";
 	import { toast } from "svelte-sonner";
 	import { browser } from "wxt/browser";
 	import { cantRequestPermissionsToast } from "@/entrypoints/options/utilities/toast-helper.ts";

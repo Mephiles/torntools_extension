@@ -1,13 +1,13 @@
 import "./gym-disable-stats.css";
-import { ttStorage } from "@common/utilities/context";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { filters, settings, torndata } from "@common/utilities/storage/database";
-import { getPageStatus, getUserBar } from "@common/utilities/torn";
-import { sleep } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { filters, settings, torndata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUserBar } from "@common/utilities/torn.ts";
+import { sleep } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 const GYM_STATS = ["strength", "speed", "dexterity", "defense"] as const;
 

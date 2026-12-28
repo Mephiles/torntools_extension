@@ -1,7 +1,7 @@
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addWorth() {
 	const eventsListWrapper = await requireElement("[class*='eventsList__']");

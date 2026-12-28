@@ -1,7 +1,7 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import LandingTimeFeature from "@features/landing-time/landing-time";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import LandingTimeFeature from "@features/landing-time/landing-time.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

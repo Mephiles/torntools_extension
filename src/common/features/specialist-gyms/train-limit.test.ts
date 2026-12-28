@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getActualTrainCount } from "./train-limit";
+import { getActualTrainCount } from "./train-limit.ts";
 
 describe("getActualTrainCount", () => {
 	it("caps the requested trains by available energy", () => {

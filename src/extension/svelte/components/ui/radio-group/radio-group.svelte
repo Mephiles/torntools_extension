@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import { RadioGroup as RadioGroupPrimitive } from "bits-ui";
 
 	let { ref = $bindable(null), class: className, value = $bindable(""), ...restProps }: RadioGroupPrimitive.RootProps = $props();

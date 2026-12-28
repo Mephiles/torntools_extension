@@ -1,12 +1,12 @@
-import { isOwnCompany } from "@common/pages/company-page";
-import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber, dropDecimals } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isOwnCompany } from "@common/pages/company-page.ts";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber, dropDecimals } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, REACT_UPDATE_VERSIONS, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./company-stock-fill.module.css";
 
 function addListener() {

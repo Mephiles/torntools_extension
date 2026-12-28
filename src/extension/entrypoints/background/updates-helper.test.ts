@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { FactionV1Crimes } from "@common/utilities/connections/torn-api/api-v1.types";
-import { calculateOC } from "@extension/entrypoints/background/updates-helper";
+import type { FactionV1Crimes } from "@common/utilities/connections/torn-api/api-v1.types.ts";
+import { calculateOC } from "@extension/entrypoints/background/updates-helper.ts";
 
 describe("updates", () => {
 	describe("calculateOC", () => {

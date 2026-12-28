@@ -1,6 +1,6 @@
-import { daySuffix } from "@common/utilities/formatting";
-import { CONTRIBUTOR_COLORS, getContributor } from "@common/utilities/team";
-import { MONTHS } from "@common/utilities/utilities";
+import { daySuffix } from "@common/utilities/formatting.ts";
+import { CONTRIBUTOR_COLORS, getContributor } from "@common/utilities/team.ts";
+import { MONTHS } from "@common/utilities/utilities.ts";
 import changelog from "@/assets/changelog.json";
 
 export interface ChangelogEntry {

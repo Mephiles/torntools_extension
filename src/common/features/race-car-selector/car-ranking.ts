@@ -1,5 +1,5 @@
-import type { GearboxRatio, RaceRecommendation, RaceSurface } from "@features/race-car-selector/racing-recommendations";
-import { getRecommendation } from "@features/race-car-selector/racing-recommendations";
+import type { GearboxRatio, RaceRecommendation, RaceSurface } from "@features/race-car-selector/racing-recommendations.ts";
+import { getRecommendation } from "@features/race-car-selector/racing-recommendations.ts";
 import type { RaceCarUpgrade, UserRaceCarDetails } from "tornapi-typescript";
 
 export type UpgradeCatalog = Map<number, RaceCarUpgrade>;

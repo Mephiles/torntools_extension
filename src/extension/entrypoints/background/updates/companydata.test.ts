@@ -21,7 +21,7 @@ mock.module("@common/utilities/connections/api-fetcher", () => ({
 	},
 }));
 
-const { updateCompanydata } = await import("./companydata");
+const { updateCompanydata } = await import("./companydata.ts");
 
 const PROFILE = { profile: { id: 1, name: "Company" } };
 const EXTENDED_PROFILE = { profile: { id: 1, name: "Company", trains: 3 } };

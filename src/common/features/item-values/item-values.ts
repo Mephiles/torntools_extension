@@ -1,18 +1,18 @@
 import "./item-values.css";
-import { isInternalFaction } from "@common/pages/factions-page";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import type { XHRDetails } from "@common/utilities/dom/injecting/script-injector";
-import { requireElement, requireItemsLoaded } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPage, getPageStatus, getUserDetails } from "@common/utilities/torn";
-import { noop, sleep } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import type { XHRDetails } from "@common/utilities/dom/injecting/script-injector.ts";
+import { requireElement, requireItemsLoaded } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPage, getPageStatus, getUserDetails } from "@common/utilities/torn.ts";
+import { noop, sleep } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 const page = getPage();
 

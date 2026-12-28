@@ -1,15 +1,15 @@
-import { isDestroyed, isInternalFaction } from "@common/pages/factions-page";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUsername } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import type { ScouterResult, ScouterService } from "@features/ff-scouter/ff-scouter";
-import { contrastFFColor, ffColor, scouterService } from "@features/ff-scouter/ff-scouter";
+import { isDestroyed, isInternalFaction } from "@common/pages/factions-page.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUsername } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import type { ScouterResult, ScouterService } from "@features/ff-scouter/ff-scouter.ts";
+import { contrastFFColor, ffColor, scouterService } from "@features/ff-scouter/ff-scouter.ts";
 
 let SCOUTER_SERVICE: ScouterService;
 

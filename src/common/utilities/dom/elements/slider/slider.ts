@@ -1,8 +1,8 @@
 import "./slider.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { roundNearest } from "@common/utilities/formatting";
-import { getUUID } from "@common/utilities/utilities";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { roundNearest } from "@common/utilities/formatting.ts";
+import { getUUID } from "@common/utilities/utilities.ts";
 
 interface DualRangeSliderOptions {
 	min: number;

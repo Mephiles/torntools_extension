@@ -1,10 +1,10 @@
 import "./bazaar-sub-vendor-items.css";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireContent } from "@common/utilities/dom/requires";
-import { convertToNumber } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireContent } from "@common/utilities/dom/requires.ts";
+import { convertToNumber } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 const CLASS_NAME = "tt-sub-vendor-highlight";
 let observer: MutationObserver | undefined;

@@ -1,4 +1,4 @@
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 import type { FactionWars } from "tornapi-typescript";
 
 export interface WarTypesToIgnore {

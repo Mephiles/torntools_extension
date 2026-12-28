@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { logger } from "@common/utilities/logging/logger";
-	import { pushUniqueById } from "@common/utilities/utilities";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { logger } from "@common/utilities/logging/logger.ts";
+	import { pushUniqueById } from "@common/utilities/utilities.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { Input } from "@svelte/components/ui/input";
 	import PlusIcon from "phosphor-svelte/lib/PlusIcon";
 	import { toast } from "svelte-sonner";
-	import { stakeoutsStore } from "../../stores/database-store.svelte";
+	import { stakeoutsStore } from "../../stores/database-store.svelte.ts";
 	import ResetAction from "../ResetAction.svelte";
-	import { getAlerts, getStakeoutRows } from "./helpers";
+	import { getAlerts, getStakeoutRows } from "./helpers.ts";
 	import StakeoutsTable from "./StakeoutsTable.svelte";
 
 	const amountOfRows = $derived($stakeoutsStore?.list?.length ?? 0);

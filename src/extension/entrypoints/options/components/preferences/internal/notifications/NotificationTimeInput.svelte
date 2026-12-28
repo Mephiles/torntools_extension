@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
+	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte.ts";
 	import * as Field from "@svelte/components/ui/field";
 	import { Input } from "@svelte/components/ui/input";
-	import type { NotificationTypes } from "./notification-storage";
-	import { updateNotificationType } from "./notification-storage";
+	import type { NotificationTypes } from "./notification-storage.ts";
+	import { updateNotificationType } from "./notification-storage.ts";
 
 	type TimeNotificationKey = "missionsLimit" | "refillEnergy" | "refillNerve";
 

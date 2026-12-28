@@ -1,15 +1,15 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { UserV1DisplayCaseResponse } from "@common/utilities/connections/torn-api/api-v1.types";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { formatNumber } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { createMessageBox, getUserDetails } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import type { UserV1DisplayCaseResponse } from "@common/utilities/connections/torn-api/api-v1.types.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { createMessageBox, getUserDetails } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./display-case-worth.module.css";
 
 function xhrListener() {

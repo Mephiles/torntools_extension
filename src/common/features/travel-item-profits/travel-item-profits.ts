@@ -1,13 +1,13 @@
-import { markTravelTableColumns } from "@common/pages/travel-abroad-page";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder, mobile } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { filters, settings } from "@common/utilities/storage/database";
-import { getPageStatus, isAbroad, TAX_RATES } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { markTravelTableColumns } from "@common/pages/travel-abroad-page.ts";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder, mobile } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isAbroad, TAX_RATES } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./travel-item-profits.module.css";
 
 const SALES_TAX = TAX_RATES.salesTaxPercentage;

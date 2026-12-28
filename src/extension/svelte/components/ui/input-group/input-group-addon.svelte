@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { inputGroupAddonVariants } from "@svelte/components/ui/input-group/addon-helper.ts";
 	import type { InputGroupAddonAlign } from "@svelte/components/ui/input-group/addon-helper.ts";
-	import { cn } from "@svelte/utils.js";
-	import type { WithElementRef } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithElementRef } from "@svelte/utils.ts";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

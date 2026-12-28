@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { CONTRIBUTOR_COLORS } from "@common/utilities/team";
-import { buildContributors, toDisplayableChangelogEntry } from "@extension/utils/changelog";
-import type { ChangelogEntry } from "@extension/utils/changelog";
+import { CONTRIBUTOR_COLORS } from "@common/utilities/team.ts";
+import { buildContributors, toDisplayableChangelogEntry } from "@extension/utils/changelog.ts";
+import type { ChangelogEntry } from "@extension/utils/changelog.ts";
 
 describe("buildContributors", () => {
 	it("keeps the fixed color for core contributors", () => {

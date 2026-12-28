@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { exposeDebugObjects } from "@common/utilities/pages-debug";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
-	import { initializeDatabaseStore, settingsStore } from "@extension/entrypoints/tos/stores/database-store.svelte";
+	import { exposeDebugObjects } from "@common/utilities/pages-debug.ts";
+	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn.ts";
+	import { initializeDatabaseStore, settingsStore } from "@extension/entrypoints/tos/stores/database-store.svelte.ts";
 	import * as Table from "@svelte/components/ui/table";
 	import { ModeWatcher, setMode } from "mode-watcher";
 	import { onMount } from "svelte";
-	import { BACKGROUND_SERVICE } from "@/services/proxy-services";
+	import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
 
 	onMount(() => {
 		exposeDebugObjects(BACKGROUND_SERVICE);

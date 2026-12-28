@@ -1,13 +1,13 @@
 import "./racing-upgrades.css";
-import { elementBuilder, findParent } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { applyPlural } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { elementBuilder, findParent } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { applyPlural } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialise() {
 	addXHRListener(async ({ detail: { page, xhr, uri } }) => {

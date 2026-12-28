@@ -1,15 +1,15 @@
-import { setTTStorage } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElementOptionally } from "@common/utilities/dom/requires";
-import { ttCache } from "@common/utilities/storage/cache";
-import { loadDatabase, setFilters } from "@common/utilities/storage/database";
-import type { DatabaseFilters } from "@common/utilities/storage/database";
-import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";
-import { PDAScriptStorage, SharedSettingsScriptStorage, TTScriptStorage } from "@userscripts/runtime/script-storage";
-import { isPDA } from "@userscripts/utils/script-utils";
+import { setTTStorage } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { loadDatabase, setFilters } from "@common/utilities/storage/database.ts";
+import type { DatabaseFilters } from "@common/utilities/storage/database.ts";
+import { DEFAULT_STORAGE, getDefaultStorage } from "@common/utilities/storage/default-database.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context.ts";
+import { PDAScriptStorage, SharedSettingsScriptStorage, TTScriptStorage } from "@userscripts/runtime/script-storage.ts";
+import { isPDA } from "@userscripts/utils/script-utils.ts";
 import { mount } from "svelte";
 import SettingsPage from "./settings-page.svelte";
 

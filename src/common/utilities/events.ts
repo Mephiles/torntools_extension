@@ -1,11 +1,11 @@
 import type { TornInternalBazaarItems } from "@common/pages/bazaar-page.ts";
-import type { CRIMES2 } from "@common/pages/crimes2-page";
-import type { PropertiesRoute } from "@common/pages/properties-page";
-import type { AbroadItem } from "@common/pages/travel-abroad-page";
-import { EVENT_HANDLER } from "@common/utilities/context";
+import type { CRIMES2 } from "@common/pages/crimes2-page.ts";
+import type { PropertiesRoute } from "@common/pages/properties-page.ts";
+import type { AbroadItem } from "@common/pages/travel-abroad-page.ts";
+import { EVENT_HANDLER } from "@common/utilities/context.ts";
 import type { FactionInformation } from "@common/utilities/information/faction-mapping-information.ts";
-import type { TravelCountry, TravelType } from "@common/utilities/torn";
-import { isTabFocused } from "@common/utilities/utilities";
+import type { TravelCountry, TravelType } from "@common/utilities/torn.ts";
+import { isTabFocused } from "@common/utilities/utilities.ts";
 import type { UserPersonalStatsFull } from "tornapi-typescript";
 
 export enum EVENT_CHANNELS {

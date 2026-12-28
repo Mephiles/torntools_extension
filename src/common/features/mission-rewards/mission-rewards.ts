@@ -1,14 +1,14 @@
 import "./mission-rewards.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { ITEM_RESOLVER } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { ITEM_RESOLVER } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialise() {
 	addCustomListener(EVENT_CHANNELS.MISSION_REWARDS, showRewards);

@@ -1,13 +1,13 @@
 import "./travel-cooldowns.css";
 import { getTravelDuration } from "@common/pages/travel-home-page.ts";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder, mobile, tabletVertical } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { getPageStatus, hasFinishedEducation, isAbroad, isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder, mobile, tabletVertical } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { getPageStatus, hasFinishedEducation, isAbroad, isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListeners() {
 	addCustomListener(EVENT_CHANNELS.TRAVEL_HOME__SELECT_COUNTRY, showWarnings);

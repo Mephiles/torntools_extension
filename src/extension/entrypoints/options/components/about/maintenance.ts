@@ -1,7 +1,7 @@
-import { fullDataDump } from "@common/utilities/pages-debug";
-import { loadDatabase, migrateDatabase } from "@common/utilities/storage/database";
+import { fullDataDump } from "@common/utilities/pages-debug.ts";
+import { loadDatabase, migrateDatabase } from "@common/utilities/storage/database.ts";
 import { toast } from "svelte-sonner";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
+import { BACKGROUND_SERVICE } from "@/services/proxy-services.ts";
 
 export type ForceTarget = "userdata" | "torndata" | "stocks" | "factiondata" | "companydata";
 export type ClearAction = `clear-${ForceTarget}`;

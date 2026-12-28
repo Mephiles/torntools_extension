@@ -1,7 +1,7 @@
-import { isHTMLElement } from "@common/utilities/dom/dom";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireDOMContentLoaded, requireElementOptionally } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
+import { isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireDOMContentLoaded, requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
 
 export async function setupBazaarPage() {
 	await requireDOMContentLoaded();

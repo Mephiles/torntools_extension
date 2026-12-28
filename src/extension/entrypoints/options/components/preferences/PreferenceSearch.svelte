@@ -2,10 +2,10 @@
 	import * as Command from "@svelte/components/ui/command";
 	import * as Dialog from "@svelte/components/ui/dialog";
 	import { push } from "svelte-spa-router";
-	import { PREFERENCE_GROUPS } from "./configuration";
-	import { PREFERENCE_SEARCH_DATA, getPreferenceSearchKeywords, preferenceSearchFilter } from "./preference-search-data";
-	import type { SearchablePreference } from "./preference-search-data";
-	import { getPreferenceSectionRoute } from "./preferences";
+	import { PREFERENCE_GROUPS } from "./configuration.ts";
+	import { PREFERENCE_SEARCH_DATA, getPreferenceSearchKeywords, preferenceSearchFilter } from "./preference-search-data.ts";
+	import type { SearchablePreference } from "./preference-search-data.ts";
+	import { getPreferenceSectionRoute } from "./preferences.ts";
 
 	interface PreferenceSearchProps {
 		open: boolean;

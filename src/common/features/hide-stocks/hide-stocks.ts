@@ -1,8 +1,8 @@
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { createMessageBox, getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { createMessageBox, getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./hide-stocks.module.css";
 
 async function hideStocks() {

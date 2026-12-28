@@ -1,11 +1,11 @@
 import "./market-icons.css";
-import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireItemsLoaded } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, isSellable } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { checkDevice, elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireItemsLoaded } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, isSellable } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseMarketIcons() {
 	addCustomListener(EVENT_CHANNELS.ITEM_SWITCH_TAB, showMarketIcons);

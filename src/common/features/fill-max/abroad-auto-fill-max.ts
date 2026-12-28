@@ -1,10 +1,10 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber, dropDecimals } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { isAbroad, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, dropDecimals } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { isAbroad, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function autoFillInputs() {
 	await requireElement("[class*='stockTableWrapper___'] [class*='row___'] [data-tt-content-type]");

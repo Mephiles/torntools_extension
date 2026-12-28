@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
 	import { Label as LabelPrimitive } from "bits-ui";
 
 	let { ref = $bindable(null), class: className, ...restProps }: LabelPrimitive.RootProps = $props();

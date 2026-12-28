@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { BooleanPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import type { BooleanPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
 	import { MAX_DELAY_ESSENTIAL } from "@/entrypoints/background/updates/userdata.ts";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";

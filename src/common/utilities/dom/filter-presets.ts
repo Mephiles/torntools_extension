@@ -1,9 +1,9 @@
 import "./filter-presets.css";
-import { ttStorage } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { PHFillCaretDown, PHFillPlus, PHPencilSimple, PHTrash } from "@common/utilities/icons/phosphor-icons";
-import { filters } from "@common/utilities/storage/database";
+import { ttStorage } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { PHFillCaretDown, PHFillPlus, PHPencilSimple, PHTrash } from "@common/utilities/icons/phosphor-icons.ts";
+import { filters } from "@common/utilities/storage/database.ts";
 
 interface FilterPresetsOptions {
 	storageKey: string;

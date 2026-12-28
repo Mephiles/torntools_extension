@@ -1,7 +1,7 @@
 import "./hide-gym-highlight.css";
-import { settings } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { settings } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function hideGymHighlight() {
 	document.documentElement.classList.add("tt-hide-gym-highlight");

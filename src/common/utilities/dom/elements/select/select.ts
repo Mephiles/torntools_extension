@@ -1,5 +1,5 @@
 import "./select.css";
-import { elementBuilder } from "@common/utilities/dom/dom";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
 
 export interface SelectOption<TValue extends string = string> {
 	value: TValue;

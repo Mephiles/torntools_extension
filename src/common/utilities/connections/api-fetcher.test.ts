@@ -10,9 +10,9 @@ const loadDatabase = mock(async () => {});
 
 mock.module("@common/utilities/storage/database", () => ({ ...database, loadDatabase }));
 
-import { setDataFetcher } from "@common/utilities/context";
-import type { FetchOptions } from "./api-fetcher";
-import { buildFetchRequest, fetchData, HTTPException } from "./api-fetcher";
+import { setDataFetcher } from "@common/utilities/context.ts";
+import type { FetchOptions } from "./api-fetcher.ts";
+import { buildFetchRequest, fetchData, HTTPException } from "./api-fetcher.ts";
 
 const BASE_OPTIONS: FetchOptions = {
 	section: "",

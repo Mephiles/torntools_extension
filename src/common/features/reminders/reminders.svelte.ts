@@ -1,12 +1,12 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { checkDevice } from "@common/utilities/dom/dom";
-import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { settings, storageListeners } from "@common/utilities/storage/database";
-import { isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { checkDevice } from "@common/utilities/dom/dom.ts";
+import { findElement, findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { settings, storageListeners } from "@common/utilities/storage/database.ts";
+import { isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import { mount } from "svelte";
-import { REMINDERS } from "./reminder-list";
+import { REMINDERS } from "./reminder-list.ts";
 import RemindersBox from "./reminders-box.svelte";
 
 export interface ResolvedReminder {

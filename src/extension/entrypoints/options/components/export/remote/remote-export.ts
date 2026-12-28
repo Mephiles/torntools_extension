@@ -1,6 +1,6 @@
 import { browser } from "wxt/browser";
-import { getExportData, isExportData } from "../export-data";
-import type { ExportData } from "../export-data";
+import { getExportData, isExportData } from "../export-data.ts";
+import type { ExportData } from "../export-data.ts";
 
 export const REMOTE_SYNC_SOUND_CUSTOM_LIMIT = 64 * 1024;
 

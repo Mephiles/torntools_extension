@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { toggleVariants } from "@svelte/components/ui/toggle/helper";
-	import type { ToggleSize, ToggleVariant } from "@svelte/components/ui/toggle/helper";
-	import { cn } from "@svelte/utils.js";
+	import { toggleVariants } from "@svelte/components/ui/toggle/helper.ts";
+	import type { ToggleSize, ToggleVariant } from "@svelte/components/ui/toggle/helper.ts";
+	import { cn } from "@svelte/utils.ts";
 	import { Toggle as TogglePrimitive } from "bits-ui";
 
 	let {

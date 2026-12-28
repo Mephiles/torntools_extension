@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage";
-	import type { BooleanPreferenceStoragePath } from "@common/utilities/storage/preference-storage";
+	import { getPreferenceValue, updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
+	import type { BooleanPreferenceStoragePath } from "@common/utilities/storage/preference-storage.ts";
 	import * as Field from "@svelte/components/ui/field";
 	import { Switch } from "@svelte/components/ui/switch";
-	import { cn } from "@svelte/utils";
+	import { cn } from "@svelte/utils.ts";
 	import type { Snippet } from "svelte";
-	import { apiStore, settingsStore } from "../../stores/database-store.svelte";
-	import type { ExternalService } from "./external-service-requirement";
+	import { apiStore, settingsStore } from "../../stores/database-store.svelte.ts";
+	import type { ExternalService } from "./external-service-requirement.ts";
 	import ExternalServiceRequirement from "./ExternalServiceRequirement.svelte";
 
 	interface StorageSwitchProps {

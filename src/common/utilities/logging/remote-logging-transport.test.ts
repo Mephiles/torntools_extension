@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { REMOTE_LOGGING_DSN } from "./remote-logging";
-import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "./remote-logging-transport";
+import { createRemoteLoggingEnvelope, createRemoteLoggingEvent, getRemoteLoggingEnvelopeUrl } from "./remote-logging-transport.ts";
+import { REMOTE_LOGGING_DSN } from "./remote-logging.ts";
 
 const environment = {
 	release: "torntools@9.3.4",

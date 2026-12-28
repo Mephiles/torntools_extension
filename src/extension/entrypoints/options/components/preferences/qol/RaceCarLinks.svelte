@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { TRACKS } from "@common/pages/racing-page.ts";
-	import { ttStorage } from "@common/utilities/context";
-	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
-	import { formatGearbox, formatSurface, getGuideSetup, getRecommendation } from "@features/race-car-selector/racing-recommendations";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking.ts";
+	import { formatGearbox, formatSurface, getGuideSetup, getRecommendation } from "@features/race-car-selector/racing-recommendations.ts";
 	import ReferenceSourceLink from "@/entrypoints/options/components/preferences/ReferenceSourceLink.svelte";
-	import { settingsStore, userdataStore } from "../../../stores/database-store.svelte";
+	import { settingsStore, userdataStore } from "../../../stores/database-store.svelte.ts";
 	import ItemSelect from "../ItemSelect.svelte";
 	import PreferenceSectionCard from "../PreferenceSectionCard.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";

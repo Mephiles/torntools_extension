@@ -1,14 +1,14 @@
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { getHashParameters, getSearchParameters, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener, addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import { userdata } from "@common/utilities/storage/database";
-import { isIntNumber, noop, TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { getHashParameters, getSearchParameters, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener, addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireDOMContentLoaded, requireElement, requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { userdata } from "@common/utilities/storage/database.ts";
+import { isIntNumber, noop, TO_MILLIS } from "@common/utilities/utilities.ts";
 import type { UserFactionResponse } from "tornapi-typescript";
 
 export const isInternalFaction = getSearchParameters().get("step") === "your";

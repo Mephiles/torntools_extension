@@ -1,13 +1,13 @@
 import { hasAPIData } from "@common/utilities/connections/api.ts";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings, torndata } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
-import { findBetterGym } from "./gym-switch-gym";
-import type { AvailableGym, GymStat } from "./gym-switch-gym";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings, torndata } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
+import { findBetterGym } from "./gym-switch-gym.ts";
+import type { AvailableGym, GymStat } from "./gym-switch-gym.ts";
 import styles from "./gym-switch.module.css";
 
 const STATS: GymStat[] = ["strength", "speed", "defense", "dexterity"];

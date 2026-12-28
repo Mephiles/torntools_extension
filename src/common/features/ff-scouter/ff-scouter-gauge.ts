@@ -4,18 +4,18 @@
  * Applicable to almost everything beyond this point.
  */
 
-import { hasAPIData } from "@common/utilities/connections/api";
-import { displayAlert } from "@common/utilities/dom/alerts";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { getPage } from "@common/utilities/torn";
-import { isTabFocused } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
-import { scouterService } from "@features/ff-scouter/ff-scouter";
-import type { ScouterService } from "@features/ff-scouter/ff-scouter";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { displayAlert } from "@common/utilities/dom/alerts.ts";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPage } from "@common/utilities/torn.ts";
+import { isTabFocused } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
+import { scouterService } from "@features/ff-scouter/ff-scouter.ts";
+import type { ScouterService } from "@features/ff-scouter/ff-scouter.ts";
 
 let SCOUTER_SERVICE: ScouterService;
 let BLUE_ARROW: string, GREEN_ARROW: string, RED_ARROW: string;

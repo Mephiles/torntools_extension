@@ -1,7 +1,7 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import GreyCompletedCoursesFeature from "@features/grey-completed-courses/grey-completed-courses";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import GreyCompletedCoursesFeature from "@features/grey-completed-courses/grey-completed-courses.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

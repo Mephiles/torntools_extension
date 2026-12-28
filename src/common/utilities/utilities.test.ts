@@ -15,7 +15,7 @@ import {
 	toCorrectType,
 	toNumericVersion,
 	toRecord,
-} from "./utilities";
+} from "./utilities.ts";
 
 describe("utilities", () => {
 	describe("arraysEquals", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { planNoteChanges, toNotes } from "./idb-notes";
+import { planNoteChanges, toNotes } from "./idb-notes.ts";
 
 const sidebar = { text: "sidebar", height: "22px" };
 

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { isHTMLElement } from "@common/utilities/dom/dom";
-	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { isHTMLElement } from "@common/utilities/dom/dom.ts";
+	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator.ts";
 	import * as Command from "@svelte/components/ui/command";
 	import { Input } from "@svelte/components/ui/input";
 	import { onMount } from "svelte";
 	import type { TornItem } from "tornapi-typescript";
-	import { torndataStore } from "../../stores/database-store.svelte";
+	import { torndataStore } from "../../stores/database-store.svelte.ts";
 
 	interface CalculatorInputProps {
 		selectedItems: CalculatorItem[];

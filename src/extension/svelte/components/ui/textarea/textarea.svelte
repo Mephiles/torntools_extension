@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn } from "@svelte/utils.js";
-	import type { WithElementRef, WithoutChildren } from "@svelte/utils.js";
+	import { cn } from "@svelte/utils.ts";
+	import type { WithElementRef, WithoutChildren } from "@svelte/utils.ts";
 	import type { HTMLTextareaAttributes } from "svelte/elements";
 
 	let {

@@ -6,10 +6,10 @@ import type {
 	DatabaseStockdata,
 	DatabaseTorndata,
 	DatabaseUserdata,
-} from "@common/utilities/storage/database";
-import { getStorageValues } from "@common/utilities/storage/storage";
-import type { TornToolsStorage } from "@common/utilities/storage/storage";
-import { toNumericVersion } from "@common/utilities/utilities";
+} from "@common/utilities/storage/database.ts";
+import { getStorageValues } from "@common/utilities/storage/storage.ts";
+import type { TornToolsStorage } from "@common/utilities/storage/storage.ts";
+import { toNumericVersion } from "@common/utilities/utilities.ts";
 
 export type StorageProblemClass = "unreadable" | "malformed";
 

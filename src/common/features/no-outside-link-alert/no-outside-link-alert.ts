@@ -1,6 +1,6 @@
-import { SCRIPT_INJECTOR } from "@common/utilities/context";
-import { settings } from "@common/utilities/storage/database";
-import { ExecutionTiming, Feature } from "@features/feature";
+import { SCRIPT_INJECTOR } from "@common/utilities/context.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ExecutionTiming, Feature } from "@features/feature.ts";
 
 export default class NoOutsideLinkAlertFeature extends Feature {
 	constructor() {

@@ -1,11 +1,11 @@
-import { ttStorage } from "@common/utilities/context";
-import { checkDevice, isElement, isHTMLElement } from "@common/utilities/dom/dom";
-import { findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
-import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons";
-import { filters, settings } from "@common/utilities/storage/database";
-import { isFlyoutSidebar, isPageWithSidebar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { ttStorage } from "@common/utilities/context.ts";
+import { checkDevice, isElement, isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findElementWithText } from "@common/utilities/dom/find-elements.ts";
+import { requireSidebar } from "@common/utilities/dom/requires.ts";
+import { PHFillCaretDown } from "@common/utilities/icons/phosphor-icons.ts";
+import { filters, settings } from "@common/utilities/storage/database.ts";
+import { isFlyoutSidebar, isPageWithSidebar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./collapsible-areas.module.css";
 
 async function addCollapseIcon() {

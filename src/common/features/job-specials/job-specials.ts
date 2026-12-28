@@ -1,13 +1,13 @@
 import "./job-specials.css";
-import { createContainer, findContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, getHashParameters, mobile } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { applyPlural } from "@common/utilities/formatting";
-import { settings } from "@common/utilities/storage/database";
-import { COMPANY_INFORMATION, getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { createContainer, findContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, getHashParameters, mobile } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { applyPlural } from "@common/utilities/formatting.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { COMPANY_INFORMATION, getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addListener() {
 	addCustomListener(EVENT_CHANNELS.COMPANY_EMPLOYEES_PAGE, showSpecials);

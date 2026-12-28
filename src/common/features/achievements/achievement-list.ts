@@ -1,6 +1,6 @@
-import { findElement } from "@common/utilities/dom/find-elements";
-import { stockdata, userdata } from "@common/utilities/storage/database";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { stockdata, userdata } from "@common/utilities/storage/database.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 import type { PersonalStatsCrimesV1, PersonalStatsCrimesV2 } from "tornapi-typescript";
 
 export interface Achievement {

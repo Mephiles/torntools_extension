@@ -1,7 +1,7 @@
-import type { DeviceInfo } from "@common/utilities/compatibility/device";
-import { createRemoteLoggingId } from "./remote-logging";
-import type { RemoteLoggingState } from "./remote-logging";
-import type { SerializedLogEntry } from "./remote-logging-entry";
+import type { DeviceInfo } from "@common/utilities/compatibility/device.ts";
+import type { SerializedLogEntry } from "./remote-logging-entry.ts";
+import { createRemoteLoggingId } from "./remote-logging.ts";
+import type { RemoteLoggingState } from "./remote-logging.ts";
 
 export interface RemoteLogEnvironment {
 	release: string;

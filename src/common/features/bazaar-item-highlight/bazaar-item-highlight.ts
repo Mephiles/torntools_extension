@@ -1,10 +1,10 @@
-import { getSearchParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, getUserDetails } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, getUserDetails } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./bazaar-item-highlight.module.css";
 
 export const ITEM_ID_PARAMETER = "tt-item-id";

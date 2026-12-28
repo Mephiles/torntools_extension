@@ -1,12 +1,12 @@
 import "./ff-scouter.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { FFScouterResult } from "@common/utilities/connections/api.types";
-import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { ATTACKABLE_NPCS, NON_ATTACKABLE_ACCOUNT_IDS } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import type { FFScouterResult } from "@common/utilities/connections/api.types.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { ATTACKABLE_NPCS, NON_ATTACKABLE_ACCOUNT_IDS } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 
 export type ScouterResult =
 	| {

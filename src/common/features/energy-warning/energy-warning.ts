@@ -1,11 +1,11 @@
 import "./energy-warning.css";
-import { isInternalFaction } from "@common/pages/factions-page";
-import { elementBuilder, isElement } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElementOptionally } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { getItemEnergy, getPage, getPageStatus, getUserBar } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { isInternalFaction } from "@common/pages/factions-page.ts";
+import { elementBuilder, isElement } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElementOptionally } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getItemEnergy, getPage, getPageStatus, getUserBar } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialiseListener() {
 	document.addEventListener("click", async (event) => {

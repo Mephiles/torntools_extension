@@ -1,15 +1,15 @@
 import "./quick-crimes.css";
-import { usingFirefox } from "@common/utilities/compatibility/browser";
-import { ttStorage } from "@common/utilities/context";
-import { createContainer, findContainer } from "@common/utilities/dom/containers";
-import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { PHFillPlus, PHX } from "@common/utilities/icons/phosphor-icons";
-import { quick, settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { usingFirefox } from "@common/utilities/compatibility/browser.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { createContainer, findContainer } from "@common/utilities/dom/containers.ts";
+import { elementBuilder, getSearchParameters, isElement, mobile, tablet } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { PHFillPlus, PHX } from "@common/utilities/icons/phosphor-icons.ts";
+import { quick, settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 interface QuickCrime {
 	step: string;

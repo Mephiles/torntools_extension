@@ -1,15 +1,15 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import type { FetchOptions } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { setBadge } from "@common/utilities/extension";
-import { applyPlural, capitalizeText, formatTime } from "@common/utilities/formatting";
-import { logger } from "@common/utilities/logging/logger";
-import { api, attackHistory, loadDatabase, notifications, settings, setUserdata, userdata } from "@common/utilities/storage/database";
-import type { DatabaseUserdata } from "@common/utilities/storage/database";
-import type { NotificationMap, StoredUserdata } from "@common/utilities/storage/default-database";
-import { getNextChainBonus, hasFinishedEducation, LINKS, MAX_MISSIONS } from "@common/utilities/torn";
-import { getUTCTodayAtTime, hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
-import { showIconBars } from "@extension/entrypoints/background/updates/icon-bars";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import type { FetchOptions } from "@common/utilities/connections/api-fetcher.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { setBadge } from "@common/utilities/extension.ts";
+import { applyPlural, capitalizeText, formatTime } from "@common/utilities/formatting.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { api, attackHistory, loadDatabase, notifications, settings, setUserdata, userdata } from "@common/utilities/storage/database.ts";
+import type { DatabaseUserdata } from "@common/utilities/storage/database.ts";
+import type { NotificationMap, StoredUserdata } from "@common/utilities/storage/default-database.ts";
+import { getNextChainBonus, hasFinishedEducation, LINKS, MAX_MISSIONS } from "@common/utilities/torn.ts";
+import { getUTCTodayAtTime, hasTimePassed, TO_MILLIS } from "@common/utilities/utilities.ts";
+import { showIconBars } from "@extension/entrypoints/background/updates/icon-bars.ts";
 import type {
 	AttacksResponse,
 	TimestampResponse,
@@ -47,7 +47,7 @@ import type {
 	UserWeaponExpResponse,
 	UserWorkStatsResponse,
 } from "tornapi-typescript";
-import { dispatchNotification, newNotification } from "../notifications";
+import { dispatchNotification, newNotification } from "../notifications.ts";
 
 const UPDATE_JITTER = 1_000;
 export const MAX_DELAY_ESSENTIAL = 300; // in seconds

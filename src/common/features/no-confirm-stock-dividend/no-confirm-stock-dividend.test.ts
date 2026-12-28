@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getDividendStatus, getDividendTabLabel } from "./no-confirm-stock-dividend";
+import { getDividendStatus, getDividendTabLabel } from "./no-confirm-stock-dividend.ts";
 
 describe("getDividendStatus", () => {
 	it("counts the days left until the next dividend", () => {

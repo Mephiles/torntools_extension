@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { isSpeechSynthesisAvailable } from "@common/utilities/utilities";
-	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte";
-	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
+	import { isSpeechSynthesisAvailable } from "@common/utilities/utilities.ts";
+	import { settingsStore } from "@extension/entrypoints/options/stores/database-store.svelte.ts";
+	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services.ts";
 	import * as AlertDialog from "@svelte/components/ui/alert-dialog";
 	import { Button } from "@svelte/components/ui/button";
 	import * as Field from "@svelte/components/ui/field";
@@ -16,7 +16,7 @@
 	import PreferenceSectionCard from "../../PreferenceSectionCard.svelte";
 	import StorageNumber from "../../StorageNumber.svelte";
 	import StorageSwitch from "../../StorageSwitch.svelte";
-	import { updateNotification } from "./notification-storage";
+	import { updateNotification } from "./notification-storage.ts";
 
 	const soundOptions = [
 		{ value: "default", label: "OS default" },

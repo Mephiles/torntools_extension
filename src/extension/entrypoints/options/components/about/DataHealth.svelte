@@ -6,9 +6,9 @@
 		isStockdataHealthy,
 		isTorndataHealthy,
 	} from "@common/utilities/storage/recovery.ts";
-	import { apiStore, companydataStore, factiondataStore, stockdataStore, torndataStore, userdataStore } from "../../stores/database-store.svelte";
-	import { getHealthStatus } from "./data-health";
-	import type { HealthStatus } from "./data-health";
+	import { apiStore, companydataStore, factiondataStore, stockdataStore, torndataStore, userdataStore } from "../../stores/database-store.svelte.ts";
+	import { getHealthStatus } from "./data-health.ts";
+	import type { HealthStatus } from "./data-health.ts";
 	import DataHealthCheck from "./DataHealthCheck.svelte";
 	import StorageRepair from "./StorageRepair.svelte";
 

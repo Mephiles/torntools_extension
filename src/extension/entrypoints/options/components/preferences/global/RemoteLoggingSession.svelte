@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatDate, formatTime } from "@common/utilities/formatting";
-	import { DEFAULT_REMOTE_LOGGING_STATE, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging";
-	import { updatePreferenceValue } from "@common/utilities/storage/preference-storage";
+	import { formatDate, formatTime } from "@common/utilities/formatting.ts";
+	import { DEFAULT_REMOTE_LOGGING_STATE, isRemoteLoggingSessionActive } from "@common/utilities/logging/remote-logging.ts";
+	import { updatePreferenceValue } from "@common/utilities/storage/preference-storage.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
@@ -14,8 +14,8 @@
 		revokeRemoteLoggingSession,
 		startRemoteLoggingSession,
 		supportsRemoteLoggingDataCollectionPermissions,
-	} from "@/runtime/remote-logging-state";
-	import { settingsStore } from "../../../stores/database-store.svelte";
+	} from "@/runtime/remote-logging-state.ts";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
 	import StorageSwitch from "../StorageSwitch.svelte";
 
 	let permissionsGranted = $state(false);

@@ -1,7 +1,7 @@
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import AbroadPeopleFilterFeature from "@features/abroad-people-filter/abroad-people-filter";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import AbroadPeopleFilterFeature from "@features/abroad-people-filter/abroad-people-filter.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

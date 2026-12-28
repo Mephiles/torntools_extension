@@ -1,14 +1,14 @@
 import "./efficient-rehab.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { EVENT_HANDLER, SCRIPT_INJECTOR } from "@common/utilities/context";
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
-import { requireCondition, requireElement } from "@common/utilities/dom/requires";
-import { EVENT_CHANNELS } from "@common/utilities/events";
-import { applyPlural, convertToNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { EVENT_HANDLER, SCRIPT_INJECTOR } from "@common/utilities/context.ts";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addXHRListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireCondition, requireElement } from "@common/utilities/dom/requires.ts";
+import { EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { applyPlural, convertToNumber } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 let isInjected = false;
 let knownPercentages: any;

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { formatNumber } from "@common/utilities/formatting";
-	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { formatNumber } from "@common/utilities/formatting.ts";
+	import type { CalculatorItem } from "@extension/entrypoints/popup/components/calculator/calculator.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { Card, CardContent } from "@svelte/components/ui/card";
 	import { Separator } from "@svelte/components/ui/separator";
 	import type { TornItem } from "tornapi-typescript";
-	import { torndataStore } from "../../stores/database-store.svelte";
+	import { torndataStore } from "../../stores/database-store.svelte.ts";
 
 	interface ItemListProps {
 		selectedItems: CalculatorItem[];

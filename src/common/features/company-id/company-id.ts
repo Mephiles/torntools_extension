@@ -1,12 +1,12 @@
-import { isOwnCompany, readCompanyDetails } from "@common/pages/company-page";
-import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus } from "@common/utilities/torn";
-import { singleFlight } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { isOwnCompany, readCompanyDetails } from "@common/pages/company-page.ts";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { singleFlight } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialise() {
 	if (!isOwnCompany) {

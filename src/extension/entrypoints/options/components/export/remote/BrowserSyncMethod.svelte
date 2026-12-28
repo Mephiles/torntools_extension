@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { formatBytes } from "@common/utilities/formatting";
+	import { formatBytes } from "@common/utilities/formatting.ts";
 	import { Button } from "@svelte/components/ui/button";
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
-	import { settingsStore } from "../../../stores/database-store.svelte";
-	import { importExportData } from "../export-data";
+	import { settingsStore } from "../../../stores/database-store.svelte.ts";
+	import { importExportData } from "../export-data.ts";
 	import ExportMethod from "../ExportMethod.svelte";
 	import ClearRemoteStorageDialog from "./ClearBrowserSyncDialog.svelte";
-	import { clearRemoteSyncData, getByteLength, loadRemoteSyncData, REMOTE_SYNC_SOUND_CUSTOM_LIMIT, saveRemoteSyncData } from "./remote-export";
-	import type { RemoteSyncState } from "./remote-export";
+	import { clearRemoteSyncData, getByteLength, loadRemoteSyncData, REMOTE_SYNC_SOUND_CUSTOM_LIMIT, saveRemoteSyncData } from "./remote-export.ts";
+	import type { RemoteSyncState } from "./remote-export.ts";
 	import RemoteSyncInformation from "./RemoteSyncInformation.svelte";
 
 	let busy = $state(false);

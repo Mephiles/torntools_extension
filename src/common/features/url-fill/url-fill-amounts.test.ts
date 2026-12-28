@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { limitDeposit, limitWithdraw, parseAmount } from "./url-fill-amounts";
+import { limitDeposit, limitWithdraw, parseAmount } from "./url-fill-amounts.ts";
 
 const MILLION = 1_000_000;
 const BILLION = 1_000_000_000;

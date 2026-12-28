@@ -8,8 +8,8 @@ const permissions = {
 
 mock.module("wxt/browser", () => ({ browser: { permissions } }));
 
-import { REMOTE_LOGGING_ORIGIN } from "@common/utilities/logging/remote-logging";
-import { hasRemoteLoggingPermissions, requestRemoteLoggingPermissions, supportsRemoteLoggingDataCollectionPermissions } from "./remote-logging-state";
+import { REMOTE_LOGGING_ORIGIN } from "@common/utilities/logging/remote-logging.ts";
+import { hasRemoteLoggingPermissions, requestRemoteLoggingPermissions, supportsRemoteLoggingDataCollectionPermissions } from "./remote-logging-state.ts";
 
 beforeEach(() => {
 	permissions.contains.mockClear();

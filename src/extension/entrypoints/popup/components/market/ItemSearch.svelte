@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as Command from "@svelte/components/ui/command";
-	import { cn } from "@svelte/utils";
+	import { cn } from "@svelte/utils.ts";
 	import type { TornItem } from "tornapi-typescript";
-	import { torndataStore } from "../../stores/database-store.svelte";
+	import { torndataStore } from "../../stores/database-store.svelte.ts";
 
 	interface ItemSearchProps {
 		selectedItem: TornItem | null;

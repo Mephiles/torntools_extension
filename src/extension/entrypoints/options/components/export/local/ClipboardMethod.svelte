@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { toClipboard } from "@common/utilities/utilities";
+	import { toClipboard } from "@common/utilities/utilities.ts";
 	import { Textarea } from "@svelte/components/ui/textarea";
 	import { toast } from "svelte-sonner";
-	import { getExportData, importExportData, parseImportText } from "../export-data";
-	import type { ExportData } from "../export-data";
+	import { getExportData, importExportData, parseImportText } from "../export-data.ts";
+	import type { ExportData } from "../export-data.ts";
 	import ExportMethod from "../ExportMethod.svelte";
 
 	let importText = $state("");

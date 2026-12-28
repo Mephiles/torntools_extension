@@ -1,7 +1,7 @@
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { isFlying } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { isFlying } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 async function showTabTimer() {
 	const timerElement = await requireElement("[class*='progressTextLineBreaker__'] time");

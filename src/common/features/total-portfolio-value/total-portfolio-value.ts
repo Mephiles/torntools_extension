@@ -1,12 +1,12 @@
 import "./total-portfolio-value.css";
-import { hasAPIData } from "@common/utilities/connections/api";
-import { elementBuilder, mobile } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { settings, userdata } from "@common/utilities/storage/database";
-import { sleep } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { hasAPIData } from "@common/utilities/connections/api.ts";
+import { elementBuilder, mobile } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { convertToNumber, formatNumber } from "@common/utilities/formatting.ts";
+import { settings, userdata } from "@common/utilities/storage/database.ts";
+import { sleep } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 
 async function addProfitAndValue() {
 	await requireElement("#stockmarketroot [class*='stock___']");

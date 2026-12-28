@@ -9,8 +9,8 @@
 	import Notifications from "./components/notifications/Notifications.svelte";
 	import PopupRedirect from "./components/PopupRedirect.svelte";
 	import Stocks from "./components/stocks/Stocks.svelte";
-	import { apiStore, initializeDatabaseStore, settingsStore } from "./stores/database-store.svelte";
-	import { getStartupPath } from "./tabs";
+	import { apiStore, initializeDatabaseStore, settingsStore } from "./stores/database-store.svelte.ts";
+	import { getStartupPath } from "./tabs.ts";
 
 	const routes = {
 		"/initialize": Initialize,

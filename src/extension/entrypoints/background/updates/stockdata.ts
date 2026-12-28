@@ -1,10 +1,10 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { ttStorage } from "@common/utilities/context";
-import { formatNumber } from "@common/utilities/formatting";
-import { settings, stockdata } from "@common/utilities/storage/database";
-import { LINKS } from "@common/utilities/torn";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { ttStorage } from "@common/utilities/context.ts";
+import { formatNumber } from "@common/utilities/formatting.ts";
+import { settings, stockdata } from "@common/utilities/storage/database.ts";
+import { LINKS } from "@common/utilities/torn.ts";
 import type { TornStocksResponse } from "tornapi-typescript";
-import { dispatchNotification } from "../notifications";
+import { dispatchNotification } from "../notifications.ts";
 
 type FetchedStockdata = TornStocksResponse;
 

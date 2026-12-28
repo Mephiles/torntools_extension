@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
+	import { ttStorage } from "@common/utilities/context.ts";
 	import Container from "@common/utilities/dom/components/container/container.svelte";
-	import { formatNumber } from "@common/utilities/formatting";
+	import { formatNumber } from "@common/utilities/formatting.ts";
 	import BattleStatInfo from "./battle-stat-info.svelte";
-	import { battleStats } from "./models/battle-stat";
-	import type { BattleStat } from "./models/battle-stat";
-	import { specialGymDescMap, specialGyms } from "./models/special-gym";
-	import type { SpecialGym } from "./models/special-gym";
-	import type { SpecialGymsCalcResult } from "./stats-calculations";
+	import { battleStats } from "./models/battle-stat.ts";
+	import type { BattleStat } from "./models/battle-stat.ts";
+	import { specialGymDescMap, specialGyms } from "./models/special-gym.ts";
+	import type { SpecialGym } from "./models/special-gym.ts";
+	import type { SpecialGymsCalcResult } from "./stats-calculations.ts";
 
 	interface SpecialistGymsBoxProps {
 		stats: Record<BattleStat, number>;

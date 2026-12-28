@@ -1,16 +1,16 @@
-import { setupFactionsPage } from "@common/pages/factions-page";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import { getSearchParameters } from "@common/utilities/dom/dom";
-import { logger } from "@common/utilities/logging/logger";
-import { getPage } from "@common/utilities/torn";
-import CSVChainReportFeature from "@features/csv-chain-report/csv-chain-report";
-import { CSVChallengeContributionsFeature } from "@features/csv-challenge-contributions/csv-challenge-contributions";
-import CSVRaidReportFeature from "@features/csv-raid-report/csv-raid-report";
-import CSVRankedWarReportFeature from "@features/csv-ranked-war-report/csv-ranked-war-report";
-import CSVWarReportFeature from "@features/csv-war-report/csv-war-report";
-import type { Feature } from "@features/feature";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { setupFactionsPage } from "@common/pages/factions-page.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import { getSearchParameters } from "@common/utilities/dom/dom.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { getPage } from "@common/utilities/torn.ts";
+import CSVChainReportFeature from "@features/csv-chain-report/csv-chain-report.ts";
+import { CSVChallengeContributionsFeature } from "@features/csv-challenge-contributions/csv-challenge-contributions.ts";
+import CSVRaidReportFeature from "@features/csv-raid-report/csv-raid-report.ts";
+import CSVRankedWarReportFeature from "@features/csv-ranked-war-report/csv-ranked-war-report.ts";
+import CSVWarReportFeature from "@features/csv-war-report/csv-war-report.ts";
+import type { Feature } from "@features/feature.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 const REPORTS: Record<string, new () => Feature> = {

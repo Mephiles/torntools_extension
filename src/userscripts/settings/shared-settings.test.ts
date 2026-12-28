@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import type { SettingsManifest } from "./settings-manifest";
+import type { SettingsManifest } from "./settings-manifest.ts";
 import {
 	applyApiPatch,
 	applyManifestOverrides,
@@ -13,7 +13,7 @@ import {
 	mergeDefaults,
 	registerScript,
 	updateSharedPreference,
-} from "./shared-settings";
+} from "./shared-settings.ts";
 
 class MemoryStorage implements Storage {
 	private values = new Map<string, string>();

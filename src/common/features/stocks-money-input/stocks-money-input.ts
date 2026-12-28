@@ -1,9 +1,9 @@
-import { elementBuilder, isHTMLElement } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import { getPageStatus, updateReactInput } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder, isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { getPageStatus, updateReactInput } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./stocks-money-input.module.css";
 
 const SELL_TAX_RATE = 0.001;

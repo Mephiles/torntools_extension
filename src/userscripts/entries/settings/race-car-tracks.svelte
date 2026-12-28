@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { TRACKS } from "@common/pages/racing-page.ts";
-	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking";
-	import { getRecommendation } from "@features/race-car-selector/racing-recommendations";
-	import { apiSelections } from "@userscripts/runtime/script-api-selections";
-	import { PDA_KEY } from "@userscripts/runtime/script-fetch";
-	import { getEffectiveApi } from "@userscripts/settings/shared-settings";
-	import { isPDA } from "@userscripts/utils/script-utils";
+	import { countOwnedModelBuilds } from "@features/race-car-selector/car-ranking.ts";
+	import { getRecommendation } from "@features/race-car-selector/racing-recommendations.ts";
+	import { apiSelections } from "@userscripts/runtime/script-api-selections.ts";
+	import { PDA_KEY } from "@userscripts/runtime/script-fetch.ts";
+	import { getEffectiveApi } from "@userscripts/settings/shared-settings.ts";
+	import { isPDA } from "@userscripts/utils/script-utils.ts";
 	import { onMount } from "svelte";
 	import type { UserRaceCarDetails } from "tornapi-typescript";
 	import styles from "./race-car-tracks.module.css";

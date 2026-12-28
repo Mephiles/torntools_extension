@@ -1,9 +1,9 @@
 import "./forum-warning.css";
-import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { getPageStatus, TORNTOOLS_FORUM_POST } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { getPageStatus, TORNTOOLS_FORUM_POST } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 
 let observer: MutationObserver | null = null;
 

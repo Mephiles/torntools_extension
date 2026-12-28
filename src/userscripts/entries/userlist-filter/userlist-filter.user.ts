@@ -1,9 +1,9 @@
-import { setupUserlistPage } from "@common/pages/userlist-page";
-import { FEATURE_MANAGER } from "@common/utilities/context";
-import UserlistFilterFeature from "@features/userlist-filter/userlist-filter";
-import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr";
-import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
-import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { setupUserlistPage } from "@common/pages/userlist-page.ts";
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import UserlistFilterFeature from "@features/userlist-filter/userlist-filter.ts";
+import { registerXHRInjector } from "@userscripts/runtime/context/injectors/xhr.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
 import settingsManifest from "./settings-manifest.ts";
 
 (async () => {

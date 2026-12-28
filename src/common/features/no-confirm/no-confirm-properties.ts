@@ -1,12 +1,12 @@
-import type { TornInternalSellProperty } from "@common/pages/properties-page";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { displayAlert } from "@common/utilities/dom/alerts";
-import { getHashParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
-import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
-import { Feature } from "@features/feature";
+import type { TornInternalSellProperty } from "@common/pages/properties-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { displayAlert } from "@common/utilities/dom/alerts.ts";
+import { getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { Feature } from "@features/feature.ts";
 
 function initialise() {
 	addCustomListener(EVENT_CHANNELS.PROPERTIES__ROUTE, async ({ route: { page, paramTab } }) => {

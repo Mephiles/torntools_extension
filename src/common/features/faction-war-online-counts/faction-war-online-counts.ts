@@ -1,11 +1,11 @@
-import { elementBuilder } from "@common/utilities/dom/dom";
-import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { addFetchListener } from "@common/utilities/dom/injecting/listeners";
-import { requireElement } from "@common/utilities/dom/requires";
-import { settings } from "@common/utilities/storage/database";
-import type { UserActivityStatus } from "@common/utilities/torn";
-import { getUserActivity } from "@common/utilities/torn";
-import { Feature } from "@features/feature";
+import { elementBuilder } from "@common/utilities/dom/dom.ts";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements.ts";
+import { addFetchListener } from "@common/utilities/dom/injecting/listeners.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import type { UserActivityStatus } from "@common/utilities/torn.ts";
+import { getUserActivity } from "@common/utilities/torn.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./faction-war-online-counts.module.css";
 
 function initialiseListeners() {

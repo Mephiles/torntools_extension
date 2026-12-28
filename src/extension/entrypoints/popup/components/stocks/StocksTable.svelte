@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { ttStorage } from "@common/utilities/context";
-	import { applyPlural, dropDecimals, formatNumber } from "@common/utilities/formatting";
-	import type { DatabaseSettings, DatabaseStockdata, DatabaseUserdata } from "@common/utilities/storage/database";
-	import { getCostToNextStockBlock, getStockBoughtPrice } from "@common/utilities/torn";
+	import { ttStorage } from "@common/utilities/context.ts";
+	import { applyPlural, dropDecimals, formatNumber } from "@common/utilities/formatting.ts";
+	import type { DatabaseSettings, DatabaseStockdata, DatabaseUserdata } from "@common/utilities/storage/database.ts";
+	import { getCostToNextStockBlock, getStockBoughtPrice } from "@common/utilities/torn.ts";
 	import BenefitInformation from "@extension/entrypoints/popup/components/stocks/BenefitInformation.svelte";
 	import StockSection from "@extension/entrypoints/popup/components/stocks/StockSection.svelte";
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";
 	import { Input } from "@svelte/components/ui/input";
 	import type { TornStock, UserStock } from "tornapi-typescript";
-	import { settingsStore, stockdataStore, userdataStore } from "../../stores/database-store.svelte";
+	import { settingsStore, stockdataStore, userdataStore } from "../../stores/database-store.svelte.ts";
 
 	export type StocksSortMode = "default" | "costToNext";
 

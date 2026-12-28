@@ -1,10 +1,10 @@
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { logger } from "@common/utilities/logging/logger";
-import { ttCache } from "@common/utilities/storage/cache";
-import type { CacheValue } from "@common/utilities/storage/cache";
-import { api, setStockdata, setTorndata, setUserdata, stockdata, torndata, userdata } from "@common/utilities/storage/database";
-import { millisToNewDay } from "@common/utilities/torn";
-import { TO_MILLIS } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import type { CacheValue } from "@common/utilities/storage/cache.ts";
+import { api, setStockdata, setTorndata, setUserdata, stockdata, torndata, userdata } from "@common/utilities/storage/database.ts";
+import { millisToNewDay } from "@common/utilities/torn.ts";
+import { TO_MILLIS } from "@common/utilities/utilities.ts";
 import type { SectionV2, SectionsV2Map, SelectionV2 } from "tornapi-typescript";
 
 type StoreName = "userdata" | "torndata" | "stockdata";

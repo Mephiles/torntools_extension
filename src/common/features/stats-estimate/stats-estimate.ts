@@ -1,12 +1,12 @@
 import "./stats-estimate.css";
-import { fetchData } from "@common/utilities/connections/api-fetcher";
-import { elementBuilder, showLoadingPlaceholder } from "@common/utilities/dom/dom";
-import { findAllElements } from "@common/utilities/dom/find-elements";
-import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
-import { ttCache } from "@common/utilities/storage/cache";
-import { settings } from "@common/utilities/storage/database";
-import { RANK_TRIGGERS, RANKS } from "@common/utilities/torn";
-import { sleep, TO_MILLIS, noop } from "@common/utilities/utilities";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
+import { elementBuilder, showLoadingPlaceholder } from "@common/utilities/dom/dom.ts";
+import { findAllElements } from "@common/utilities/dom/find-elements.ts";
+import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events.ts";
+import { ttCache } from "@common/utilities/storage/cache.ts";
+import { settings } from "@common/utilities/storage/database.ts";
+import { RANK_TRIGGERS, RANKS } from "@common/utilities/torn.ts";
+import { sleep, TO_MILLIS, noop } from "@common/utilities/utilities.ts";
 import type { UserPersonalStatsPopular, UserProfileResponse } from "tornapi-typescript";
 
 const ESTIMATE_INSTANCES: { [name: string]: StatsEstimate } = {};

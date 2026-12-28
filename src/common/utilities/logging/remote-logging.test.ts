@@ -7,7 +7,7 @@ import {
 	normalizeRemoteLoggingState,
 	revokeRemoteLoggingSession,
 	startRemoteLoggingSession,
-} from "./remote-logging";
+} from "./remote-logging.ts";
 
 function createIds(...ids: string[]) {
 	return () => {

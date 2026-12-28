@@ -1,6 +1,6 @@
-import { registerScriptInjector } from "@common/utilities/context";
-import { RequestListenerInjector } from "@common/utilities/dom/injecting/script-injector";
-import { injectCityItemsMapListeners } from "@features/city-items/city-items-map";
+import { registerScriptInjector } from "@common/utilities/context.ts";
+import { RequestListenerInjector } from "@common/utilities/dom/injecting/script-injector.ts";
+import { injectCityItemsMapListeners } from "@features/city-items/city-items-map.ts";
 
 function injectUserscriptCityItemsMapListeners() {
 	injectCityItemsMapListeners(unsafeWindow);

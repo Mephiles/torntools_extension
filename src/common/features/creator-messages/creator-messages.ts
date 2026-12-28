@@ -1,10 +1,10 @@
-import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom";
-import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
-import { CORE_TEAM } from "@common/utilities/team";
-import { getPageStatus } from "@common/utilities/torn";
-import { noop } from "@common/utilities/utilities";
-import { Feature } from "@features/feature";
+import { elementBuilder, getHashParameters } from "@common/utilities/dom/dom.ts";
+import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
+import { CORE_TEAM } from "@common/utilities/team.ts";
+import { getPageStatus } from "@common/utilities/torn.ts";
+import { noop } from "@common/utilities/utilities.ts";
+import { Feature } from "@features/feature.ts";
 import styles from "./creator-messages.module.css";
 
 function initialiseListeners() {

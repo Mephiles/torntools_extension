@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as Card from "@svelte/components/ui/card";
-	import { cn } from "@svelte/utils";
+	import { cn } from "@svelte/utils.ts";
 	import type { Snippet } from "svelte";
 
 	interface PreferenceSectionCardProps {
