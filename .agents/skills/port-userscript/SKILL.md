@@ -35,8 +35,9 @@ skill produces the same scaffold as the repo's deterministic porting analysis, b
   needed them.
 - **Page setup** — `matches` follows where the feature is registered in `script-manager.ts` (`references/tables.md` holds the page-match map); `runAt` is
   `document-start` only when the feature is `ExecutionTiming.IMMEDIATELY`, else `document-end`. Preparation the extension does elsewhere has to be done by the
-  entry: `createOverlay()` (`@common/pages/global-page`), the `src/common/pages/*` helpers, and `handleDeviceSizeClasses()` (automatic). Guard by page state in
-  the entry when the feature only makes sense in one state (e.g. travel table only when not abroad).
+  entry: `createOverlay()` (`@common/pages/global-page`), the `setup<Page>()` helpers (`@common/pages/<page>-page`), and `handleDeviceSizeClasses()`
+  (automatic). When required, the setup helper call goes above the `FEATURE_MANAGER.registerFeature(...)` line with a new line between them. Guard by page state
+  in the entry when the feature only makes sense in one state (e.g. travel table only when not abroad).
 - **Settings** — the script keeps its own prefixed copy of the database (`tt_xx_` keys, migrations never run), so nothing the user configured in the extension
   is present. Values the feature assumes belong in `overrides` (forced); values it should ship enabled but editable go through `applySettingsDefaults`; anything
   the user should toggle is a `settings` entry with a label, reusing `common-settings-entries.ts` for external connections. Without the manifest being

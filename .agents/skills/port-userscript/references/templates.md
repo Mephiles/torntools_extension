@@ -58,17 +58,19 @@ array order as the constructed analysis arrays (do not re-sort at render time).
 Imports in this order:
 
 1. `// TODO(port): <user todos, if any>`
-2. `import { FEATURE_MANAGER } from "@common/utilities/context";`
-3. One import per feature class, in class order: named export → `import { ClassName } from "@features/<dir>/<file>";`, default export →
+2. Page setup helper imports (e.g. `setup<Page>`, `createOverlay`) from `@common/pages/<page>-page`, one per helper, sorted by path; only when page setup is
+   required.
+3. `import { FEATURE_MANAGER } from "@common/utilities/context";`
+4. One import per feature class, in class order: named export → `import { ClassName } from "@features/<dir>/<file>";`, default export →
    `import ClassName from "@features/<dir>/<file>";`. `<dir>` is the class file's parent directory name, `<file>` its basename without `.ts`.
-4. `import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";`
-5. `import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";`
-6. Injector imports in capability order (see `references/tables.md`).
-7. `import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";` only when `network`.
-8. `import { requiresAPIKey } from "@userscripts/runtime/script-fetch";` (required) or `import { optionalAPIKey } from "@userscripts/runtime/script-fetch";`
+5. `import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";`
+6. `import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";`
+7. Injector imports in capability order (see `references/tables.md`).
+8. `import { registerNetworkUserscriptContext } from "@userscripts/runtime/context/script-network-context";` only when `network`.
+9. `import { requiresAPIKey } from "@userscripts/runtime/script-fetch";` (required) or `import { optionalAPIKey } from "@userscripts/runtime/script-fetch";`
    (optional).
-9. `import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";` only when `loadItems`.
-10. `import settingsManifest from "./settings-manifest.ts";`
+10. `import { ScriptItemResolver } from "@userscripts/runtime/script-item-resolver";` only when `loadItems`.
+11. `import settingsManifest from "./settings-manifest.ts";`
 
 Body:
 
@@ -81,8 +83,11 @@ Body:
 	await ScriptItemResolver.loadItems(); // only when loadItems
 	await requiresAPIKey(); // or optionalAPIKey(); only when apiKey is set
 
+	await setup<Page>(); // only when page setup is required; await only if the helper is async
+
 	FEATURE_MANAGER.registerFeature(new ClassName()); // one line per class, class order
 })();
 ```
 
-Keep the blank line between context setup and feature registration even when no key/item lines are present.
+Page setup goes above the feature registration, with a blank line on either side. Keep the blank line before feature registration even when no setup, key, item
+or network lines are present.
