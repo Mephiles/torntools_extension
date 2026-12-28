@@ -282,6 +282,13 @@ export function requireChatsLoaded() {
 	return requireElement("#chatRoot [class*='chat-list-button__'], #notes_settings_button");
 }
 
+export function fallbackUserInformationAvailable() {
+	return requireElement("script[uid][name], script[playerid][playername]").then(
+		() => true,
+		() => false,
+	);
+}
+
 interface ChainedObserver {
 	observer: MutationObserver;
 	selectorResult: Element | undefined;
