@@ -53,6 +53,10 @@ skill produces the same scaffold as the repo's deterministic porting analysis, b
   `settings.external.*`; an unknown platform is a TODO to resolve by hand). Userscripts have no offload service: `DATA_FETCHER` goes through
   `GM.xmlHttpRequest`, so CORS and cookies behave differently than in the extension, and `torn_direct` is the only path that fetches from the page. External
   services stay opt-in — ship them defaulted off, never forced on by an override, and keep them off where the provider blocks unknown clients.
+- **Changelog** — any production change made to port the feature also ships in the extension, so add an entry to the first unreleased version in
+  `src/extension/assets/changelog.json`, using your contributor handle from `src/common/utilities/team.ts`. A pure refactor with no behaviour change goes under
+  `technical` with the exact message `Minor refactor for '<FEATURE>' to make the userscript possible.` A fix or other behaviour change goes in the matching
+  section (`fixes`, `features`, `changes`, `removed`) as a user-facing entry. Skip only when the port makes no change outside `src/userscripts/`.
 - **Version & build** — bump `version` in `metadata.ts` for an existing entry (a new entry starts at `1.0.0`) and check the result with
   `bun run build:userscripts` — that build is what ships.
 
