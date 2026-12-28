@@ -56,6 +56,11 @@ export function createOverlay() {
 	document.body.appendChild(elementBuilder({ type: "div", class: "tt-overlay tt-hidden" }));
 }
 
+export function setupChat() {
+	handleFocus();
+	observeChat().catch(logger.error);
+}
+
 async function observeChat() {
 	await requireChatsLoaded();
 
@@ -161,12 +166,11 @@ export function runGlobalPageScripts() {
 	requireCondition(() => document.body).then(() => {
 		handleTheme().catch(noop);
 		createOverlay();
-		observeChat().catch(logger.error);
+		setupChat();
 		observeBody().catch(logger.error);
 		handlePage();
 
 		setInterval(updateTimers, 1000);
-		handleFocus();
 	});
 	requireContent().then(() => FEATURE_MANAGER.createPopup());
 	addFetchListener(({ detail: { page, json, fetch } }) => {
