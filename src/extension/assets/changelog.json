@@ -62,7 +62,11 @@
 				{ "message": "Tag remote logs with the build environment (development, beta or production).", "contributor": "DeKleineKobini" },
 				{ "message": "Improve remote logs for our custom errors.", "contributor": "DeKleineKobini" },
 				{ "message": "Minor refactor for 'No Outside Link Alert' to make the userscript possible.", "contributor": "DeKleineKobini" },
-				{ "message": "Use modular and nested CSS in 'Effective Battle Stats', and stop relying on Torn styling.", "contributor": "DeKleineKobini" }
+				{ "message": "Use modular and nested CSS in 'Effective Battle Stats', and stop relying on Torn styling.", "contributor": "DeKleineKobini" },
+				{
+					"message": "Resolve the '$player' placeholder in 'Chat Highlight' without API data to make the userscript possible.",
+					"contributor": "DeKleineKobini"
+				}
 			]
 		}
 	},
