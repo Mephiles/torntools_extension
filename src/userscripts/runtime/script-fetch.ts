@@ -2,7 +2,7 @@ import { checkAPIPermission } from "@common/utilities/connections/torn-api/api-k
 import { ttStorage } from "@common/utilities/context.ts";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
 import { elementBuilder } from "@common/utilities/dom/dom.ts";
-import { findElement } from "@common/utilities/dom/find-elements.ts";
+import { requireElement } from "@common/utilities/dom/requires.ts";
 import { api } from "@common/utilities/storage/database.ts";
 import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn.ts";
 import { noop } from "@common/utilities/utilities.ts";
@@ -26,9 +26,11 @@ export async function requiresAPIKey() {
 		return;
 	}
 
+	const titleElement = await requireElement(".content-title, [class*='appHeaderWrapper___']");
+
 	return new Promise<void>((resolve) => {
 		const { options } = createContainer("TornTools Userscript - API Key", {
-			previousElement: findElement(".content-title"),
+			previousElement: titleElement,
 			onlyHeader: true,
 			class: "mb10",
 		});
