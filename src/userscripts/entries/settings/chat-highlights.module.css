@@ -1,0 +1,83 @@
+.highlights {
+	display: grid;
+	gap: 6px;
+}
+
+.toolbar {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	justify-content: space-between;
+}
+
+.hint {
+	font-size: 11px;
+	line-height: 1.35;
+	opacity: 0.7;
+}
+
+.add,
+.remove {
+	background: var(--default-bg-panel-color);
+	border: 1px solid var(--input-border-color);
+	border-radius: 5px;
+	color: var(--default-color);
+	cursor: pointer;
+	font-size: 11px;
+	line-height: 16px;
+	padding: 1px 7px;
+}
+
+.add {
+	border-color: var(--tt-settings-accent);
+	color: var(--tt-settings-accent);
+	flex: none;
+}
+
+.remove:hover {
+	border-color: var(--tt-color-red);
+	color: var(--tt-color-red);
+}
+
+.list {
+	display: grid;
+	gap: 4px;
+}
+
+.item {
+	align-items: center;
+	display: flex;
+	gap: 6px;
+}
+
+.name,
+.color {
+	background: var(--input-background-color);
+	border: 1px solid var(--input-border-color);
+	border-radius: 5px;
+	box-sizing: border-box;
+	color: var(--input-color);
+	font-size: 12px;
+	height: 24px;
+	padding: 0 6px;
+}
+
+.name {
+	flex: 1;
+	min-width: 0;
+}
+
+.color {
+	padding: 1px;
+	width: 34px;
+}
+
+.empty {
+	border: 1px dashed var(--input-border-color);
+	border-radius: 5px;
+	font-size: 11px;
+	margin: 0;
+	opacity: 0.75;
+	padding: 6px 8px;
+	text-align: center;
+}

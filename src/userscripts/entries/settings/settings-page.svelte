@@ -16,6 +16,7 @@
 		updateSharedPreference,
 	} from "@userscripts/settings/shared-settings.ts";
 	import { isPDA } from "@userscripts/utils/script-utils.ts";
+	import ChatHighlights from "./chat-highlights.svelte";
 	import RaceCarTracks from "./race-car-tracks.svelte";
 	import styles from "./settings-page.module.css";
 
@@ -90,9 +91,9 @@
 		</div>
 		<RaceCarTracks value={(value ?? {}) as Record<number, number>} onchange={(trackId, carId) => void setTrackCar(trackId, carId)} />
 	{:else}
-		<div class={type === "icons" ? `${styles.row} ${styles.rowStacked}` : styles.row}>
+		<div class={type === "icons" || type === "highlights" ? `${styles.row} ${styles.rowStacked}` : styles.row}>
 			<div class={styles.copy}>
-				{#if type === "icons"}
+				{#if type === "icons" || type === "highlights"}
 					<div class={styles.label}>{entry.label}</div>
 				{:else}
 					<label class={styles.label} for={id}>{entry.label}</label>
@@ -128,6 +129,8 @@
 				/>
 			{:else if type === "icons"}
 				<IconPicker value={Array.isArray(value) ? value : []} onchange={(next) => void setValue(entry.path, next)} />
+			{:else if type === "highlights"}
+				<ChatHighlights value={Array.isArray(value) ? value : []} onchange={(next) => void setValue(entry.path, next)} />
 			{:else if type === "select"}
 				<select {id} class={styles.input} onchange={(event) => void setValue(entry.path, event.currentTarget.value)}>
 					{#each entry.options ?? [] as option (option.value)}
