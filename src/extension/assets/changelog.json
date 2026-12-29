@@ -1,8 +1,13 @@
 [
 	{
-		"version": { "major": 9, "minor": 5, "build": 1 },
+		"version": { "major": 9, "minor": 5, "build": 2 },
 		"title": "Beta",
 		"date": false,
+		"logs": { "features": [], "fixes": [], "changes": [], "removed": [], "technical": [] }
+	},
+	{
+		"version": { "major": 9, "minor": 5, "build": 1 },
+		"date": "2026/12/29",
 		"logs": {
 			"features": [
 				{ "message": "Show directors a reminder when company funds are outside a set range.", "contributor": "Silverdark" },
@@ -58,7 +63,6 @@
 				{ "message": "Improve our way of adding links to the content wrapper so it's ready for userscripts.", "contributor": "DeKleineKobini" },
 				{ "message": "Read your user details from the newer Torn script tag attributes.", "contributor": "DeKleineKobini" }
 			],
-			"removed": [],
 			"technical": [
 				{ "message": "Refactor some utilities to make our biggest files a bit smaller.", "contributor": "DeKleineKobini" },
 				{ "message": "Add a logger option to omit the context prefix, used for the startup banner.", "contributor": "DeKleineKobini" },
