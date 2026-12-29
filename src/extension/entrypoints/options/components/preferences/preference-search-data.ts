@@ -47,6 +47,12 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	{ path: "settings.notifications.ttsRate", label: "Speech rate", group: "internal", section: "notifications", keywords: ["text", "text-to-speech"] },
 	{ path: "settings.notifications.ttsVoice", label: "TTS Voice", group: "internal", section: "notifications", keywords: ["text", "text-to-speech"] },
 	{ path: "settings.notifications.types.events", label: "Notification: Events", group: "internal", section: "notifications" },
+	{
+		path: "settings.notifications.types.eventsFilter.organizedCrimes",
+		label: "Notification: Filter out events",
+		group: "internal",
+		section: "notifications",
+	},
 	{ path: "settings.notifications.types.messages", label: "Notification: Messages", group: "internal", section: "notifications" },
 	{ path: "settings.notifications.types.status", label: "Notification: Status change", group: "internal", section: "notifications" },
 	{ path: "settings.notifications.types.traveling", label: "Notification: Traveling", group: "internal", section: "notifications" },

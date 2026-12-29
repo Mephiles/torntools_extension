@@ -416,3 +416,7 @@ export function getParentContext(parent: Node): string | null {
 
 	return isElement(parent) ? parent.outerHTML : parent.textContent;
 }
+
+export function stripHtml(html: string): string {
+	return html.replaceAll(/<\/?[^>]+(>|$)/g, "");
+}

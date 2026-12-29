@@ -5,12 +5,14 @@
 	import PreferenceSettingGroup from "../../PreferenceSettingGroup.svelte";
 	import StorageNumber from "../../StorageNumber.svelte";
 	import StorageSwitch from "../../StorageSwitch.svelte";
+	import NotificationEventFilters from "./NotificationEventFilters.svelte";
 	import NotificationListInput from "./NotificationListInput.svelte";
 	import NotificationNpcAlerts from "./NotificationNpcAlerts.svelte";
 	import NotificationSoundCard from "./NotificationSoundCard.svelte";
 	import NotificationTimeInput from "./NotificationTimeInput.svelte";
 
 	const notificationsDisabled = $derived(!$settingsStore.notifications.types.global);
+	const eventNotificationsDisabled = $derived(notificationsDisabled || !$settingsStore.notifications.types.events);
 </script>
 
 <div class="space-y-2">
@@ -53,6 +55,8 @@
 					/>
 				</StorageSwitch>
 			</PreferenceSettingGroup>
+
+			<NotificationEventFilters disabled={eventNotificationsDisabled} />
 
 			<PreferenceSettingGroup
 				title="Bars"

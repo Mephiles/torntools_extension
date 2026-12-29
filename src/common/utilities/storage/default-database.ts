@@ -2,6 +2,7 @@ import { RUNTIME_INFORMATION } from "@common/utilities/context.ts";
 import type { FilterPresetsMap } from "@common/utilities/dom/filter-presets.ts";
 import type { SpecialFilterValue } from "@common/utilities/dom/filters.ts";
 import type { LogLevel } from "@common/utilities/logging/logger.ts";
+import { EventFilterCategory } from "@common/utilities/notification-events.ts";
 import type { DatabaseCache } from "@common/utilities/storage/cache.ts";
 import type { StoredMigration } from "@common/utilities/storage/migrations.ts";
 import type { FetchedCompanydataBasic, FetchedCompanydataWithAccess } from "@extension/entrypoints/background/updates/companydata.ts";
@@ -96,6 +97,22 @@ export const DEFAULT_STORAGE = {
 			types: {
 				global: new DefaultSetting("boolean", () => globalThis.Notification?.permission === "granted"),
 				events: new DefaultSetting("boolean", true),
+				eventsFilter: {
+					[EventFilterCategory.OrganizedCrimes]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Trains]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Racing]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Bazaar]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Attacks]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Revives]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Trades]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.MarketSales]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.PointSales]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.ItemsReceived]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.BountyClaims]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Referrals]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.FactionApplications]: new DefaultSetting("boolean", false),
+					[EventFilterCategory.Rental]: new DefaultSetting("boolean", false),
+				},
 				messages: new DefaultSetting("boolean", true),
 				status: new DefaultSetting("boolean", true),
 				traveling: new DefaultSetting("boolean", true),

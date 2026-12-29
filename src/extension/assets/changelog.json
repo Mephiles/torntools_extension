@@ -3,7 +3,13 @@
 		"version": { "major": 9, "minor": 5, "build": 2 },
 		"title": "Beta",
 		"date": false,
-		"logs": { "features": [], "fixes": [], "changes": [], "removed": [], "technical": [] }
+		"logs": {
+			"features": [{ "message": "Choose which event types to filter out of event notifications.", "contributor": "DeKleineKobini" }],
+			"fixes": [],
+			"changes": [],
+			"removed": [],
+			"technical": []
+		}
 	},
 	{
 		"version": { "major": 9, "minor": 5, "build": 1 },

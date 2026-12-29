@@ -1,9 +1,11 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
 import type { FetchOptions } from "@common/utilities/connections/api-fetcher.ts";
 import { ttStorage } from "@common/utilities/context.ts";
+import { stripHtml } from "@common/utilities/dom/dom.ts";
 import { setBadge } from "@common/utilities/extension.ts";
 import { applyPlural, capitalizeText, formatTime } from "@common/utilities/formatting.ts";
 import { logger } from "@common/utilities/logging/logger.ts";
+import { isEventFiltered } from "@common/utilities/notification-events.ts";
 import { api, attackHistory, loadDatabase, notifications, settings, setUserdata, userdata } from "@common/utilities/storage/database.ts";
 import type { DatabaseUserdata } from "@common/utilities/storage/database.ts";
 import type { NotificationMap, StoredUserdata } from "@common/utilities/storage/default-database.ts";
@@ -380,13 +382,18 @@ export async function updateUserdata(forceUpdate = false) {
 		if (settings.apiUsage.user.newevents && settings.notifications.types.global && settings.notifications.types.events) {
 			const events = newUserdata.events.filter((event) => !notifications.events[event.id]);
 			if (events.length) {
-				// Remove profile links from event message
-				let message = events.at(-1)!.event.replaceAll(/<\/?[^>]+(>|$)/g, "");
-				if (events.length > 1) message += `\n(and ${events.length - 1} more event${events.length > 2 ? "s" : ""})`;
+				const notifiableEvents = events.filter((event) => !isEventFiltered(event.event, settings.notifications.types.eventsFilter));
 
-				const notification = newNotification(`New Event${applyPlural(events.length)}`, message, LINKS.events);
-				await dispatchNotification(notification);
+				if (notifiableEvents.length) {
+					// Remove profile links from event message
+					let message = stripHtml(notifiableEvents.at(-1)!.event);
+					if (notifiableEvents.length > 1) message += `\n(and ${notifiableEvents.length - 1} more event${notifiableEvents.length > 2 ? "s" : ""})`;
 
+					const notification = newNotification(`New Event${applyPlural(notifiableEvents.length)}`, message, LINKS.events);
+					await dispatchNotification(notification);
+				}
+
+				// Mark filtered events as seen too, so enabling their type later doesn't notify old events.
 				const changedEvents = events.reduce<NotificationMap>((total, event) => {
 					total[event.id] = { combined: true };
 					return total;
