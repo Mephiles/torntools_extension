@@ -42,7 +42,7 @@ function getAvailableGyms() {
 	const gyms: AvailableGym[] = [];
 
 	for (const button of findAllElements<HTMLButtonElement>(GYM_BUTTONS)) {
-		if (button.className.includes("locked_")) continue;
+		if (button.className.includes("locked___") || button.className.includes("lockedPurchased___")) continue;
 
 		const label = button.getAttribute("aria-label") ?? "";
 		// TODO - Figure out why torndata.gyms can be undefined here. It should always be present.

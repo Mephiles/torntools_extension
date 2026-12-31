@@ -5,7 +5,12 @@
 		"date": false,
 		"logs": {
 			"features": [{ "message": "Choose which event types to filter out of event notifications.", "contributor": "DeKleineKobini" }],
-			"fixes": [],
+			"fixes": [
+				{
+					"message": "'Gym Switch' no longer tries to switch you to a specialist gym that you purchased but no longer have access to.",
+					"contributor": "DeKleineKobini"
+				}
+			],
 			"changes": [],
 			"removed": [],
 			"technical": []
