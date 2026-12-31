@@ -154,6 +154,18 @@ select.input {
 	width: 15px;
 }
 
+.checks {
+	display: grid;
+	gap: 4px;
+}
+
+.check {
+	align-items: center;
+	display: flex;
+	font-size: 12px;
+	gap: 6px;
+}
+
 .forget {
 	background: var(--default-bg-panel-color);
 	border: 1px solid var(--input-border-color);

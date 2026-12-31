@@ -18,6 +18,7 @@
 	import { isPDA } from "@userscripts/utils/script-utils.ts";
 	import ChatHighlights from "./chat-highlights.svelte";
 	import RaceCarTracks from "./race-car-tracks.svelte";
+	import ValueList from "./value-list.svelte";
 	import styles from "./settings-page.module.css";
 
 	let scripts = $state<RegisteredScript[]>(getRegisteredScripts());
@@ -50,6 +51,13 @@
 		} catch (reason) {
 			error = reason instanceof Error ? reason.message : "Could not save the setting.";
 		}
+	}
+
+	function toggleOption(path: PreferenceStoragePath, current: unknown, option: string, checked: boolean) {
+		const values = Array.isArray(current) ? current : [];
+		const next = checked ? [...values.filter((value) => value !== option), option] : values.filter((value) => value !== option);
+
+		void setValue(path, next);
 	}
 
 	async function setTrackCar(trackId: number, carId: number | null) {
@@ -91,9 +99,9 @@
 		</div>
 		<RaceCarTracks value={(value ?? {}) as Record<number, number>} onchange={(trackId, carId) => void setTrackCar(trackId, carId)} />
 	{:else}
-		<div class={type === "icons" || type === "highlights" ? `${styles.row} ${styles.rowStacked}` : styles.row}>
+		<div class={type === "icons" || type === "highlights" || type === "list" || type === "checkboxes" ? `${styles.row} ${styles.rowStacked}` : styles.row}>
 			<div class={styles.copy}>
-				{#if type === "icons" || type === "highlights"}
+				{#if type === "icons" || type === "highlights" || type === "list" || type === "checkboxes"}
 					<div class={styles.label}>{entry.label}</div>
 				{:else}
 					<label class={styles.label} for={id}>{entry.label}</label>
@@ -131,6 +139,23 @@
 				<IconPicker value={Array.isArray(value) ? value : []} onchange={(next) => void setValue(entry.path, next)} />
 			{:else if type === "highlights"}
 				<ChatHighlights value={Array.isArray(value) ? value : []} onchange={(next) => void setValue(entry.path, next)} />
+			{:else if type === "list"}
+				<ValueList value={Array.isArray(value) ? value : []} onchange={(next) => void setValue(entry.path, next)} />
+			{:else if type === "checkboxes"}
+				<div class={styles.checks}>
+					{#each entry.options ?? [] as option (option.value)}
+						<label class={styles.check}>
+							<input
+								class={styles.switch}
+								type="checkbox"
+								checked={Array.isArray(value) && value.includes(option.value)}
+								disabled={option.disabled}
+								onchange={(event) => toggleOption(entry.path, value, option.value, event.currentTarget.checked)}
+							/>
+							<span>{option.label}</span>
+						</label>
+					{/each}
+				</div>
 			{:else if type === "select"}
 				<select {id} class={styles.input} onchange={(event) => void setValue(entry.path, event.currentTarget.value)}>
 					{#each entry.options ?? [] as option (option.value)}
