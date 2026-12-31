@@ -3,15 +3,17 @@
 A browser extension (WXT + TypeScript + Svelte 5) and a set of userscripts that add features to the Torn web game. `CONTRIBUTING.md` is the human contract and
 applies in full; this file is the operating manual for working in this repo.
 
-**Local overlay**: if `AGENTS.local.md` exists in the repo root, read it and follow it too. It holds local-only notes (personal workflow, in-flight
-experiments); where the two disagree on repo rules, this file wins.
+**First step — read `AGENTS.local.md`**: before doing anything else in this repo (including planning or writing code), check whether `AGENTS.local.md` exists in
+the repo root and read it in full. This is mandatory, not optional. It holds local-only notes (personal workflow, in-flight experiments); where the two disagree
+on repo rules, this file wins.
 
 ## Before writing code
 
-1. Read `CONTRIBUTING.md`.
-2. If you don't already know the pattern of a feature folder you're touching, read a nearby one end to end first.
-3. Changes adding any new dependency: wait for approval.
-4. Two files do not share a helper yet? Copy the surrounding pattern before inventing an abstraction.
+1. Make sure you have read `AGENTS.local.md` if it exists.
+2. Read `CONTRIBUTING.md`.
+3. If you don't already know the pattern of a feature folder you're touching, read a nearby one end to end first.
+4. Changes adding any new dependency: wait for approval.
+5. Two files do not share a helper yet? Copy the surrounding pattern before inventing an abstraction.
 
 ## Never access torn.com
 
