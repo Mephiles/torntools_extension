@@ -3,7 +3,7 @@ import type { UserscriptMetadata } from "@userscripts/entries/userscript-metadat
 const metadata: UserscriptMetadata = {
 	name: "Stock Acronyms",
 	description: "Display acronyms beside stock names.",
-	version: "1.0.0",
+	version: "1.0.1",
 	matches: ["https://*.torn.com/page.php?sid=stocks*"],
 	runAt: "document-end",
 	connect: ["api.torn.com"],

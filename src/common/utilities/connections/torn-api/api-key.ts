@@ -1,14 +1,18 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
 import { OFFLOAD_SERVICE, ttStorage } from "@common/utilities/context.ts";
-import type { UserBasicResponse } from "tornapi-typescript";
+import type { KeyInfoResponse, UserBasicResponse } from "tornapi-typescript";
 
 export async function checkAPIPermission(key: string) {
 	try {
-		const response = await fetchData("tornv2", { section: "key", selections: ["info"], key, silent: true });
-		const { type, faction, company } = response.info.access;
+		const {
+			info: {
+				access: { type, faction, company },
+				user: { id },
+			},
+		} = await fetchData<KeyInfoResponse>("tornv2", { section: "key", selections: ["info"], key, silent: true });
 
 		if (type === "Limited Access" || type === "Full Access") {
-			return { access: true, faction, company };
+			return { access: true, faction, company, id };
 		} else {
 			return { access: false };
 		}
