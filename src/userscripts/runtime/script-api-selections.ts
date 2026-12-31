@@ -19,6 +19,7 @@ interface SelectionConfig {
 export const API_SELECTION_CONFIG: Record<string, SelectionConfig> = {
 	"user.bars": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.battlestats": { ttl: TO_MILLIS.DAYS, store: "userdata" },
+	"user.calendar": { ttl: TO_MILLIS.DAYS, store: "userdata" },
 	"user.cooldowns": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.education": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.enlistedcars": { ttl: TO_MILLIS.MINUTES * 5, store: "userdata" },
@@ -33,6 +34,7 @@ export const API_SELECTION_CONFIG: Record<string, SelectionConfig> = {
 	"faction.basic": { ttl: TO_MILLIS.MINUTES * 30 },
 	"faction.wars": { ttl: TO_MILLIS.MINUTES * 30 },
 	"torn.bank": { ttl: millisToNewDay },
+	"torn.calendar": { ttl: millisToNewDay, store: "torndata" },
 	"torn.education": { ttl: TO_MILLIS.DAYS, store: "torndata" },
 	"torn.gyms": { ttl: TO_MILLIS.DAYS, store: "torndata" },
 	"torn.stocks": { ttl: TO_MILLIS.MINUTES * 15, store: "stockdata" },
