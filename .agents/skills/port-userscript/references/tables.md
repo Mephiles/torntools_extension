@@ -20,7 +20,7 @@ These are the fixed mappings the porting analysis needs. They mirror the extensi
 | `blackjackstatistics`       | `https://*.torn.com/page.php?sid=blackjackstatistics*`       |
 | `bookie`                    | `https://*.torn.com/page.php?sid=bookie*`                    |
 | `bounties`                  | `https://*.torn.com/bounties.php*`                           |
-| `casino`                    | `https://*.torn.com/page.php?sid=casino*`                    |
+| `casino`                    | `https://*.torn.com/casino.php*`                             |
 | `chainreport`               | `https://*.torn.com/war.php?step=chainreport*`               |
 | `city`                      | `https://*.torn.com/city.php*`                               |
 | `companies`                 | `https://*.torn.com/companies.php*`                          |

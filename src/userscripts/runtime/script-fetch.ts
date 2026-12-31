@@ -23,11 +23,7 @@ export async function requiresAPIKey() {
 	}
 
 	if (api.torn.key) {
-		if (!api.torn.owner) {
-			const owner = await loadOwner(api.torn.key);
-			await ttStorage.change({ api: { torn: { owner } } });
-			api.torn.owner = owner;
-		}
+		await setKey(api.torn.key);
 		return;
 	}
 
