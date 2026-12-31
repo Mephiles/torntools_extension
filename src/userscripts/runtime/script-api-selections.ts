@@ -12,6 +12,8 @@ type StoreName = "userdata" | "torndata" | "stockdata";
 interface SelectionConfig {
 	ttl: number | (() => number);
 	store?: StoreName;
+	/** Response and store property when it differs from the selection name. */
+	key?: string;
 	/** Query params this selection consumes; only these are part of its cache key. */
 	params?: string[];
 }
@@ -27,8 +29,10 @@ export const API_SELECTION_CONFIG: Record<string, SelectionConfig> = {
 	"user.merits": { ttl: TO_MILLIS.DAYS, store: "userdata" },
 	"user.money": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.networth": { ttl: TO_MILLIS.MINUTES * 30, store: "userdata" },
+	"user.organizedcrime": { ttl: TO_MILLIS.MINUTES * 30, store: "userdata", key: "organizedCrime" },
 	"user.perks": { ttl: TO_MILLIS.DAYS, store: "userdata" },
 	"user.personalstats": { ttl: TO_MILLIS.HOURS, store: "userdata", params: ["cat"] },
+	"user.profile": { ttl: TO_MILLIS.HOURS, store: "userdata" },
 	"user.stocks": { ttl: TO_MILLIS.MINUTES * 5, store: "userdata" },
 	"user.weaponexp": { ttl: TO_MILLIS.MINUTES * 15, store: "userdata" },
 	"user.workstats": { ttl: TO_MILLIS.DAYS, store: "userdata" },
@@ -108,7 +112,7 @@ export async function apiSelections<S extends SectionV2, K extends SelectionV2<S
 		result[selection] = value as SelectionValues<S, K>[K];
 
 		const config = API_SELECTION_CONFIG[`${section}.${selection}`];
-		if (options.store !== false && config?.store) applyStore(config.store, selection, value);
+		if (options.store !== false && config?.store) applyStore(config.store, config.key ?? selection, value);
 	}
 
 	return result;
@@ -137,7 +141,8 @@ async function fetchSelections<S extends SectionV2, K extends SelectionV2<S> & s
 
 	const values: Record<string, unknown> = {};
 	for (const { selection } of cacheEntries) {
-		const value = data?.[selection];
+		const property = API_SELECTION_CONFIG[`${section}.${selection}`]?.key ?? selection;
+		const value = data?.[property];
 		if (value === undefined) throw new Error(`API response for ${section}.${selection} did not include the selection.`);
 		values[selection] = value;
 	}

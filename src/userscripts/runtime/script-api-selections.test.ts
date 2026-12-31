@@ -171,14 +171,24 @@ describe("apiSelections", () => {
 	});
 
 	it("requires an explicit ttl for selections without a default and does not fetch without one", async () => {
-		await expect(apiSelections("user", ["profile"] as any)).rejects.toThrow("No default TTL configured");
+		await expect(apiSelections("user", ["basic"] as any)).rejects.toThrow("No default TTL configured");
 		expect(fetchCalls).toHaveLength(0);
 
-		fetchImpl = async () => ({ profile: { id: 1 } });
-		await apiSelections("user", ["profile"] as any, { ttl: 5_000 });
+		fetchImpl = async () => ({ basic: { id: 1 } });
+		await apiSelections("user", ["basic"] as any, { ttl: 5_000 });
 
 		expect(fetchCalls).toHaveLength(1);
 		expect(Object.keys(cache["api-v2"])).toHaveLength(1);
+	});
+
+	it("uses the configured response and store key when it differs from the selection name", async () => {
+		fetchImpl = async () => ({ organizedCrime: { id: 7 } });
+
+		const result = await apiSelections("user", ["organizedcrime"] as any);
+
+		expect((result as Record<string, unknown>).organizedcrime).toEqual({ id: 7 });
+		expect(stores.userdata.organizedCrime).toEqual({ id: 7 });
+		expect(stores.userdata).not.toHaveProperty("organizedcrime");
 	});
 
 	it("shares cached selections regardless of the API key", async () => {
