@@ -23,6 +23,7 @@ export const API_SELECTION_CONFIG: Record<string, SelectionConfig> = {
 	"user.cooldowns": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.education": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.enlistedcars": { ttl: TO_MILLIS.MINUTES * 5, store: "userdata" },
+	"user.faction": { ttl: TO_MILLIS.MINUTES * 30, store: "userdata" },
 	"user.merits": { ttl: TO_MILLIS.DAYS, store: "userdata" },
 	"user.money": { ttl: TO_MILLIS.MINUTES, store: "userdata" },
 	"user.networth": { ttl: TO_MILLIS.MINUTES * 30, store: "userdata" },
