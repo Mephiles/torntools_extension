@@ -38,6 +38,7 @@ export const API_SELECTION_CONFIG: Record<string, SelectionConfig> = {
 	"torn.calendar": { ttl: millisToNewDay, store: "torndata" },
 	"torn.education": { ttl: TO_MILLIS.DAYS, store: "torndata" },
 	"torn.gyms": { ttl: TO_MILLIS.DAYS, store: "torndata" },
+	"torn.stats": { ttl: () => millisToNewDay() + TO_MILLIS.HOURS, store: "torndata" }, // We wait an hour longer, since the cron job needs to be finished.
 	"torn.stocks": { ttl: TO_MILLIS.MINUTES * 15, store: "stockdata" },
 };
 
