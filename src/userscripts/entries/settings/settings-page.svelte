@@ -17,9 +17,12 @@
 	} from "@userscripts/settings/shared-settings.ts";
 	import { isPDA } from "@userscripts/utils/script-utils.ts";
 	import ChatHighlights from "./chat-highlights.svelte";
+	import { FORMATTING__DATE, FORMATTING__TCT, FORMATTING__TIME } from "./common-settings-entries.ts";
 	import RaceCarTracks from "./race-car-tracks.svelte";
 	import ValueList from "./value-list.svelte";
 	import styles from "./settings-page.module.css";
+
+	const FORMATTING_ENTRIES = [FORMATTING__DATE, FORMATTING__TIME, FORMATTING__TCT];
 
 	let scripts = $state<RegisteredScript[]>(getRegisteredScripts());
 	let settings = $state<DatabaseSettings>(getEffectiveSettings());
@@ -235,6 +238,18 @@
 						onchange={(event) => void setValue("settings.apiUsage.comment", event.currentTarget.value)}
 					/>
 				</div>
+			</div>
+		</details>
+
+		<details class={styles.section} open>
+			<summary class={styles.summary}>
+				<span>Formatting</span>
+			</summary>
+
+			<div class={styles.rows}>
+				{#each FORMATTING_ENTRIES as entry (entry.path)}
+					{@render control(entry, undefined)}
+				{/each}
 			</div>
 		</details>
 
