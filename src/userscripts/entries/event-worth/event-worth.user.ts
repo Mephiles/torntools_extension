@@ -1,0 +1,12 @@
+import { FEATURE_MANAGER } from "@common/utilities/context.ts";
+import EventWorthFeature from "@features/event-worth/event-worth.ts";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context.ts";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context.ts";
+import settingsManifest from "./settings-manifest.ts";
+
+(async () => {
+	registerCoreUserscriptContext();
+	await registerDatabaseUserscriptContext("tt_ew2", settingsManifest);
+
+	FEATURE_MANAGER.registerFeature(new EventWorthFeature());
+})();
