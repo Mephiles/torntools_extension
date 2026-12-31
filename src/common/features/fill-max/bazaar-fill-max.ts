@@ -30,7 +30,8 @@ async function maxBuyListener(clickEvent: any = null) {
 			addButtonAndListener(buyForm);
 		});
 	} else {
-		if (!clickEvent?.target.closest("[class*='controlPanelButton___']")) return;
+		if (!clickEvent?.target.closest("[class*='controlPanelButton___'][data-testid='activate-buy-button']")) return;
+
 		requireElement("[class*='buyMenu__']").then(() => addButtonAndListener(findElement("[class*='buyMenu__']")));
 	}
 

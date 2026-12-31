@@ -10,7 +10,8 @@
 					"message": "'Gym Switch' no longer tries to switch you to a specialist gym that you purchased but no longer have access to.",
 					"contributor": "DeKleineKobini"
 				},
-				{ "message": "Avoid an error when in a bazaar with many items.", "contributor": "DeKleineKobini" }
+				{ "message": "Avoid an error when in a bazaar with many items.", "contributor": "DeKleineKobini" },
+				{ "message": "Avoid an error opening item details in the bazaar.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [],
 			"removed": [],
