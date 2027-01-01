@@ -1,10 +1,12 @@
 import { TRACKS } from "@common/pages/racing-page.ts";
 import type { TrackData } from "@common/pages/racing-page.ts";
+import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
 import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { elementBuilder } from "@common/utilities/dom/dom.ts";
 import { findElement } from "@common/utilities/dom/find-elements.ts";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events.ts";
 import { PHFillCaretDown, PHFillCaretRight } from "@common/utilities/icons/phosphor-icons.ts";
+import { logger } from "@common/utilities/logging/logger.ts";
 import { settings, userdata } from "@common/utilities/storage/database.ts";
 import { getPageStatus } from "@common/utilities/torn.ts";
 import { Feature } from "@features/feature.ts";
@@ -94,28 +96,59 @@ async function selectCar(track: TrackData | undefined) {
 		label = "Use recommended car for this race";
 	}
 
-	let url: string;
-	const joinAction = findElement<HTMLAnchorElement>(".btn-action-joinRace", true);
-	if (joinAction) {
-		const baseLink = new URL(joinAction.href);
-		baseLink.searchParams.set("carID", String(car.id));
-
-		url = baseLink.href;
-	} else url = `/page.php?sid=racing&tab=cars&section=changeRacingCar&step=changeRacingCar&id=${car.id}`;
-
 	if (lockId !== currentLockId) return;
+
+	const joinAction = findElement<HTMLAnchorElement>(".btn-action-joinRace", true);
+
+	let url: URL;
+	let clickListener: ((event: PointerEvent) => void) | undefined;
+
+	if (joinAction) {
+		// We are joining a race.
+		url = new URL(joinAction.href);
+		url.searchParams.set("carID", String(car.id));
+
+		const password = joinAction.getAttribute("password-value");
+		if (password) {
+			clickListener = (event) => {
+				event.preventDefault();
+
+				joinPasswordProtectedRace(url, password);
+			};
+		}
+	} else {
+		// We are changing the car of the race we joined earlier.
+		url = new URL(`${location.origin}/page.php?sid=racing&tab=cars&section=changeRacingCar&step=changeRacingCar&id=${car.id}`);
+	}
 
 	const preferredButton = elementBuilder({
 		type: "a",
 		text: label,
 		class: [styles.preferredCar, "btn-action-joinRace"],
-		href: url,
+		href: url.href,
+		events: { click: clickListener },
 	});
 
 	findElement(".enlist-wrap").insertAdjacentElement("afterbegin", preferredButton);
 	preferredButton.scrollIntoView({ behavior: "smooth", block: "center" });
 
 	if (preferredCar) hideEnlistedCars();
+}
+
+async function joinPasswordProtectedRace(baseLink: URL, password: string) {
+	const body = new URLSearchParams();
+	body.set("password", password);
+
+	const params: Record<string, string> = { sid: "racing" };
+	baseLink.searchParams.forEach((value, name) => {
+		if (name !== "rfcv") params[name] = value;
+	});
+
+	try {
+		return await fetchData("torn_direct", { action: "page.php", method: "POST", body, params });
+	} catch (cause) {
+		logger.error("Failed to join race with preferred car.", cause);
+	}
 }
 
 function hideEnlistedCars() {
