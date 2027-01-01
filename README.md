@@ -1,6 +1,9 @@
-![icon](public/images/icon_48.png)
-
-## TornTools
+<div style="display:inline-block;vertical-align:top;">
+    <img align="left" alt="icon" src="public/images/icon_48.png">
+</div>
+<div style="display:inline-block;">
+    <h2>TornTools</h2>
+</div>
 
 _A browser extension for Torn.com_
 
