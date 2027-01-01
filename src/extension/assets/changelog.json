@@ -12,7 +12,8 @@
 				},
 				{ "message": "Avoid an error when in a bazaar with many items.", "contributor": "DeKleineKobini" },
 				{ "message": "Avoid an error opening item details in the bazaar.", "contributor": "DeKleineKobini" },
-				{ "message": "'Gym Switch' no longer offers to switch to a gym that is still being unlocked.", "contributor": "DeKleineKobini" }
+				{ "message": "'Gym Switch' no longer offers to switch to a gym that is still being unlocked.", "contributor": "DeKleineKobini" },
+				{ "message": "Be stricter on what uncaught errors to claim as our own.", "contributor": "DeKleineKobini" }
 			],
 			"changes": [],
 			"removed": [],

@@ -61,25 +61,18 @@ export class ExtensionFeatureManager implements FeatureManager {
 		this.loadedFeatures = [];
 
 		window.addEventListener("error", (e) => {
-			if (e.filename.includes("torn.com/js/")) return;
+			if (shouldIgnoreError(e.message, e.filename)) return;
 
 			if (e.error) {
-				if (e.error.filename.includes("injectedScript")) return;
+				if (shouldIgnoreError(e.message, e.error.filename)) return;
 
 				this.logError("Uncaught window error: ", e.error, getErrorEventContext(e));
 			} else {
-				if (
-					e.message === "ResizeObserver loop completed with undelivered notifications." &&
-					(e.filename === "" || // Firefox has no filename for some reason.
-						e.filename.includes("torn.com/"))
-				)
-					return;
-
 				this.logError("Uncaught window error: ", e, getErrorEventContext(e));
 			}
 		});
 		window.addEventListener("unhandledrejection", (e) => {
-			if (e.reason?.fileName?.includes("injectedScript")) return;
+			if (shouldIgnoreError(e.reason?.message ?? "", e.reason?.fileName)) return;
 
 			if (e.reason instanceof CustomTornToolsError) {
 				e.preventDefault();
@@ -514,4 +507,18 @@ export class ExtensionFeatureManager implements FeatureManager {
 
 		return feature.isEnabled();
 	}
+}
+
+const IGNORED_FILES = new Set<string>(["injectedScript", "torn.com/js/", "torn.com/builds/"]);
+
+function shouldIgnoreError(message: string, fileName: string | undefined) {
+	if (
+		message === "ResizeObserver loop completed with undelivered notifications." &&
+		(fileName === "" || // Firefox has no filename for some reason.
+			fileName?.includes("torn.com/"))
+	) {
+		return true;
+	}
+
+	return fileName && IGNORED_FILES.values().some((file) => fileName.includes(file));
 }
