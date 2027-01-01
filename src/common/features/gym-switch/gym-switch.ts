@@ -37,12 +37,12 @@ function selectGym(event: MouseEvent) {
 	gym.click();
 }
 
-/** Gyms the player can train at: everything in the gym list that isn't locked, matched to the game data by name. */
+/** Gyms the player can train at: everything in the gym list that isn't locked, locked-purchased or still being unlocked, matched to the game data by name. */
 function getAvailableGyms() {
 	const gyms: AvailableGym[] = [];
 
 	for (const button of findAllElements<HTMLButtonElement>(GYM_BUTTONS)) {
-		if (button.className.includes("locked___") || button.className.includes("lockedPurchased___")) continue;
+		if (!isGymAvailable(button)) continue;
 
 		const label = button.getAttribute("aria-label") ?? "";
 		// TODO - Figure out why torndata.gyms can be undefined here. It should always be present.
@@ -53,6 +53,10 @@ function getAvailableGyms() {
 	}
 
 	return gyms;
+}
+
+function isGymAvailable(button: HTMLElement) {
+	return !button.className.includes("locked___") && !button.className.includes("lockedPurchased___") && !button.className.includes("inProgress___");
 }
 
 function applySwitchButton(row: Element, train: HTMLButtonElement, stat: GymStat, better: AvailableGym | null) {
