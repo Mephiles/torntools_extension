@@ -51,7 +51,7 @@
 		"@types/bun": "^1.5.0",
 		"@types/sortablejs": "^1.15.9",
 		"@wxt-dev/auto-icons": "^2.0.0",
-		"astro": "^7.5.5",
+		"astro": "^7.5.8",
 		"bits-ui": "^2.24.4",
 		"cn": "^0.5.2",
 		"concurrently": "^10.1.0",
