@@ -4,7 +4,7 @@ import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { createContainer, removeContainer } from "@common/utilities/dom/containers.ts";
 import type { ContainerOptions, ContainerPosition } from "@common/utilities/dom/containers.ts";
 import { elementBuilder } from "@common/utilities/dom/dom.ts";
-import { createCheckboxDuo } from "@common/utilities/dom/elements/checkbox-duo/checkbox-duo.ts";
+import { createCheckboxDuo, DuoCheckboxValue } from "@common/utilities/dom/elements/checkbox-duo/checkbox-duo.ts";
 import { createCheckboxList } from "@common/utilities/dom/elements/checkbox-list/checkbox-list.ts";
 import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox.ts";
 import { createRadioList } from "@common/utilities/dom/elements/radio-list/radio-list.ts";
@@ -22,8 +22,6 @@ import { userdata } from "@common/utilities/storage/database.ts";
 import type { WeaponBonusFilter } from "@common/utilities/storage/default-database.ts";
 import { getUserActivity, RANK_TRIGGERS } from "@common/utilities/torn.ts";
 import { getUUID } from "@common/utilities/utilities.ts";
-
-export type SpecialFilterValue = "both" | "yes" | "no" | "none";
 
 interface FilterOption {
 	value: string;
@@ -494,7 +492,7 @@ export function multiSelectSection(options: MultiSelectSectionOptions): FilterSe
 	};
 }
 
-export type DuoCheckboxState = Record<string, SpecialFilterValue>;
+export type DuoCheckboxState = Record<string, DuoCheckboxValue>;
 
 type DuoCheckboxItem = string | { id: string; description?: string; indicator?: "icon" | "text" };
 
@@ -526,7 +524,7 @@ export function duoCheckboxesSection(options: DuoCheckboxesSectionOptions): Filt
 				const ccKey = camelCase(id);
 
 				const duo = createCheckboxDuo({ description, indicator });
-				duo.setValue(defaults[ccKey] ?? "none");
+				duo.setValue(defaults[ccKey] ?? DuoCheckboxValue.NONE);
 				duo.onChange(onChange);
 				wrapper.appendChild(duo.element);
 
@@ -544,7 +542,7 @@ export function duoCheckboxesSection(options: DuoCheckboxesSectionOptions): Filt
 				},
 				setValue(value: DuoCheckboxState) {
 					for (const { ccKey, duo } of duoInstances) {
-						duo.setValue(value[ccKey] ?? "none");
+						duo.setValue(value[ccKey] ?? DuoCheckboxValue.NONE);
 					}
 				},
 			};

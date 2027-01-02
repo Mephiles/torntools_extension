@@ -4,6 +4,13 @@ import { createCheckbox } from "@common/utilities/dom/elements/checkbox/checkbox
 import { PHBoldArrowDown, PHBoldArrowUp } from "@common/utilities/icons/phosphor-icons.ts";
 import { getUUID } from "@common/utilities/utilities.ts";
 
+export enum DuoCheckboxValue {
+	BOTH = "both",
+	YES = "yes",
+	NO = "no",
+	NONE = "none",
+}
+
 interface CheckboxDuoOptions {
 	description: string;
 	id: string;
@@ -46,19 +53,19 @@ export function createCheckboxDuo(partialOptions: Partial<CheckboxDuoOptions> = 
 		},
 	});
 
-	function setValue(value: "yes" | "no" | "both" | "none") {
-		yesCheckbox.setChecked(value === "yes" || value === "both");
-		noCheckbox.setChecked(value === "no" || value === "both");
+	function setValue(value: DuoCheckboxValue) {
+		yesCheckbox.setChecked(value === DuoCheckboxValue.YES || value === DuoCheckboxValue.BOTH);
+		noCheckbox.setChecked(value === DuoCheckboxValue.NO || value === DuoCheckboxValue.BOTH);
 	}
 
-	function getValue() {
+	function getValue(): DuoCheckboxValue {
 		const yes = yesCheckbox.isChecked();
 		const no = noCheckbox.isChecked();
 
-		if (yes && no) return "both";
-		else if (yes) return "yes";
-		else if (no) return "no";
-		else return "none";
+		if (yes && no) return DuoCheckboxValue.BOTH;
+		else if (yes) return DuoCheckboxValue.YES;
+		else if (no) return DuoCheckboxValue.NO;
+		else return DuoCheckboxValue.NONE;
 	}
 
 	function onChange(callback: () => void) {

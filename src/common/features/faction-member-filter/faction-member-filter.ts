@@ -4,6 +4,7 @@ import { fetchData } from "@common/utilities/connections/api-fetcher.ts";
 import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { ttStorage } from "@common/utilities/context.ts";
 import { isHTMLElement } from "@common/utilities/dom/dom.ts";
+import { DuoCheckboxValue } from "@common/utilities/dom/elements/checkbox-duo/checkbox-duo.ts";
 import {
 	checkboxesSection,
 	createFilter,
@@ -97,13 +98,13 @@ async function addFilterContainer() {
 			test: (row, special) => {
 				for (const key in special) {
 					const value = special[key];
-					if (value === "both" || value === "none") continue;
+					if (value === DuoCheckboxValue.BOTH || value === DuoCheckboxValue.NONE) continue;
 
 					const foundIcons = getSpecialIcons(row);
 					const definedIcons = SPECIAL_FILTER_ICONS[key];
-					if (value === "yes") {
+					if (value === DuoCheckboxValue.YES) {
 						if (!foundIcons.some((fi) => definedIcons.includes(fi))) return false;
-					} else if (value === "no" && foundIcons.some((fi) => definedIcons.includes(fi))) {
+					} else if (value === DuoCheckboxValue.NO && foundIcons.some((fi) => definedIcons.includes(fi))) {
 						return false;
 					}
 				}

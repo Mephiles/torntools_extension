@@ -1,5 +1,6 @@
 import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { ttStorage } from "@common/utilities/context.ts";
+import { DuoCheckboxValue } from "@common/utilities/dom/elements/checkbox-duo/checkbox-duo.ts";
 import { createFilter, duoCheckboxesSection, getSpecialIcons, presetSection, sliderSection } from "@common/utilities/dom/filters.ts";
 import type { DuoCheckboxState, FilterController, FilterSectionDef, SliderRange } from "@common/utilities/dom/filters.ts";
 import { findElement } from "@common/utilities/dom/find-elements.ts";
@@ -63,12 +64,13 @@ async function addFilterContainer() {
 			defaults: filters.userlist.special,
 			test: (row, special) => {
 				const match = Object.entries(special)
-					.filter(([, value]) => value !== "both" && value !== "none")
+					.filter(([, value]) => value !== DuoCheckboxValue.BOTH && value !== DuoCheckboxValue.NONE)
 					.find(([key, value]) => {
 						const icons = getSpecialIcons(row);
 						const filterIcons = SPECIAL_FILTER_ICONS[key];
 						return (
-							(value === "yes" && !icons.some((i) => filterIcons.includes(i))) || (value === "no" && icons.some((i) => filterIcons.includes(i)))
+							(value === DuoCheckboxValue.YES && !icons.some((i) => filterIcons.includes(i))) ||
+							(value === DuoCheckboxValue.NO && icons.some((i) => filterIcons.includes(i)))
 						);
 					});
 				return !match;
@@ -82,16 +84,16 @@ async function addFilterContainer() {
 			defaults: filters.userlist.hospReason,
 			test: (row, hospReason) => {
 				const match = Object.entries(hospReason)
-					.filter(([, value]) => value !== "both" && value !== "none")
+					.filter(([, value]) => value !== DuoCheckboxValue.BOTH && value !== DuoCheckboxValue.NONE)
 					.find(([key, value]) => {
 						const hospEl = findElement("li[title*='Hospital']", row, true);
-						if (!hospEl) return value === "yes";
+						if (!hospEl) return value === DuoCheckboxValue.YES;
 
 						const reason = hospEl.getAttribute("title")!.split("<br>")[1];
 						if (key === "other") {
 							return (
-								(value === "yes" && HOSPITALIZATION_REASONS.other.some((r) => reason.match(r))) ||
-								(value === "no" && !HOSPITALIZATION_REASONS.other.some((r) => reason.match(r)))
+								(value === DuoCheckboxValue.YES && HOSPITALIZATION_REASONS.other.some((r) => reason.match(r))) ||
+								(value === DuoCheckboxValue.NO && !HOSPITALIZATION_REASONS.other.some((r) => reason.match(r)))
 							);
 						}
 						if (!isHospitalizationReason(key)) return false;
@@ -99,7 +101,10 @@ async function addFilterContainer() {
 						const reasonPhrases = HOSPITALIZATION_REASONS[key];
 						if (typeof reasonPhrases !== "string") return false;
 
-						return (value === "yes" && !reason.includes(reasonPhrases)) || (value === "no" && reason.includes(reasonPhrases));
+						return (
+							(value === DuoCheckboxValue.YES && !reason.includes(reasonPhrases)) ||
+							(value === DuoCheckboxValue.NO && reason.includes(reasonPhrases))
+						);
 					});
 				return !match;
 			},

@@ -21,7 +21,10 @@
 			],
 			"changes": [],
 			"removed": [],
-			"technical": [{ "message": "Validate the settings for 'Specialist Gym'.", "contributor": "DeKleineKobini" }]
+			"technical": [
+				{ "message": "Validate the settings for 'Specialist Gym'.", "contributor": "DeKleineKobini" },
+				{ "message": "Validate the filter values of yes/no checkboxes.", "contributor": "DeKleineKobini" }
+			]
 		}
 	},
 	{

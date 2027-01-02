@@ -1,6 +1,7 @@
 import "./stocks-filter.css";
 import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { ttStorage } from "@common/utilities/context.ts";
+import { DuoCheckboxValue } from "@common/utilities/dom/elements/checkbox-duo/checkbox-duo.ts";
 import { createFilter, duoCheckboxesSection, textSection } from "@common/utilities/dom/filters.ts";
 import type { DuoCheckboxState, FilterController } from "@common/utilities/dom/filters.ts";
 import { findElement } from "@common/utilities/dom/find-elements.ts";
@@ -56,21 +57,21 @@ async function addFilterContainer() {
 			items: ["Owned", "Benefit", "Passive", "Collection Ready"],
 			defaults: filters.stocks.investment,
 			test: (row, inv) => {
-				if (inv.owned === "yes" || inv.owned === "no") {
+				if (inv.owned === DuoCheckboxValue.YES || inv.owned === DuoCheckboxValue.NO) {
 					const isOwned = findElement("p[class*='count___']", row).textContent !== "None";
-					if ((isOwned && inv.owned === "no") || (!isOwned && inv.owned === "yes")) return false;
+					if ((isOwned && inv.owned === DuoCheckboxValue.NO) || (!isOwned && inv.owned === DuoCheckboxValue.YES)) return false;
 				}
-				if (inv.benefit === "yes" || inv.benefit === "no") {
+				if (inv.benefit === DuoCheckboxValue.YES || inv.benefit === DuoCheckboxValue.NO) {
 					const hasBenefit = !!findElement(".increment.filled", row, true);
-					if ((hasBenefit && inv.benefit === "no") || (!hasBenefit && inv.benefit === "yes")) return false;
+					if ((hasBenefit && inv.benefit === DuoCheckboxValue.NO) || (!hasBenefit && inv.benefit === DuoCheckboxValue.YES)) return false;
 				}
-				if (inv.passive === "yes" || inv.passive === "no") {
+				if (inv.passive === DuoCheckboxValue.YES || inv.passive === DuoCheckboxValue.NO) {
 					const isPassive = !!findElement("[class*='dividendInfo___'] [class*='passive___']", row, true);
-					if ((isPassive && inv.passive === "no") || (!isPassive && inv.passive === "yes")) return false;
+					if ((isPassive && inv.passive === DuoCheckboxValue.NO) || (!isPassive && inv.passive === DuoCheckboxValue.YES)) return false;
 				}
-				if (inv.collectionReady === "yes" || inv.collectionReady === "no") {
+				if (inv.collectionReady === DuoCheckboxValue.YES || inv.collectionReady === DuoCheckboxValue.NO) {
 					const isReady = !!findElement("[class*='active___'][class*='Ready___']", row, true);
-					if ((isReady && inv.collectionReady === "no") || (!isReady && inv.collectionReady === "yes")) return false;
+					if ((isReady && inv.collectionReady === DuoCheckboxValue.NO) || (!isReady && inv.collectionReady === DuoCheckboxValue.YES)) return false;
 				}
 				return true;
 			},
@@ -82,12 +83,12 @@ async function addFilterContainer() {
 			items: hasAPIData() ? [{ id: "Price", indicator: "icon" }, "Profit"] : [{ id: "Price", indicator: "icon" }],
 			defaults: filters.stocks.price,
 			test: (row, pg) => {
-				if (pg.price === "yes" || pg.price === "no") {
+				if (pg.price === DuoCheckboxValue.YES || pg.price === DuoCheckboxValue.NO) {
 					const isUp = !!findElement("[class*='changePrice___'] [class*='up___']", row, true);
-					if ((isUp && pg.price === "no") || (!isUp && pg.price === "yes")) return false;
+					if ((isUp && pg.price === DuoCheckboxValue.NO) || (!isUp && pg.price === DuoCheckboxValue.YES)) return false;
 				}
 
-				if (pg.profit === "yes" || pg.profit === "no") {
+				if (pg.profit === DuoCheckboxValue.YES || pg.profit === DuoCheckboxValue.NO) {
 					if (!hasAPIData() || !settings.apiUsage.user.stocks) return true;
 					const id = parseInt(row.getAttribute("id")!);
 					const stock = stockdata.stocks.find((s) => s.id === id);
@@ -102,7 +103,7 @@ async function addFilterContainer() {
 						.reduce((total, transactionTotal) => total + transactionTotal, 0);
 					const hasProfit = currentPrice > boughtPrice;
 
-					if ((hasProfit && pg.profit === "no") || (!hasProfit && pg.profit === "yes")) return false;
+					if ((hasProfit && pg.profit === DuoCheckboxValue.NO) || (!hasProfit && pg.profit === DuoCheckboxValue.YES)) return false;
 				}
 
 				return true;
@@ -128,7 +129,7 @@ async function addFilterContainer() {
 						enabled: state.enabled,
 						name: state.name,
 						investment: state.investment,
-						price: { price: state.priceGroup.price, profit: state.priceGroup.profit ?? "both" },
+						price: { price: state.priceGroup.price, profit: state.priceGroup.profit ?? DuoCheckboxValue.BOTH },
 					},
 				},
 			});

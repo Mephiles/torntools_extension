@@ -1,5 +1,6 @@
 import { hasAPIData } from "@common/utilities/connections/api.ts";
 import { ttStorage } from "@common/utilities/context.ts";
+import { DuoCheckboxValue } from "@common/utilities/dom/elements/checkbox-duo/checkbox-duo.ts";
 import {
 	checkboxesSection,
 	createFilter,
@@ -58,13 +59,13 @@ async function addFilterContainer() {
 			defaults: filters.abroadPeople.special,
 			test: (row, special) => {
 				const match = Object.entries(special)
-					.filter(([, value]) => value !== "both" && value !== "none")
+					.filter(([, value]) => value !== DuoCheckboxValue.BOTH && value !== DuoCheckboxValue.NONE)
 					.find(([key, value]) => {
 						const icons = getSpecialIcons(row);
 						const filterIcons = SPECIAL_FILTER_ICONS[key];
 						return (
-							(value === "yes" && !icons.some((foundIcon) => filterIcons.includes(foundIcon))) ||
-							(value === "no" && icons.some((foundIcon) => filterIcons.includes(foundIcon)))
+							(value === DuoCheckboxValue.YES && !icons.some((foundIcon) => filterIcons.includes(foundIcon))) ||
+							(value === DuoCheckboxValue.NO && icons.some((foundIcon) => filterIcons.includes(foundIcon)))
 						);
 					});
 
