@@ -21,7 +21,7 @@
 			],
 			"changes": [],
 			"removed": [],
-			"technical": []
+			"technical": [{ "message": "Validate the settings for 'Specialist Gym'.", "contributor": "DeKleineKobini" }]
 		}
 	},
 	{

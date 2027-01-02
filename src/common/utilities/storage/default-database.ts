@@ -5,6 +5,7 @@ import type { LogLevel } from "@common/utilities/logging/logger.ts";
 import { EventFilterCategory } from "@common/utilities/notification-events.ts";
 import type { DatabaseCache } from "@common/utilities/storage/cache.ts";
 import type { StoredMigration } from "@common/utilities/storage/migrations.ts";
+import { isEnumValue } from "@common/utilities/storage/validation.ts";
 import type { FetchedCompanydataBasic, FetchedCompanydataWithAccess } from "@extension/entrypoints/background/updates/companydata.ts";
 import type { FetchedFactiondataBasic, FetchedFactiondataWithAccess } from "@extension/entrypoints/background/updates/factiondata.ts";
 import type { FetchedTorndata } from "@extension/entrypoints/background/updates/torndata.ts";
@@ -15,6 +16,7 @@ import type { SavedCustomLink } from "@features/custom-links/custom-links.ts";
 import type { StoredHiddenFeeds } from "@features/only-new-feed/only-new-feed.ts";
 import type { QuickItem } from "@features/quick-items/shared/quick-items-common.ts";
 import type { StoredResizableChats } from "@features/resizable-chat/resizable-chat.ts";
+import { SpecialGym } from "@features/specialist-gyms/models/special-gym.ts";
 import type { UserAlias } from "@features/user-alias/alias.ts";
 import type { TornItem, TornStock, UserLastActionStatusEnum } from "tornapi-typescript";
 
@@ -759,8 +761,8 @@ export const DEFAULT_STORAGE = {
 			hideValues: new DefaultSetting("boolean", false),
 		},
 		gym: {
-			specialist1: new DefaultSetting<"balboas" | "frontline" | "gym3000" | "isoyamas" | "rebound" | "elites" | "none">("string", "none"),
-			specialist2: new DefaultSetting<"balboas" | "frontline" | "gym3000" | "isoyamas" | "rebound" | "elites" | "none">("string", "none"),
+			specialist1: new DefaultSetting<SpecialGym | "none">("string", "none", (value) => value === "none" || isEnumValue(SpecialGym, value)),
+			specialist2: new DefaultSetting<SpecialGym | "none">("string", "none", (value) => value === "none" || isEnumValue(SpecialGym, value)),
 			strength: new DefaultSetting("boolean", false),
 			speed: new DefaultSetting("boolean", false),
 			defense: new DefaultSetting("boolean", false),
