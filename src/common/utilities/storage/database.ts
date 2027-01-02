@@ -275,10 +275,12 @@ function migrateDefaultSetting(oldValue: any, setting: DefaultSetting<any>): any
 
 function isValidSettingValue(value: any, setting: DefaultSetting<any>): boolean {
 	if (setting.type === "array") {
-		return Array.isArray(value);
+		if (!Array.isArray(value)) return false;
+	} else if (typeof value !== setting.type) {
+		return false;
 	}
 
-	return typeof value === setting.type;
+	return setting.validate ? setting.validate(value) : true;
 }
 
 function populateDatabaseVariables(database: Database) {

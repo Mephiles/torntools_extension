@@ -23,10 +23,12 @@ type SettingType = "string" | "boolean" | "number" | "object" | "array";
 export class DefaultSetting<T = never> {
 	readonly type: SettingType;
 	readonly defaultValue: T | (() => T) | null;
+	readonly validate?: (value: T) => boolean;
 
-	constructor(type: SettingType, defaultValue?: T | (() => T) | null) {
+	constructor(type: SettingType, defaultValue?: T | (() => T) | null, validate?: (value: T) => boolean) {
 		this.type = type;
 		this.defaultValue = defaultValue ?? null;
+		this.validate = validate;
 	}
 }
 
