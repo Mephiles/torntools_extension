@@ -46,7 +46,7 @@
 		"@astrojs/mdx": "^8.2.1",
 		"@astrojs/starlight": "^0.43.4",
 		"@astrojs/svelte": "^9.1.7",
-		"@fontsource-variable/geist": "^6.0.1",
+		"@fontsource-variable/geist": "^6.0.2",
 		"@internationalized/date": "^3.12.4",
 		"@types/bun": "^1.5.0",
 		"@types/sortablejs": "^1.15.9",
