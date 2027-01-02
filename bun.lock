@@ -11,7 +11,7 @@
         "@webext-core/proxy-service": "^3.0.3",
         "@wxt-dev/module-svelte": "^2.0.5",
         "bowser": "^2.15.1",
-        "chart.js": "^4.6.4",
+        "chart.js": "^4.6.5",
         "sortablejs": "^1.15.7",
         "source-map": "^0.8.0",
         "svelte-spa-router": "^5.1.1",
@@ -601,7 +601,7 @@
 
     "character-reference-invalid": ["character-reference-invalid@2.0.1", "", {}, "sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw=="],
 
-    "chart.js": ["chart.js@4.6.4", "", { "dependencies": { "@kurkle/color": "^0.6.6" } }, "sha512-gY/VvLgTTN1lLn3CPDjkaNp3SGj8rYbE0mQy3DAGJO4Gi8wyRz3045j8srUntjZpJCwErHBJ/bww1X9OGnZdAQ=="],
+    "chart.js": ["chart.js@4.6.5", "", { "dependencies": { "@kurkle/color": "^0.6.6" } }, "sha512-VGHuiFGRQhUGgMZ/VZGPinNXE+cKX3UsuAVUDdOtRkn1JiRcVDOAyjnaHN2bJ0//O953IdCARYE7uvKV0I8Fow=="],
 
     "chokidar": ["chokidar@4.0.3", "", { "dependencies": { "readdirp": "^4.0.1" } }, "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA=="],
 
